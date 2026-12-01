@@ -7,8 +7,12 @@
 //   GEMINI_API_KEY  (wajib)
 //   GEMINI_FALLBACKS (pilihan) — model sandaran dipisah koma jika model utama sibuk
 //   GEMINI_MODEL    (pilihan) — semak nama model semasa di https://ai.google.dev/gemini-api/docs/models
-//   ALLOWED_ORIGIN  (pilihan) — cth. https://nama-app.vercel.app ; jika ditetapkan, permintaan
-//                    dari origin lain ditolak.
+//   ALLOWED_ORIGIN  (pilihan) — senarai origin tambahan dipisah koma, cth. https://nama-app.vercel.app.
+//                    Secara lalai hanya halaman dari domain yang sama dibenarkan; permintaan tanpa
+//                    header Origin (skrip/curl) sentiasa ditolak.
+//   UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN (pilihan) — jika ditetapkan, had kadar
+//                    dikongsi antara semua instans (Vercel KV / Upstash). Tanpa ini, had kadar
+//                    hanya dalam memori setiap instans.
 //
 // Cadangan vercel.json (supaya cubaan semula tidak dipotong had masa fungsi):
 //   { "functions": { "api/generate.js": { "maxDuration": 30 } } }
@@ -227,8 +231,9 @@ function buildPayload(model, userPrompt) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const backoff = (n) => n * 800 + Math.floor(Math.random() * 300);
 
-async function callGemini(userPrompt, apiKey) {
-  const deadline = Date.now() + 26000; // muat dalam maxDuration 30s
+// `deadline` dikongsi oleh semua panggilan dalam satu permintaan supaya jumlah masa
+// (termasuk janaan semula) tidak melebihi maxDuration 30s fungsi Vercel.
+async function callGemini(userPrompt, apiKey, deadline) {
   const tried = []; // diagnostik: "model:status"
   let lastStatus = 0;
 
@@ -288,15 +293,58 @@ async function callGemini(userPrompt, apiKey) {
   throw new HttpError(502, 'Gemini gagal memberi respons. Sila cuba lagi atau semak GEMINI_MODEL.', detail);
 }
 
-// ---------- Had kadar ringkas (best-effort; setiap instans serverless berasingan) ----------
+// ---------- Had kadar ----------
+const RATE_WINDOW_S = 60, RATE_MAX = 8;
+
+// Sandaran: dalam memori (best-effort; setiap instans serverless berasingan).
 const hits = new Map();
-function rateLimited(ip) {
-  const now = Date.now(), win = 60_000, max = 8;
+function rateLimitedLocal(ip) {
+  const now = Date.now(), win = RATE_WINDOW_S * 1000;
   const arr2 = (hits.get(ip) || []).filter((t) => now - t < win);
   arr2.push(now);
   hits.set(ip, arr2);
   if (hits.size > 500) for (const [k, v] of hits) if (!v.some((t) => now - t < win)) hits.delete(k);
-  return arr2.length > max;
+  return arr2.length > RATE_MAX;
+}
+
+// Dikongsi antara instans melalui Upstash Redis REST (Vercel KV / Marketplace) jika dikonfigurasi.
+async function rateLimited(ip) {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (!url || !token) return rateLimitedLocal(ip);
+  const key = `opr:rl:${ip}:${Math.floor(Date.now() / (RATE_WINDOW_S * 1000))}`;
+  try {
+    const r = await fetch(`${url.replace(/\/$/, '')}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify([['INCR', key], ['EXPIRE', key, String(RATE_WINDOW_S * 2)]]),
+      signal: AbortSignal.timeout(1500),
+    });
+    if (!r.ok) throw new Error(`Redis ${r.status}`);
+    const out = await r.json();
+    return Number(out?.[0]?.result) > RATE_MAX;
+  } catch (e) {
+    console.warn('Had kadar Redis gagal, guna memori:', e.message);
+    return rateLimitedLocal(ip);
+  }
+}
+
+function clientIp(req) {
+  const h = req.headers;
+  return String(h['x-real-ip'] || h['x-vercel-forwarded-for'] || h['x-forwarded-for'] || req.socket?.remoteAddress || 'x')
+    .split(',')[0].trim();
+}
+
+// Origin mesti wujud dan sama dengan hos aplikasi ini, atau tersenarai dalam ALLOWED_ORIGIN.
+function originAllowed(req) {
+  const origin = req.headers.origin;
+  if (!origin) return false;
+  const extra = (process.env.ALLOWED_ORIGIN || '').split(',').map((x) => x.trim().replace(/\/$/, '')).filter(Boolean);
+  if (extra.includes(origin)) return true;
+  let host;
+  try { host = new URL(origin).host; } catch { return false; }
+  const own = [req.headers['x-forwarded-host'], req.headers.host].filter(Boolean).map((x) => String(x).split(',')[0].trim());
+  return own.includes(host);
 }
 
 // ---------- Pengendali ----------
@@ -306,14 +354,11 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Kaedah tidak dibenarkan. Guna POST.' });
   }
 
-  const allowed = process.env.ALLOWED_ORIGIN;
-  const origin = req.headers.origin;
-  if (allowed && origin && origin !== allowed) {
+  if (!originAllowed(req)) {
     return res.status(403).json({ error: 'Origin tidak dibenarkan.' });
   }
 
-  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'x').split(',')[0].trim();
-  if (rateLimited(ip)) {
+  if (await rateLimited(clientIp(req))) {
     return res.status(429).json({ error: 'Terlalu banyak permintaan. Sila tunggu seminit.' });
   }
 
@@ -336,16 +381,18 @@ module.exports = async function handler(req, res) {
   try {
     const inputText = Object.values(ctx).filter((x) => typeof x === 'string').join(' ') + ' ' + Object.values(ctx.dataImpak).join(' ');
 
-    const t0 = Date.now();
-    let result = shape(await callGemini(buildUserPrompt(ctx), apiKey));
+    // Satu had masa untuk keseluruhan permintaan (muat dalam maxDuration 30s).
+    const deadline = Date.now() + 26000;
+    let result = shape(await callGemini(buildUserPrompt(ctx), apiKey, deadline));
     const bad = findForeign(allTexts(result), inputText);
 
-    // Jika ada perkataan asing, minta janaan semula sekali sahaja dengan teguran khusus.
-    if (bad.length && Date.now() - t0 < 12000) {
+    // Jika ada perkataan asing, minta janaan semula sekali sahaja dengan teguran khusus,
+    // hanya jika masih ada masa yang mencukupi. Jika gagal/tamat masa, hasil pertama dikekalkan.
+    if (bad.length && deadline - Date.now() > 10000) {
       try {
         const retry = shape(await callGemini(
           buildUserPrompt(ctx, `Janaan sebelum ini mengandungi perkataan yang tidak dibenarkan: ${bad.join(', ')}. Tulis semula tanpa perkataan itu, guna padanan Melayu Malaysia.`),
-          apiKey));
+          apiKey, deadline));
         if (findForeign(allTexts(retry), inputText).length <= bad.length) result = retry;
       } catch (e) {
         console.warn('Janaan semula gagal, guna hasil pertama:', e.message);
