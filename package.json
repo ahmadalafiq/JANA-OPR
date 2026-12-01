@@ -1,0 +1,12 @@
+{
+  "name": "jana-opr",
+  "private": true,
+  "description": "Penjana One Page Report (OPR) untuk PPD",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/tailwind.css -o ./styles.css --minify",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

@@ -406,3 +406,6 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Ralat pelayan dalaman.' });
   }
 };
+
+// Fungsi dalaman untuk ujian unit (tests/generate.test.js).
+module.exports._test = { tidy, findForeign, sanitizeContext, shape, LIMITS };

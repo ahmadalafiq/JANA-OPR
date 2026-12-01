@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Penjana One Page Report (OPR) — PPD Subis</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Penjana One Page Report (OPR)</title>
+    <script src="config.js"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -206,6 +205,10 @@
         [role=dialog] .bg-indigo-600:hover{background:var(--red-d)!important}
         /* Modal pratonton */
         #pdfVisualModal>div{border-radius:12px!important}
+        #reportsModal>div{border-radius:12px!important}
+        #reportsModal>div>div.bg-slate-900{background:#fff!important;color:var(--ink)!important;border-bottom:3px solid var(--red)!important}
+        #reportsModal>div>div.bg-slate-900 .text-slate-400,#reportsModal>div>div.bg-slate-900 button{color:var(--mute)!important}
+        #reportsModal>div>div.bg-slate-900 h3 i{color:var(--red)!important}
         #pdfVisualModal>div>div.bg-slate-900{background:#fff!important;color:var(--ink)!important;border-bottom:3px solid var(--red)!important}
         #pdfVisualModal>div>div.bg-slate-900 .text-slate-400{color:var(--mute)!important}
         #pdfVisualModal>div>div.bg-slate-900 div.p-2.rounded-lg{background:#fbeceb!important;color:var(--red)!important}
@@ -216,6 +219,9 @@
         #pdfVisualModal .max-w-2xl span.bg-indigo-200\/60{background:#fff!important;color:var(--b)!important}
         }
     </style>
+    <!-- Tailwind CSS (dibina statik: npm run build:css). Dimuat selepas <style> di atas
+         supaya susunan keutamaan sama seperti Tailwind CDN dahulu. -->
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body class="text-slate-800 bg-slate-950">
 
@@ -231,7 +237,7 @@
                         Penjana OPR
                         <span class="text-[10px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full font-bold">Auto Saiz Tulisan • 1 Muka Surat</span>
                     </h1>
-                    <p class="text-xs text-slate-400">Sektor Pembangunan Murid / PPD Subis — Cetak Terus 1 Muka Surat A4</p>
+                    <p id="app-subtitle" class="text-xs text-slate-400">Cetak Terus 1 Muka Surat A4</p>
                 </div>
             </div>
             
@@ -247,6 +253,9 @@
 
                 <button onclick="loadSampleData()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium transition flex items-center gap-1.5 border border-slate-700">
                     <i class="fa-solid fa-database text-amber-400"></i> Data Contoh
+                </button>
+                <button onclick="openReportsModal()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium transition flex items-center gap-1.5 border border-slate-700" title="Senarai laporan yang disimpan dalam pelayar ini">
+                    <i class="fa-solid fa-folder-tree text-sky-400"></i> OPR Saya
                 </button>
                 <button onclick="exportDraft()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium transition flex items-center gap-1.5 border border-slate-700" title="Simpan draf sebagai fail JSON">
                     <i class="fa-solid fa-download"></i> Simpan
@@ -286,7 +295,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Organisasi / Jabatan (Baris 1 & 2)</label>
-                        <textarea id="inp-org" oninput="updatePreview()" rows="2" placeholder="Baris 1: SEKTOR PEMBANGUNAN MURID&#10;Baris 2: PEJABAT PENDIDIKAN DAERAH SUBIS" class="w-full text-xs p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                        <textarea id="inp-org" oninput="updatePreview()" rows="2" placeholder="Baris 1: NAMA SEKTOR / UNIT&#10;Baris 2: NAMA PEJABAT" class="w-full text-xs p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Program / Aktiviti</label>
@@ -377,9 +386,14 @@
                     <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wide flex items-center gap-2">
                         <i class="fa-solid fa-bullseye text-indigo-600"></i> Objektif Program
                     </h2>
+                    <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="generateWithAI('objektif', this)" class="btn-ai-regen px-2.5 py-1 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-md text-xs font-semibold transition flex items-center gap-1 border border-purple-200" title="Jana semula Objektif sahaja dengan AI (bahagian lain tidak berubah)">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> Jana Semula
+                    </button>
                     <button type="button" onclick="addObjField()" class="px-2.5 py-1 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-md text-xs font-semibold transition flex items-center gap-1 border border-indigo-200">
                         <i class="fa-solid fa-plus text-xs"></i> Tambah
                     </button>
+                    </div>
                 </div>
                 <div id="obj-inputs-container" class="space-y-2">
                     <!-- Dynamic fields added via JavaScript -->
@@ -392,9 +406,14 @@
                     <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wide flex items-center gap-2">
                         <i class="fa-solid fa-list-check text-indigo-600"></i> Ringkasan Implementasi
                     </h2>
+                    <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="generateWithAI('implementasi', this)" class="btn-ai-regen px-2.5 py-1 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-md text-xs font-semibold transition flex items-center gap-1 border border-purple-200" title="Jana semula Ringkasan Implementasi sahaja dengan AI (bahagian lain tidak berubah)">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> Jana Semula
+                    </button>
                     <button type="button" onclick="addImpField()" class="px-2.5 py-1 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-md text-xs font-semibold transition flex items-center gap-1 border border-indigo-200">
                         <i class="fa-solid fa-plus text-xs"></i> Tambah
                     </button>
+                    </div>
                 </div>
                 <div id="imp-inputs-container" class="space-y-2">
                     <!-- Dynamic fields added via JavaScript -->
@@ -403,9 +422,14 @@
 
             <!-- Kad 4: SWOT / Impak -->
             <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
-                <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wide mb-3 flex items-center gap-2 border-b pb-2">
-                    <i class="fa-solid fa-chart-line text-indigo-600"></i> Impak / Analisis SWOT
-                </h2>
+                <div class="flex items-center justify-between border-b pb-2 mb-3">
+                    <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wide flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-indigo-600"></i> Impak / Analisis SWOT
+                    </h2>
+                    <button type="button" onclick="generateWithAI('impak', this)" class="btn-ai-regen px-2.5 py-1 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-md text-xs font-semibold transition flex items-center gap-1 border border-purple-200" title="Jana semula SWOT sahaja dengan AI (bahagian lain tidak berubah)">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> Jana Semula
+                    </button>
+                </div>
                 <div class="space-y-3">
                     <div>
                         <div class="flex justify-between items-center mb-1">
@@ -762,6 +786,26 @@
     </main>
 
     <!-- Modal Pratonton Visual Hasil A4 -->
+    <div id="reportsModal" class="no-print fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="if (event.target === this) closeReportsModal()">
+        <div role="dialog" aria-modal="true" aria-labelledby="reports-title" class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 id="reports-title" class="text-base font-bold flex items-center gap-2"><i class="fa-solid fa-folder-tree text-sky-400"></i> OPR Saya</h3>
+                    <p class="text-[11px] text-slate-400">Disimpan dalam pelayar ini sahaja. Guna butang Simpan untuk sandaran fail.</p>
+                </div>
+                <button type="button" onclick="closeReportsModal()" class="p-2 text-slate-300 hover:text-white" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-4 border-b border-slate-200 shrink-0 space-y-2">
+                <p id="reports-current" class="text-xs text-slate-600"></p>
+                <div class="flex gap-2">
+                    <button type="button" onclick="saveCurrentReport(false)" class="flex-1 px-3 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-floppy-disk"></i> Simpan OPR Semasa</button>
+                    <button type="button" id="btn-report-save-new" onclick="saveCurrentReport(true)" class="hidden px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold" title="Simpan sebagai laporan berasingan">Simpan Sebagai Baharu</button>
+                </div>
+            </div>
+            <div id="reports-list" class="overflow-y-auto flex-1"></div>
+        </div>
+    </div>
+
     <div id="pdfVisualModal" class="no-print fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[94vh] flex flex-col overflow-hidden">
             <!-- Modal Header -->
@@ -813,7 +857,15 @@
     </div>
 
     <script>
+        // Tetapan organisasi daripada config.js (dengan nilai sandaran jika fail tiada).
+        const CFG = Object.assign({
+            namaPendek: 'PPD Subis', orgBaris1: 'SEKTOR PEMBANGUNAN MURID',
+            orgBaris2: 'PEJABAT PENDIDIKAN DAERAH SUBIS', logoTeks: 'PPD SUBIS',
+            unitPemilik: 'Sektor Pembangunan Murid',
+        }, window.OPR_CONFIG || {});
+        document.title = 'Penjana One Page Report (OPR) — ' + CFG.namaPendek;
         let activeThemeKey = 'indigo';
+        let _currentReportId = null, _currentReportName = '';   // laporan OPR Saya yang sedang disunting
         const MAX_IMAGES = 3;
         let imageCount = 3;   // bilangan gambar dalam laporan: 0 - 3
         let loadedImages = { 1: '', 2: '', 3: '' };
@@ -837,11 +889,13 @@
         // Butang ini tidak akan berfungsi jika dibuka terus sebagai fail HTML tempatan
         // (tiada pelayan /api untuk dihubungi) — ia hanya berfungsi selepas dideploy ke Vercel.
         // Satu panggilan sahaja menjana Objektif + Ringkasan Implementasi + Impak/SWOC serentak.
-        async function generateWithAI() {
-            const btn = document.getElementById('btn-ai-generate-all');
+        // section: tiada = jana semua; 'objektif' | 'implementasi' | 'impak' = jana semula bahagian itu sahaja.
+        async function generateWithAI(section, btnEl) {
+            const btn = btnEl || document.getElementById('btn-ai-generate-all');
             if (!btn) return;
-            if (Date.now() - (window._aiLast || 0) < 5000) return; // elak klik berulang
+            if (window._aiBusy || Date.now() - (window._aiLast || 0) < 5000) return; // elak klik berulang
             window._aiLast = Date.now();
+            const only = (k) => !section || section === k;
             const originalHTML = btn.innerHTML;
 
             const context = {
@@ -868,9 +922,12 @@
                 return;
             }
 
-            btn.disabled = true;
-            btn.classList.add('opacity-60', 'cursor-not-allowed');
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i> Menjana Objektif, Ringkasan & Impak...';
+            window._aiBusy = true;
+            const aiBtns = [document.getElementById('btn-ai-generate-all'), ...document.querySelectorAll('.btn-ai-regen')].filter(Boolean);
+            aiBtns.forEach(b => { b.disabled = true; b.classList.add('opacity-60', 'cursor-not-allowed'); });
+            btn.innerHTML = section
+                ? '<i class="fa-solid fa-spinner fa-spin text-xs"></i> Menjana...'
+                : '<i class="fa-solid fa-spinner fa-spin text-xs"></i> Menjana Objektif, Ringkasan & Impak...';
 
             try {
                 const ctrl = new AbortController();
@@ -893,17 +950,17 @@
                 // Simpan keadaan semasa supaya suntingan pengguna boleh dipulihkan (Buat Asal).
                 _aiUndoSnapshot = collectDraftData();
 
-                if (Array.isArray(data.objektif) && data.objektif.length > 0) {
+                if (only('objektif') && Array.isArray(data.objektif) && data.objektif.length > 0) {
                     document.getElementById('obj-inputs-container').innerHTML = '';
                     data.objektif.forEach(v => addObjField(v));
                 }
 
-                if (Array.isArray(data.implementasi) && data.implementasi.length > 0) {
+                if (only('implementasi') && Array.isArray(data.implementasi) && data.implementasi.length > 0) {
                     document.getElementById('imp-inputs-container').innerHTML = '';
                     data.implementasi.forEach(v => addImpField(v));
                 }
 
-                if (data.impak) {
+                if (only('impak') && data.impak) {
                     document.getElementById('swoc-s-inputs').innerHTML = '';
                     document.getElementById('swoc-w-inputs').innerHTML = '';
                     document.getElementById('swoc-o-inputs').innerHTML = '';
@@ -915,7 +972,7 @@
                 }
 
                 // Isu / Refleksi / Tindakan: hanya diisi jika pengguna belum menulisnya sendiri
-                const fillIfEmpty = (id, v) => { const el = document.getElementById(id); if (el && !el.value.trim() && v) el.value = v; };
+                const fillIfEmpty = (id, v) => { if (section) return; const el = document.getElementById(id); if (el && !el.value.trim() && v) el.value = v; };
                 fillIfEmpty('inp-isu', data.isu);
                 fillIfEmpty('inp-refleksi', data.refleksi);
                 if (Array.isArray(data.tindakanSusulan) && data.tindakanSusulan.length) fillIfEmpty('inp-tindakan', data.tindakanSusulan.join('\n'));
@@ -927,8 +984,8 @@
                 console.error(err);
                 uiToast(`Gagal menjana kandungan dengan AI: ${err.name === 'AbortError' ? 'Permintaan melebihi 60 saat.' : (err.message || 'Sila cuba lagi.')}${/404|Failed to fetch|NetworkError|Unexpected token|JSON/i.test(err.message || '') ? '\n\n(Pastikan app sudah dideploy ke Vercel dengan fail /api/generate.js dan GEMINI_API_KEY ditetapkan.)' : ''}`);
             } finally {
-                btn.disabled = false;
-                btn.classList.remove('opacity-60', 'cursor-not-allowed');
+                window._aiBusy = false;
+                aiBtns.forEach(b => { b.disabled = false; b.classList.remove('opacity-60', 'cursor-not-allowed'); });
                 btn.innerHTML = originalHTML;
             }
         }
@@ -1014,7 +1071,7 @@
                     <rect width="100%" height="100%" rx="20" fill="#1e293b"/>
                     <circle cx="70" cy="58" r="34" stroke="#818cf8" stroke-width="5" fill="none"/>
                     <path d="M70 30 L79 49 L100 52 L84 67 L89 88 L70 77 L51 88 L56 67 L40 52 L61 49 Z" fill="#818cf8"/>
-                    <text x="70" y="118" font-family="sans-serif" font-size="12" font-weight="extrabold" text-anchor="middle" fill="#ffffff">PPD SUBIS</text>
+                    <text x="70" y="118" font-family="sans-serif" font-size="12" font-weight="extrabold" text-anchor="middle" fill="#ffffff">${escHtml(CFG.logoTeks)}</text>
                 </svg>
             `;
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -1579,11 +1636,11 @@
             const orgVal = document.getElementById('inp-org').value.trim();
             if (orgVal) {
                 const lines = orgVal.split('\n');
-                document.getElementById('out-org').textContent = lines[0] || 'SEKTOR PEMBANGUNAN MURID';
-                document.getElementById('out-sub-org').textContent = lines.slice(1).join(' ') || 'PEJABAT PENDIDIKAN DAERAH SUBIS';
+                document.getElementById('out-org').textContent = lines[0] || CFG.orgBaris1;
+                document.getElementById('out-sub-org').textContent = lines.slice(1).join(' ') || CFG.orgBaris2;
             } else {
-                document.getElementById('out-org').textContent = 'SEKTOR PEMBANGUNAN MURID';
-                document.getElementById('out-sub-org').textContent = 'PEJABAT PENDIDIKAN DAERAH SUBIS';
+                document.getElementById('out-org').textContent = CFG.orgBaris1;
+                document.getElementById('out-sub-org').textContent = CFG.orgBaris2;
             }
 
             const prog = document.getElementById('inp-nama-program').value.trim();
@@ -1685,13 +1742,13 @@
         function loadSampleData() {
             document.getElementById('out-logo').src = generateDefaultLogoSvg();
 
-            document.getElementById('inp-org').value = 'SEKTOR PEMBANGUNAN MURID\nPEJABAT PENDIDIKAN DAERAH SUBIS';
+            document.getElementById('inp-org').value = CFG.orgBaris1 + '\n' + CFG.orgBaris2;
             document.getElementById('inp-nama-program').value = 'KURSUS PEMANTAPAN INTEGRITI DAN KECERDASAN EMOSI PEGAWAI 2026';
             document.getElementById('inp-keterangan-ai').value = 'Kursus 1 hari untuk semua pegawai dan staf sokongan, fokus kepada integriti dan pengurusan emosi di tempat kerja. Ada ceramah utama, aktiviti LDK dalam kumpulan, dan sesi pembentangan pelan tindakan.';
             document.getElementById('inp-tarikh').value = '2026-08-18';
             document.getElementById('inp-masa').value = '8.30 Pagi - 4.30 Petang';
-            document.getElementById('inp-tempat').value = 'Dewan Perdana, PPD Subis';
-            document.getElementById('inp-anjuran').value = 'Sektor Pembangunan Murid, PPD Subis';
+            document.getElementById('inp-tempat').value = 'Dewan Perdana, ' + CFG.namaPendek;
+            document.getElementById('inp-anjuran').value = CFG.unitPemilik + ', ' + CFG.namaPendek;
             document.getElementById('inp-sasaran').value = 'Semua Pegawai & Staf Sokongan';
             document.getElementById('inp-kehadiran').value = '45 / 50 Orang (90%)';
 
@@ -1765,6 +1822,7 @@
             document.getElementById('out-logo').src = generateDefaultLogoSvg();
 
             try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+            _currentReportId = null; _currentReportName = '';
             _aiUndoSnapshot = null;
             showAiUndo(false);
 
@@ -1808,6 +1866,8 @@
                 logoSrc: document.getElementById('out-logo')?.src || '',
                 disediakanUnit: getVal('inp-disediakan-unit'),
                 theme: activeThemeKey,
+                reportId: _currentReportId,
+                reportName: _currentReportName,
             };
         }
 
@@ -1815,7 +1875,7 @@
         // (boleh mencecah ratusan KB setiap satu) disimpan dalam IndexedDB yang jauh lebih
         // besar. Dengan itu teks tidak lagi gagal disimpan hanya kerana gambar memenuhi
         // had ~5MB localStorage. Jika IndexedDB tiada, gambar cuba disimpan bersama teks.
-        const IDB_NAME = 'opr_subis', IDB_STORE = 'draf', IDB_KEY = 'imej';
+        const IDB_NAME = 'opr_subis', IDB_STORE = 'draf', IDB_KEY = 'imej', IDB_REPORTS = 'laporan';
         let _imagesReady = true;      // false semasa gambar sedang dipulihkan dari IndexedDB
         let _lastImgSig = null;       // elak tulis semula gambar yang sama setiap ketukan kekunci
         let _saveWarned = false;
@@ -1823,33 +1883,30 @@
         function idbOpen() {
             return new Promise((resolve, reject) => {
                 if (!window.indexedDB) return reject(new Error('tiada IndexedDB'));
-                const req = indexedDB.open(IDB_NAME, 1);
-                req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+                const req = indexedDB.open(IDB_NAME, 2);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+                    if (!db.objectStoreNames.contains(IDB_REPORTS)) db.createObjectStore(IDB_REPORTS, { keyPath: 'id' });
+                };
                 req.onsuccess = () => resolve(req.result);
                 req.onerror = () => reject(req.error);
             });
         }
-        async function idbSet(value) {
+        // Jalankan satu operasi pada stor IndexedDB; fn menerima objectStore dan memulangkan IDBRequest (pilihan).
+        async function idbRun(store, mode, fn) {
             const db = await idbOpen();
             try {
-                await new Promise((resolve, reject) => {
-                    const tx = db.transaction(IDB_STORE, 'readwrite');
-                    tx.objectStore(IDB_STORE).put(value, IDB_KEY);
-                    tx.oncomplete = resolve;
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction(store, mode);
+                    const req = fn(tx.objectStore(store));
+                    tx.oncomplete = () => resolve(req ? req.result : undefined);
                     tx.onerror = tx.onabort = () => reject(tx.error || new Error('idb'));
                 });
             } finally { db.close(); }
         }
-        async function idbGet() {
-            const db = await idbOpen();
-            try {
-                return await new Promise((resolve, reject) => {
-                    const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(IDB_KEY);
-                    req.onsuccess = () => resolve(req.result);
-                    req.onerror = () => reject(req.error);
-                });
-            } finally { db.close(); }
-        }
+        const idbSet = (value) => idbRun(IDB_STORE, 'readwrite', (st) => st.put(value, IDB_KEY));
+        const idbGet = () => idbRun(IDB_STORE, 'readonly', (st) => st.get(IDB_KEY));
 
         const imgSig = (imgs, logo) => [...Object.values(imgs || {}), logo || '']
             .map(x => (x || '').length + ':' + (x || '').slice(-40)).join('|');
@@ -1927,6 +1984,8 @@
         function applyDraftData(data) {
             const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ''; };
 
+            _currentReportId = typeof data.reportId === 'string' ? data.reportId : null;
+            _currentReportName = typeof data.reportName === 'string' ? data.reportName : '';
             setVal('inp-org', data.org);
             setVal('inp-nama-program', data.namaProgram);
             setVal('inp-keterangan-ai', data.keteranganAi);
@@ -1979,6 +2038,116 @@
         // ------------------------------------------------------------------
         const TAJUK_ASAL = document.title;
 
+        // ------------------------------------------------------------------
+        // OPR SAYA — simpan banyak laporan dalam IndexedDB pelayar ini.
+        // Setiap laporan menyimpan salinan penuh borang (termasuk gambar).
+        // ------------------------------------------------------------------
+        const reportsList = () => idbRun(IDB_REPORTS, 'readonly', (st) => st.getAll());
+        const reportGet = (id) => idbRun(IDB_REPORTS, 'readonly', (st) => st.get(id));
+        const reportPut = (rec) => idbRun(IDB_REPORTS, 'readwrite', (st) => st.put(rec));
+        const reportDelete = (id) => idbRun(IDB_REPORTS, 'readwrite', (st) => st.delete(id));
+
+        function fmtMasaSimpan(ts) {
+            const d = new Date(ts);
+            const p = (n) => String(n).padStart(2, '0');
+            return `${d.getDate()} ${BULAN_MS[d.getMonth()]} ${d.getFullYear()}, ${p(d.getHours())}:${p(d.getMinutes())}`;
+        }
+
+        async function saveCurrentReport(asNew) {
+            const data = collectDraftData();
+            const nama = (data.namaProgram || '').trim() || 'OPR tanpa nama';
+            if (asNew || !_currentReportId) _currentReportId = 'opr-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            _currentReportName = nama;
+            data.reportId = _currentReportId; data.reportName = nama;
+            try {
+                await reportPut({ id: _currentReportId, nama, tarikh: data.tarikh || '', dikemaskini: Date.now(), data });
+                saveDraftToStorage();
+                uiToast(`"${nama}" disimpan dalam OPR Saya.`);
+            } catch (e) {
+                uiToast('Gagal menyimpan ke OPR Saya (storan pelayar penuh atau disekat). Guna butang Simpan untuk muat turun fail.');
+            }
+            renderReportsModal();
+        }
+
+        async function openReport(id, asTemplate) {
+            let rec;
+            try { rec = await reportGet(id); } catch (e) { rec = null; }
+            if (!rec) { uiToast('Laporan tidak dijumpai.'); return renderReportsModal(); }
+            const msg = asTemplate
+                ? `Guna "${rec.nama}" sebagai templat? Borang semasa akan diganti. Tarikh, kehadiran, data impak, refleksi dan gambar dikosongkan.`
+                : `Buka "${rec.nama}"? Borang semasa akan diganti (simpan dahulu jika perlu).`;
+            if (!(await uiConfirm(msg, asTemplate ? 'Guna Templat' : 'Buka'))) return;
+            const d = JSON.parse(JSON.stringify(rec.data));
+            if (asTemplate) {
+                d.reportId = null; d.reportName = '';
+                d.tarikh = ''; d.kehadiran = '';
+                d.loadedImages = { 1: '', 2: '', 3: '' };
+                d.caps = ['', '', ''];
+                d.fw = Object.assign({}, d.fw, { 'inp-data-sebelum': '', 'inp-data-selepas': '', 'inp-refleksi': '', 'inp-tindakan': '' });
+            } else {
+                d.reportId = rec.id; d.reportName = rec.nama;
+            }
+            _imagesReady = true;
+            applyDraftData(d);
+            autoFitToPage();
+            closeReportsModal();
+            uiToast(asTemplate ? 'Templat dimuat. Simpan sebagai OPR baharu apabila siap.' : `"${rec.nama}" dibuka.`);
+        }
+
+        async function deleteReport(id, nama) {
+            if (!(await uiConfirm(`Padam "${nama}" daripada OPR Saya? Tindakan ini tidak boleh dibatalkan.`, 'Padam'))) return;
+            try { await reportDelete(id); } catch (e) {}
+            if (_currentReportId === id) { _currentReportId = null; _currentReportName = ''; saveDraftToStorage(); }
+            renderReportsModal();
+        }
+
+        async function renderReportsModal() {
+            const box = document.getElementById('reports-list');
+            const cur = document.getElementById('reports-current');
+            if (!box) return;
+            if (cur) cur.textContent = _currentReportId
+                ? `Sedang disunting: "${_currentReportName}" — "Simpan" akan mengemaskini laporan ini.`
+                : 'Borang semasa belum disimpan dalam OPR Saya.';
+            const btnNew = document.getElementById('btn-report-save-new');
+            if (btnNew) btnNew.classList.toggle('hidden', !_currentReportId);
+            let rows;
+            try { rows = await reportsList(); } catch (e) {
+                box.innerHTML = '<p class="text-xs text-rose-700 p-3">OPR Saya tidak tersedia dalam pelayar/paparan ini (storan disekat). Guna butang Simpan untuk muat turun fail.</p>';
+                return;
+            }
+            rows.sort((a, b) => b.dikemaskini - a.dikemaskini);
+            if (!rows.length) {
+                box.innerHTML = '<p class="text-xs text-slate-500 italic p-3">Belum ada laporan disimpan.</p>';
+                return;
+            }
+            box.innerHTML = rows.map(r => `
+                <div class="flex items-center gap-2 p-2.5 border-b border-slate-100 ${r.id === _currentReportId ? 'bg-indigo-50' : ''}">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-bold text-slate-800 truncate">${escHtml(r.nama)}</p>
+                        <p class="text-[10px] text-slate-500">${r.tarikh ? escHtml(formatTarikhMalay(r.tarikh)) + ' · ' : ''}Dikemaskini ${escHtml(fmtMasaSimpan(r.dikemaskini))}</p>
+                    </div>
+                    <button type="button" data-act="open" data-id="${escHtml(r.id)}" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-indigo-600 hover:bg-indigo-500 text-white">Buka</button>
+                    <button type="button" data-act="tpl" data-id="${escHtml(r.id)}" class="px-2 py-1 text-[11px] font-semibold rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700" title="Salin sebagai templat untuk program baharu">Templat</button>
+                    <button type="button" data-act="del" data-id="${escHtml(r.id)}" data-nama="${escHtml(r.nama)}" class="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-md" title="Padam"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                </div>`).join('');
+        }
+
+        function openReportsModal() {
+            document.getElementById('reportsModal')?.classList.remove('hidden');
+            renderReportsModal();
+        }
+        function closeReportsModal() {
+            document.getElementById('reportsModal')?.classList.add('hidden');
+        }
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest?.('#reports-list [data-act]');
+            if (!b) return;
+            const { act, id, nama } = b.dataset;
+            if (act === 'open') openReport(id, false);
+            else if (act === 'tpl') openReport(id, true);
+            else if (act === 'del') deleteReport(id, nama);
+        });
+
         function buildPrintFileName() {
             const prog = (document.getElementById('inp-nama-program')?.value || '').trim();
             const rawTarikh = document.getElementById('inp-tarikh')?.value || '';
@@ -2005,8 +2174,9 @@
 
         // Dialog & toast dalam halaman — alert()/confirm() disekat dalam iframe Google Sites.
         function uiToast(msg) {
+            document.querySelectorAll('.ui-toast').forEach(x => x.remove()); // satu toast pada satu masa
             const t = document.createElement('div');
-            t.className = 'no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] max-w-md bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-lg shadow-xl border border-slate-700 whitespace-pre-line';
+            t.className = 'ui-toast no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] max-w-md bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-lg shadow-xl border border-slate-700 whitespace-pre-line';
             t.setAttribute('role', 'alert');
             t.textContent = msg;
             document.body.appendChild(t);
@@ -2174,6 +2344,8 @@
         }
 
         window.onload = function() {
+            const sub = document.getElementById('app-subtitle');
+            if (sub) sub.textContent = `${CFG.unitPemilik} / ${CFG.namaPendek} — Cetak Terus 1 Muka Surat A4`;
             try { if (window.self !== window.top) { const b = document.getElementById('btn-newtab'); b?.classList.remove('hidden'); b?.classList.add('flex'); } } catch (e) {}
             applyImageCountUI(imageCount);
             const restored = restoreDraftFromStorage();
