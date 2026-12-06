@@ -1,5 +1,8 @@
 {
+  "rewrites": [
+    { "source": "/", "destination": "/jana-opr.html" }
+  ],
   "functions": {
-    "api/generate.js": { "maxDuration": 30 }
+    "api/jana-opr-generate.js": { "maxDuration": 30 }
   }
 }

@@ -1,9 +1,9 @@
-// Ujian untuk api/generate.js. Jalankan: npm test  (Node 18+, tiada pakej tambahan)
+// Ujian untuk api/jana-opr-generate.js. Jalankan: npm test  (Node 18+, tiada pakej tambahan)
 const test = require('node:test');
 const assert = require('node:assert');
 
 process.env.GEMINI_API_KEY = 'kunci-ujian';
-const handler = require('../api/generate.js');
+const handler = require('../api/jana-opr-generate.js');
 const { tidy, findForeign, sanitizeContext, LIMITS } = handler._test;
 
 const GOOD = {

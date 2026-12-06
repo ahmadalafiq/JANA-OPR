@@ -1,6 +1,6 @@
 // JANA OPR — Penjana One Page Report
-// /api/generate.js — Fungsi Serverless Vercel (Node.js)
-// Dipanggil oleh generateWithAI() melalui POST /api/generate.
+// /api/jana-opr-generate.js — Fungsi Serverless Vercel (Node.js)
+// Dipanggil oleh generateWithAI() melalui POST /api/jana-opr-generate.
 // Menjana Isu, Objektif, Implementasi, SWOT, Refleksi dan Tindakan Susulan
 // untuk OPR menggunakan Gemini API.
 //
@@ -16,7 +16,7 @@
 //                    hanya dalam memori setiap instans.
 //
 // Cadangan vercel.json (supaya cubaan semula tidak dipotong had masa fungsi):
-//   { "functions": { "api/generate.js": { "maxDuration": 30 } } }
+//   { "functions": { "api/jana-opr-generate.js": { "maxDuration": 30 } } }
 
 const NAMA_SISTEM = 'JANA OPR';   // awalan log Vercel supaya mudah ditapis
 

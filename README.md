@@ -8,15 +8,15 @@ refleksi, tindakan susulan) boleh dijana dengan AI (Gemini).
 
 | Fail | Fungsi |
 |---|---|
-| `index.html` | Keseluruhan aplikasi (borang, pratonton A4, cetak, draf, OPR Saya) |
-| `config.js` | **Tetapan organisasi** — nama pejabat, pengepala laporan, teks logo lalai |
-| `styles.css` | CSS Tailwind yang telah dibina (jangan sunting terus) |
-| `api/generate.js` | Fungsi serverless Vercel yang memanggil Gemini |
-| `tests/` | Ujian untuk `api/generate.js` |
+| `jana-opr.html` | Keseluruhan aplikasi (borang, pratonton A4, cetak, draf, OPR Saya) |
+| `jana-opr-config.js` | **Tetapan organisasi** — nama pejabat, pengepala laporan, teks logo lalai |
+| `jana-opr-styles.css` | CSS Tailwind yang telah dibina (jangan sunting terus) |
+| `api/jana-opr-generate.js` | Fungsi serverless Vercel yang memanggil Gemini |
+| `tests/` | Ujian untuk `api/jana-opr-generate.js` |
 
 ## Guna untuk PPD / sekolah lain
 
-Sunting `config.js` sahaja (nama pejabat, baris pengepala, teks logo), kemudian deploy.
+Sunting `jana-opr-config.js` sahaja (nama pejabat, baris pengepala, teks logo), kemudian deploy.
 
 ## Deploy ke Vercel
 
@@ -38,8 +38,8 @@ dari halaman app (tiada header `Origin` atau domain lain).
 
 ```bash
 npm install
-npm test            # ujian api/generate.js (Node 18+)
-npm run build:css   # WAJIB selepas menambah/menukar kelas Tailwind dalam index.html
+npm test            # ujian api/jana-opr-generate.js (Node 18+)
+npm run build:css   # WAJIB selepas menambah/menukar kelas Tailwind dalam jana-opr.html
 ```
 
 ## Simpanan data

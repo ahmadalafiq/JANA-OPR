@@ -2,7 +2,7 @@
 <!--
   JANA OPR — Penjana One Page Report
   Aplikasi web untuk menyediakan dan mencetak Laporan Satu Muka Surat (OPR) program/aktiviti.
-  Tetapan nama sistem & organisasi: config.js
+  Tetapan nama sistem & organisasi: jana-opr-config.js
 -->
 <html lang="ms">
 <head>
@@ -11,7 +11,7 @@
     <meta name="application-name" content="JANA OPR">
     <meta name="description" content="JANA OPR — Penjana One Page Report (OPR) program/aktiviti, dengan bantuan AI dan cetak terus 1 muka surat A4.">
     <title>JANA OPR — Penjana One Page Report</title>
-    <script src="config.js"></script>
+    <script src="jana-opr-config.js"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -228,7 +228,7 @@
     </style>
     <!-- Tailwind CSS (dibina statik: npm run build:css). Dimuat selepas <style> di atas
          supaya susunan keutamaan sama seperti Tailwind CDN dahulu. -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="jana-opr-styles.css">
 </head>
 <body class="text-slate-800 bg-slate-950">
 
@@ -869,7 +869,7 @@
     </div>
 
     <script>
-        // Tetapan organisasi daripada config.js (dengan nilai sandaran jika fail tiada).
+        // Tetapan organisasi daripada jana-opr-config.js (dengan nilai sandaran jika fail tiada).
         const CFG = Object.assign({
             namaSistem: 'JANA OPR', taglineSistem: 'Penjana One Page Report',
             namaPendek: 'PPD Subis', orgBaris1: 'SEKTOR PEMBANGUNAN MURID',
@@ -896,8 +896,8 @@
             return `${day} ${BULAN_MS[monthIdx]} ${y}`;
         }
 
-        // --- JANA KANDUNGAN DENGAN GEMINI AI (via /api/generate di Vercel) --- //
-        // Memerlukan fail serverless /api/generate.js dideploy bersama dan
+        // --- JANA KANDUNGAN DENGAN GEMINI AI (via /api/jana-opr-generate di Vercel) --- //
+        // Memerlukan fail serverless /api/jana-opr-generate.js dideploy bersama dan
         // GEMINI_API_KEY ditetapkan sebagai Environment Variable di Vercel.
         // Butang ini tidak akan berfungsi jika dibuka terus sebagai fail HTML tempatan
         // (tiada pelayan /api untuk dihubungi) — ia hanya berfungsi selepas dideploy ke Vercel.
@@ -920,7 +920,7 @@
                 sasaran: document.getElementById('inp-sasaran')?.value.trim() || '',
                 kehadiran: document.getElementById('inp-kehadiran')?.value.trim() || '',
                 // Medan kerangka (hanya dihantar jika Mod SKPM aktif). Had panjang & gaya
-                // ditetapkan dalam arahan sistem di /api/generate.js.
+                // ditetapkan dalam arahan sistem di /api/jana-opr-generate.js.
                 isi: frmVal('inp-isu'),
                 sasaranUkur: frmVal('inp-sasaran-ukur'),
                 pemantauan: frmVal('inp-pemantauan'),
@@ -945,7 +945,7 @@
             try {
                 const ctrl = new AbortController();
                 const to = setTimeout(() => ctrl.abort(), 60000);
-                const res = await fetch('/api/generate', {
+                const res = await fetch('/api/jana-opr-generate', {
                     signal: ctrl.signal,
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -995,7 +995,7 @@
                 uiToast('Kandungan AI telah diisi. Tekan "Buat Asal Janaan AI" untuk kembali kepada kandungan sebelumnya.');
             } catch (err) {
                 console.error(err);
-                uiToast(`Gagal menjana kandungan dengan AI: ${err.name === 'AbortError' ? 'Permintaan melebihi 60 saat.' : (err.message || 'Sila cuba lagi.')}${/404|Failed to fetch|NetworkError|Unexpected token|JSON/i.test(err.message || '') ? '\n\n(Pastikan app sudah dideploy ke Vercel dengan fail /api/generate.js dan GEMINI_API_KEY ditetapkan.)' : ''}`);
+                uiToast(`Gagal menjana kandungan dengan AI: ${err.name === 'AbortError' ? 'Permintaan melebihi 60 saat.' : (err.message || 'Sila cuba lagi.')}${/404|Failed to fetch|NetworkError|Unexpected token|JSON/i.test(err.message || '') ? '\n\n(Pastikan app sudah dideploy ke Vercel dengan fail /api/jana-opr-generate.js dan GEMINI_API_KEY ditetapkan.)' : ''}`);
             } finally {
                 window._aiBusy = false;
                 aiBtns.forEach(b => { b.disabled = false; b.classList.remove('opacity-60', 'cursor-not-allowed'); });
