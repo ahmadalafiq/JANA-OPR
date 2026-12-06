@@ -1,9 +1,16 @@
 <!DOCTYPE html>
+<!--
+  JANA OPR — Penjana One Page Report
+  Aplikasi web untuk menyediakan dan mencetak Laporan Satu Muka Surat (OPR) program/aktiviti.
+  Tetapan nama sistem & organisasi: config.js
+-->
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Penjana One Page Report (OPR)</title>
+    <meta name="application-name" content="JANA OPR">
+    <meta name="description" content="JANA OPR — Penjana One Page Report (OPR) program/aktiviti, dengan bantuan AI dan cetak terus 1 muka surat A4.">
+    <title>JANA OPR — Penjana One Page Report</title>
     <script src="config.js"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -234,7 +241,7 @@
                 </div>
                 <div>
                     <h1 class="text-base font-extrabold leading-tight flex items-center gap-2">
-                        Penjana OPR
+                        <span id="app-name">JANA OPR</span>
                         <span class="text-[10px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full font-bold">Auto Saiz Tulisan • 1 Muka Surat</span>
                     </h1>
                     <p id="app-subtitle" class="text-xs text-slate-400">Cetak Terus 1 Muka Surat A4</p>
@@ -785,6 +792,11 @@
         </section>
     </main>
 
+    <!-- Kaki Aplikasi (Terselindung Semasa Cetak) -->
+    <footer class="no-print text-center text-xs text-slate-500 py-4">
+        <span id="app-footer">JANA OPR — Penjana One Page Report</span>
+    </footer>
+
     <!-- Modal Pratonton Visual Hasil A4 -->
     <div id="reportsModal" class="no-print fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="if (event.target === this) closeReportsModal()">
         <div role="dialog" aria-modal="true" aria-labelledby="reports-title" class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
@@ -859,11 +871,12 @@
     <script>
         // Tetapan organisasi daripada config.js (dengan nilai sandaran jika fail tiada).
         const CFG = Object.assign({
+            namaSistem: 'JANA OPR', taglineSistem: 'Penjana One Page Report',
             namaPendek: 'PPD Subis', orgBaris1: 'SEKTOR PEMBANGUNAN MURID',
             orgBaris2: 'PEJABAT PENDIDIKAN DAERAH SUBIS', logoTeks: 'PPD SUBIS',
             unitPemilik: 'Sektor Pembangunan Murid',
         }, window.OPR_CONFIG || {});
-        document.title = 'Penjana One Page Report (OPR) — ' + CFG.namaPendek;
+        document.title = `${CFG.namaSistem} — ${CFG.taglineSistem} | ${CFG.namaPendek}`;
         let activeThemeKey = 'indigo';
         let _currentReportId = null, _currentReportName = '';   // laporan OPR Saya yang sedang disunting
         const MAX_IMAGES = 3;
@@ -2346,6 +2359,10 @@
         window.onload = function() {
             const sub = document.getElementById('app-subtitle');
             if (sub) sub.textContent = `${CFG.unitPemilik} / ${CFG.namaPendek} — Cetak Terus 1 Muka Surat A4`;
+            const appName = document.getElementById('app-name');
+            if (appName) appName.textContent = CFG.namaSistem;
+            const footer = document.getElementById('app-footer');
+            if (footer) footer.textContent = `${CFG.namaSistem} — ${CFG.taglineSistem} · ${CFG.unitPemilik}, ${CFG.namaPendek}`;
             try { if (window.self !== window.top) { const b = document.getElementById('btn-newtab'); b?.classList.remove('hidden'); b?.classList.add('flex'); } } catch (e) {}
             applyImageCountUI(imageCount);
             const restored = restoreDraftFromStorage();

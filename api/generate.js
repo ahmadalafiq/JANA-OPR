@@ -1,3 +1,4 @@
+// JANA OPR — Penjana One Page Report
 // /api/generate.js — Fungsi Serverless Vercel (Node.js)
 // Dipanggil oleh generateWithAI() melalui POST /api/generate.
 // Menjana Isu, Objektif, Implementasi, SWOT, Refleksi dan Tindakan Susulan
@@ -16,6 +17,8 @@
 //
 // Cadangan vercel.json (supaya cubaan semula tidak dipotong had masa fungsi):
 //   { "functions": { "api/generate.js": { "maxDuration": 30 } } }
+
+const NAMA_SISTEM = 'JANA OPR';   // awalan log Vercel supaya mudah ditapis
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.6-flash';
 // Model sandaran: jika model utama sibuk (503/429) atau tiada (404), cuba model seterusnya.
@@ -254,7 +257,7 @@ async function callGemini(userPrompt, apiKey, deadline) {
       } catch (e) {
         lastStatus = 0;
         tried.push(`${model}:timeout/rangkaian`);
-        console.warn(`Rangkaian/masa tamat (${model}, cubaan ${attempt}):`, e.message);
+        console.warn(`[${NAMA_SISTEM}] Rangkaian/masa tamat (${model}, cubaan ${attempt}):`, e.message);
         if (attempt < 2) await sleep(backoff(attempt));
         continue;
       }
@@ -266,7 +269,7 @@ async function callGemini(userPrompt, apiKey, deadline) {
           try { return JSON.parse(text); } catch { /* JSON tidak lengkap: cuba model lain */ }
         }
         const why = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason || 'kosong';
-        console.warn(`Respons tidak boleh digunakan (${model}):`, why, JSON.stringify(data || {}).slice(0, 300));
+        console.warn(`[${NAMA_SISTEM}] Respons tidak boleh digunakan (${model}):`, why, JSON.stringify(data || {}).slice(0, 300));
         tried.push(`${model}:respons-${why}`);
         lastStatus = 502;
         break;
@@ -275,7 +278,7 @@ async function callGemini(userPrompt, apiKey, deadline) {
       lastStatus = r.status;
       tried.push(`${model}:${r.status}`);
       const body = await r.text().catch(() => '');
-      console.warn(`Gemini ${r.status} (${model}, cubaan ${attempt}):`, body.slice(0, 300));
+      console.warn(`[${NAMA_SISTEM}] Gemini ${r.status} (${model}, cubaan ${attempt}):`, body.slice(0, 300));
       if (r.status === 401 || r.status === 403) {
         throw new HttpError(502, 'GEMINI_API_KEY tidak sah atau tidak dibenarkan. Semak kunci di Vercel.');
       }
@@ -324,7 +327,7 @@ async function rateLimited(ip) {
     const out = await r.json();
     return Number(out?.[0]?.result) > RATE_MAX;
   } catch (e) {
-    console.warn('Had kadar Redis gagal, guna memori:', e.message);
+    console.warn(`[${NAMA_SISTEM}] Had kadar Redis gagal, guna memori:`, e.message);
     return rateLimitedLocal(ip);
   }
 }
@@ -395,14 +398,14 @@ module.exports = async function handler(req, res) {
           apiKey, deadline));
         if (findForeign(allTexts(retry), inputText).length <= bad.length) result = retry;
       } catch (e) {
-        console.warn('Janaan semula gagal, guna hasil pertama:', e.message);
+        console.warn(`[${NAMA_SISTEM}] Janaan semula gagal, guna hasil pertama:`, e.message);
       }
     }
 
     return res.status(200).json(result);
   } catch (e) {
     if (e instanceof HttpError) return res.status(e.status).json({ error: e.message, detail: e.detail });
-    console.error('Ralat tidak dijangka:', e);
+    console.error(`[${NAMA_SISTEM}] Ralat tidak dijangka:`, e);
     return res.status(500).json({ error: 'Ralat pelayan dalaman.' });
   }
 };
