@@ -3009,10 +3009,12 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   DS.open = function (url, label) {
     var t = null; try { t = w.open(url, '_blank'); } catch (e) {}
     if (t) { try { t.opener = null; } catch (e) {} return true; }
+    // Pautan <a target=_blank> sebenar: klik terus oleh pengguna tidak disekat seperti window.open()
     DS.modal({ title: label || 'Buka pautan', icon: 'ext', size: 'sm',
-      body: '<p style="margin:0">Pelayar menyekat tab baharu. Klik butang di bawah untuk membukanya.</p>',
-      actions: [{ label: 'Tutup', value: null }, { label: 'Buka', variant: 'primary', autofocus: true, value: true,
-        onClick: function () { var x = w.open(url, '_blank'); if (x) try { x.opener = null; } catch (e) {} } }] });
+      body: '<p style="margin:0 0 14px">Pelayar menyekat tab baharu. Klik butang di bawah untuk membukanya.</p>' +
+        '<a class="ds-btn ds-btn--primary ds-btn--block" data-ds-buka href="' + DS.esc(url) + '" target="_blank" rel="noopener">' + DS.icon('ext') + '<span>Buka</span></a>',
+      actions: [{ label: 'Tutup', value: null }],
+      onOpen: function (dlg) { var a = dlg.querySelector('[data-ds-buka]'); a.focus(); a.addEventListener('click', function () { setTimeout(function () { dlg.close(); }, 50); }); } });
     return false;
   };
 
@@ -3446,7 +3448,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
           return P.cfg.panggil('pusatKeluar', s).catch(function () {}).then(function () { DS.pusat.tamat('SESI_TAMAT: Anda telah log keluar.'); return true; });
         });
       },
-      urus: function () { var u = portalUrl('urus=1'); if (u) DS.open(u, 'Pengurusan Akaun (Portal SPBM)'); else DS.toast('URL Portal belum ditetapkan.', 'warn'); },
+      /** Pengurusan Akaun di Portal: navigasi halaman atas (seperti launcher), bukan pop-up — tidak disekat pelayar. */
+      urus: function () { var u = portalUrl('urus=1'); if (u) DS.go(u); else DS.toast('URL Portal belum ditetapkan.', 'warn'); },
       portal: function (q) { return portalUrl(q); },
       import: function () {
         return DS.confirm('Hantar semua pengguna lama app ini (yang telah diluluskan & akses kekal) ke senarai pusat Portal? App ini akan ditanda untuk mereka.', { title: 'Import pengguna lama', ok: 'Import' }).then(function (y) {
