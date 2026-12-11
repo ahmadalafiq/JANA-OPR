@@ -223,7 +223,7 @@ input[type=file]{min-height:24px}
     <!-- Tailwind CSS (dibina statik: npm run build:css). Dimuat selepas <style> di atas
          supaya susunan keutamaan sama seperti Tailwind CDN dahulu. -->
     <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style id="spbm-ds">
 /* ==========================================================================
    SPBM DS — Sistem Reka Bentuk Bersama
@@ -244,23 +244,24 @@ input[type=file]{min-height:24px}
   --ds-on-brand:#fff; --ds-ring:#f0a8a3; --ds-brand-press:#7a1813; --ds-brand-text:#b3261e; --ds-focus:#b3261e;
 
   /* Neutral */
-  --ds-bg:#f3f4f6; --ds-surface:#fff; --ds-surface-2:#fafafb; --ds-hover:#eceef1;
-  --ds-ink:#1c2230; --ds-ink-2:#4b5563; --ds-muted:#667085;
-  --ds-line:#e2e5ea; --ds-line-strong:#cfd4dc; --ds-line-soft:#e9ebef;
+  /* Neutral hangat (kertas): latar krim lembut, dakwat hampir hitam, kelabu batu */
+  --ds-bg:#f6f5f2; --ds-surface:#fff; --ds-surface-2:#faf9f7; --ds-hover:#f1efeb;
+  --ds-ink:#1a1917; --ds-ink-2:#47433e; --ds-muted:#69645d;
+  --ds-line:#e6e2dc; --ds-line-strong:#d3cdc5; --ds-line-soft:#eeebe6;
   /* Lapisan permukaan: sunken (telaga/latar input pasif) < surface < raised (menu, toast, popover) */
-  --ds-surface-raised:#fff; --ds-surface-sunken:#eef0f3;
+  --ds-surface-raised:#fff; --ds-surface-sunken:#f0eee9;
 
   /* Status */
-  --ds-ok:#14683c;   --ds-ok-soft:#e2f3e9;
-  --ds-info:#27479a; --ds-info-soft:#e6ecfb;
-  --ds-warn:#8a5200; --ds-warn-soft:#fff4e0;
+  --ds-ok:#276b4d;   --ds-ok-soft:#e6f1eb;
+  --ds-info:#3b5b92; --ds-info-soft:#e9eef6;
+  --ds-warn:#96600f; --ds-warn-soft:#f8efe0;
   --ds-bad:#c4320a;  --ds-bad-soft:#fdeee8; --ds-on-bad:#fff;   /* ralat ≠ jenama: merah-oren */
 
   /* Warna unit (Takwim) — guna untuk tag/kategori sahaja */
   --ds-unit-hem:#27479a; --ds-unit-sukan:#14683c; --ds-unit-koku:#d98b00; --ds-unit-lain:#6b7280;
 
   /* Tipografi */
-  --ds-font:'Public Sans',system-ui,'Segoe UI',Roboto,Arial,sans-serif;
+  --ds-font:'Inter','Public Sans',system-ui,'Segoe UI',Roboto,Arial,sans-serif;
   --ds-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
   --ds-fs-xs:12px; --ds-fs-sm:13px; --ds-fs-md:14px; --ds-fs-lg:16px; --ds-fs-xl:19px; --ds-fs-2xl:23px; --ds-fs-3xl:28px; --ds-fs-4xl:34px;
   --ds-lh-tight:1.2; --ds-tracking-tight:-.02em;
@@ -269,11 +270,11 @@ input[type=file]{min-height:24px}
   --ds-s1:4px; --ds-s2:8px; --ds-s3:12px; --ds-s4:16px; --ds-s5:20px; --ds-s6:24px; --ds-s8:32px; --ds-s10:40px; --ds-s12:48px;
 
   /* Bentuk & bayang */
-  --ds-r-sm:6px; --ds-r:8px; --ds-r-lg:10px; --ds-r-xl:14px; --ds-r-pill:999px;
+  --ds-r-sm:6px; --ds-r:9px; --ds-r-lg:12px; --ds-r-xl:16px; --ds-r-pill:999px;
   /* Bayang dua lapis (ambien + kunci) */
-  --ds-sh-1:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
-  --ds-sh-2:0 1px 2px rgba(16,24,40,.04),0 6px 16px -2px rgba(16,24,40,.10);
-  --ds-sh-3:0 8px 16px -4px rgba(16,24,40,.08),0 24px 56px -8px rgba(16,24,40,.24);
+  --ds-sh-1:0 1px 2px rgba(41,33,24,.04),0 2px 6px -1px rgba(41,33,24,.05);
+  --ds-sh-2:0 1px 2px rgba(41,33,24,.04),0 8px 20px -4px rgba(41,33,24,.10);
+  --ds-sh-3:0 8px 16px -4px rgba(41,33,24,.08),0 24px 56px -8px rgba(41,33,24,.22);
   --ds-rim:0 0 #0000;   /* sempadan cahaya atas kad (mod gelap) */
 
   /* Susun lapis */
@@ -282,7 +283,7 @@ input[type=file]{min-height:24px}
   /* Susun atur */
   /* Saiz modal STANDARD (semua modal paparan/borang dalam semua app guna saiz ini) */
   --ds-modal-w:1120px; --ds-modal-h:820px; --ds-modal-sm-w:440px;
-  --ds-max:1440px; --ds-gut:clamp(12px,2vw,32px); --ds-header-h:60px;
+  --ds-max:1440px; --ds-gut:clamp(14px,2.6vw,40px); --ds-header-h:64px;
   --ds-ease:cubic-bezier(.4,0,.2,1);
   /* Gerakan: tempoh & lengkung (prefers-reduced-motion mematikan semua) */
   --ds-dur-1:120ms; --ds-dur-2:200ms; --ds-dur-3:320ms; --ds-ease-out:cubic-bezier(.16,1,.3,1);
@@ -450,6 +451,30 @@ body.ds{margin:0;background:var(--ds-bg);color:var(--ds-ink);font:var(--ds-fs-md
 }
 @media (max-width:640px){.ds-top__t p{display:none}.ds-top__act .ds-btn__lbl{display:none}}
 @media (prefers-reduced-motion:reduce){.ds-shell,.ds-side{transition:none}}
+
+/* ---------- 3c. GAYA KETUMPATAN (DS.gaya → <html data-gaya>) ----------
+   lapang (lalai): ruang luas, kad & KPI besar.  padat: bar sisi gelap, ruang & jadual rapat. */
+:root[data-gaya="lapang"] .ds-page{padding-top:var(--ds-s8);padding-bottom:72px}
+:root[data-gaya="lapang"] .ds-card{border-radius:var(--ds-r-xl);padding:var(--ds-s6)}
+:root[data-gaya="lapang"] .ds-stat{border-radius:var(--ds-r-xl);padding:18px 20px}
+:root[data-gaya="lapang"] .ds-stat--kiri{padding:22px}
+:root[data-gaya="lapang"] .ds-stat--kiri .ds-stat__v{font-size:var(--ds-fs-4xl)}
+:root[data-gaya="lapang"] .ds-table td{padding:12px 14px}
+:root[data-gaya="padat"]{--ds-header-h:52px}
+:root[data-gaya="padat"] .ds-page{padding-top:var(--ds-s3);padding-bottom:40px}
+:root[data-gaya="padat"] .ds-card{padding:var(--ds-s3)}
+:root[data-gaya="padat"] .ds-card__hd{margin-bottom:var(--ds-s2)}
+:root[data-gaya="padat"] .ds-card__hd h2{font-size:var(--ds-fs-md)}
+:root[data-gaya="padat"] .ds-stat{padding:10px 12px}
+:root[data-gaya="padat"] .ds-stat--kiri{padding:12px 14px}
+:root[data-gaya="padat"] .ds-stat--kiri .ds-stat__v{font-size:var(--ds-fs-2xl)}
+:root[data-gaya="padat"] .ds-table td{padding:5px 10px}
+:root[data-gaya="padat"] .ds-table th{padding-top:6px;padding-bottom:6px}
+:root[data-gaya="padat"] .ds-side__item{min-height:36px;padding-top:6px;padding-bottom:6px}
+/* Bar sisi gelap (token tempatan; teks ≥ 7:1 atas #17191f) */
+:root[data-gaya="padat"] .ds-side{--ds-surface:#17191f;--ds-surface-2:#1f222a;--ds-hover:#2a2d36;--ds-ink:#f1f2f4;--ds-ink-2:#d3d5da;--ds-muted:#a9adb7;
+  --ds-line:#2a2d36;--ds-brand-soft:#2a2d36;--ds-brand-text:#ffffff;--ds-focus:#ff9b94;--ds-bad-soft:#3a1d1b;--ds-bad:#ff8a84;border-right-color:#2a2d36}
+:root[data-gaya="padat"] .ds-side__item[aria-current="page"]::before{background:#e0544d}
 
 /* ---------- 4. KOMPONEN ---------- */
 /* Kad */
@@ -674,6 +699,51 @@ html:not(.ds-present) .ds-present-x{display:none}
 .ds-step.is-on{color:var(--ds-ink);border-color:var(--ds-brand)}.ds-step.is-on b{background:var(--ds-brand);color:var(--ds-on-brand)}
 .ds-step.is-done{color:var(--ds-ok)}.ds-step.is-done b{background:var(--ds-ok);color:#fff}
 
+/* ---------- 4z. PENGHALUSAN VISUAL (tipografi, sempadan, ruang) ---------- */
+.ds-side{border-right-color:var(--ds-line-soft)}
+.ds-side__hd{border-top:0;border-bottom-color:var(--ds-line-soft)}
+.ds-side__ft{border-top-color:var(--ds-line-soft)}
+.ds-side__sec{font-weight:600;letter-spacing:.09em;padding-top:18px}
+.ds-side__item{font-weight:500;min-height:42px}
+.ds-side__item[aria-current="page"]{font-weight:650}
+.ds-top{background:color-mix(in srgb,var(--ds-bg) 88%,transparent);border-bottom-color:transparent;box-shadow:0 1px 0 var(--ds-line-soft)}
+.ds-top__t h1{font-size:21px;font-weight:750;letter-spacing:-.025em}
+.ds-top__t p{font-size:var(--ds-fs-sm)}
+.ds-card,.ds-stat{border-color:var(--ds-line-soft)}
+.ds-card__hd h2{font-weight:700;letter-spacing:-.015em}
+.ds-stat__l{font-weight:500;color:var(--ds-ink-2)}
+.ds-stat__v{letter-spacing:-.03em}
+.ds-btn{border-radius:var(--ds-r);box-shadow:0 1px 1px rgba(41,33,24,.05)}
+.ds-table th{background:var(--ds-surface-2);color:var(--ds-muted);font-weight:600;letter-spacing:.03em}
+.ds-table td{border-bottom-color:var(--ds-line-soft)}
+.ds-table-wrap{border-color:var(--ds-line-soft)}
+
+/* ---------- 4y. BAHASA REKA BENTUK 2.0: tenang, satu kotak cukup, merah bermakna ---------- */
+.ds :where(h1,h2,h3){font-weight:600}
+.ds-card,.ds-stat{box-shadow:var(--ds-rim)}                 /* garisan halus sahaja; bayang untuk yang terapung */
+.ds-card__hd h2{font-weight:600;letter-spacing:-.01em}
+.ds-stat{text-align:left;align-items:flex-start}
+.ds-stat__l{font-size:var(--ds-fs-sm)}
+.ds-stat__v{font-weight:600;letter-spacing:-.02em}
+.ds-side__sec{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500}
+.ds-side__item{min-height:38px;color:var(--ds-ink-2)}
+.ds-side__item[aria-current="page"]{background:var(--ds-hover);color:var(--ds-ink);font-weight:600}
+.ds-top__t h1{font-weight:600;letter-spacing:-.02em}
+.ds-btn{font-weight:500;box-shadow:none}.ds-btn--primary{font-weight:600}
+.ds-table th{text-transform:none;letter-spacing:0;font-weight:500;background:var(--ds-surface)}
+.ds-badge{font-weight:600}
+/* Menu pengguna: kaki bar sisi digabung bawah butang pengguna */
+.ds-side__ft{position:relative}
+.ds-side__me{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:var(--ds-r);padding:8px 10px}
+.ds-side__me:hover,.ds-side__me[aria-expanded="true"]{background:var(--ds-hover)}
+.ds-side__me>.ds-ic{width:16px;height:16px;color:var(--ds-muted);margin-left:auto;flex:none}
+.ds-side__menu{position:absolute;left:8px;bottom:calc(100% + 6px);width:236px;z-index:5;background:var(--ds-surface-raised);border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);box-shadow:var(--ds-sh-3);padding:6px;display:flex;flex-direction:column;gap:2px;animation:ds-masuk var(--ds-dur-2) var(--ds-ease-out)}
+.ds-side__menu[hidden]{display:none}
+.ds-shell.is-mini .ds-side__menu .ds-side__lbl{display:revert}
+.ds-shell.is-mini .ds-side__menu .ds-side__item{justify-content:flex-start;padding:8px 10px}
+.ds-shell.is-mini .ds-side__me>.ds-ic{display:none}
+:root[data-gaya="padat"] .ds-side__menu{--ds-surface-raised:#1f222a;border-color:#2a2d36}
+
 /* ---------- 5. MODAL (asas <dialog> natif) ---------- */
 dialog.ds-modal{padding:0;border:0;border-radius:var(--ds-r-xl);background:var(--ds-surface);color:var(--ds-ink);box-shadow:var(--ds-sh-3);
   width:min(var(--ds-modal-w),96vw);height:min(var(--ds-modal-h),92dvh);max-width:96vw;max-height:92dvh;display:none;flex-direction:column;overflow:hidden}
@@ -691,7 +761,7 @@ dialog.ds-cmd{width:min(580px,calc(100% - 24px));height:auto;max-height:min(520p
 .ds-cmd__q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ds-ink);font:inherit;font-size:var(--ds-fs-md);padding:6px 0}
 .ds-cmd kbd{font:600 11px/1 ui-monospace,monospace;padding:3px 6px;border-radius:5px;border:1px solid var(--ds-line);border-bottom-width:2px;background:var(--ds-surface-sunken);color:var(--ds-muted)}
 .ds-cmd__l{overflow:auto;padding:6px;flex:1}
-.ds-cmd__g{padding:10px 10px 4px;font-size:var(--ds-fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ds-muted)}
+.ds-cmd__g{padding:10px 10px 4px;font-size:var(--ds-fs-xs);font-weight:500;color:var(--ds-muted)}
 .ds-cmd__i{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-ink);font:inherit;font-size:var(--ds-fs-sm);text-align:left;cursor:pointer}
 .ds-cmd__i[aria-selected="true"]{background:var(--ds-brand-soft)}
 .ds-cmd__ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;overflow:hidden;color:var(--ds-ink-2);background:var(--ds-hover)}
@@ -2988,6 +3058,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     menu: 'M3 6h18M3 12h18M3 18h18',
     chevL: 'M15 18l-6-6 6-6',
     present: 'M3 4h18v12H3zM12 16v4M8 20h8M10 8.5v4l3.5-2z',
+    lapang: 'M3 5h18M3 12h18M3 19h18',
+    padat: 'M3 4h18M3 8h18M3 12h18M3 16h18M3 20h18',
     chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z',
     at: 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1',
     send: 'M22 2 11 13M22 2l-7 20-4-9-9-4z',
@@ -3283,6 +3355,21 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   };
   DS.theme.apply();
 
+  /* ---------- Gaya ketumpatan: 'lapang' (lalai) atau 'padat' — <html data-gaya>, pilihan pengguna setiap app ---------- */
+  DS.gaya = {
+    get: function () { return DS.store.get('gaya', 'lapang') === 'padat' ? 'padat' : 'lapang'; },
+    set: function (g) { DS.store.set('gaya', g === 'padat' ? 'padat' : 'lapang'); DS.gaya.apply(); },
+    tukar: function () { DS.gaya.set(DS.gaya.get() === 'padat' ? 'lapang' : 'padat'); },
+    apply: function () {
+      var g = DS.gaya.get(); d.documentElement.setAttribute('data-gaya', g);
+      d.querySelectorAll('[data-ds-gaya]').forEach(function (b) {
+        var n = g === 'padat' ? 'Gaya: padat' : 'Gaya: lapang';
+        b.innerHTML = DS.icon(g) + '<span class="ds-side__lbl">' + n + '</span>'; b.title = n + ' (klik untuk tukar)';
+      });
+    }
+  };
+  DS.gaya.apply();
+
   /* ---------- Rangka app: bar sisi kiri standard (.ds-shell) ----------
      Item menu:  <button class="ds-side__item" data-view="senarai">  → tukar paparan (event 'ds:view')
                  <button class="ds-side__item" id="...">             → tindakan biasa (app urus sendiri)
@@ -3355,18 +3442,42 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         pb.innerHTML = DS.icon('present') + '<span class="ds-side__lbl">Mod pembentangan</span>'; pb.title = 'Mod pembentangan (Alt+P)';
         mb.parentNode.insertBefore(pb, mb);
       }
+      if (mb && !$('[data-ds-gaya]')) {
+        var gb = d.createElement('button'); gb.type = 'button'; gb.className = 'ds-side__item'; gb.setAttribute('data-ds-gaya', '');
+        mb.parentNode.insertBefore(gb, mb); DS.gaya.apply();
+      }
+      var ft = $('.ds-side__ft'), us = ft && ft.querySelector('.ds-side__user');
+      if (us && !$('.ds-side__menu')) {   // menu pengguna: item kaki (kecuali Kecilkan) masuk ke menu timbul
+        var me = d.createElement('button'); me.type = 'button'; me.className = 'ds-side__user ds-side__me'; me.hidden = us.hidden; me.title = 'Menu pengguna';
+        me.setAttribute('aria-haspopup', 'menu'); me.setAttribute('aria-expanded', 'false'); me.setAttribute('aria-controls', 'ds-side-menu');
+        while (us.firstChild) me.appendChild(us.firstChild);
+        me.insertAdjacentHTML('beforeend', DS.icon('chevD')); us.parentNode.replaceChild(me, us);
+        var mn = d.createElement('div'); mn.className = 'ds-side__menu'; mn.id = 'ds-side-menu'; mn.setAttribute('role', 'menu'); mn.setAttribute('aria-label', 'Menu pengguna'); mn.hidden = true;
+        [].slice.call(ft.children).forEach(function (b) { if (b.classList.contains('ds-side__item') && !b.hasAttribute('data-ds-mini')) { b.setAttribute('role', 'menuitem'); mn.appendChild(b); } });
+        var keluar = mn.querySelector('.ds-side__item--out'); if (keluar) mn.appendChild(keluar);   // log keluar sentiasa terakhir
+        ft.insertBefore(mn, me);
+        api.menu = function (on) {
+          on = on == null ? mn.hidden : !!on; mn.hidden = !on; me.setAttribute('aria-expanded', String(on));
+          if (on) { var f = mn.querySelector('.ds-side__item:not([hidden])'); if (f) f.focus(); }
+        };
+        d.addEventListener('click', function (e) { if (!mn.hidden && !e.target.closest('.ds-side__ft')) api.menu(false); });
+      }
       syncTitles(); themeBtn(); placeLauncher();
       (mq.addEventListener ? mq.addEventListener('change', placeLauncher) : mq.addListener(placeLauncher));
       root.addEventListener('click', function (e) {
         var t = e.target.closest('[data-ds-menu]'); if (t) { root.classList.contains('is-open') ? api.close() : api.open(); return; }
         if (e.target.closest('.ds-scrim')) { api.close(); return; }
         if (e.target.closest('[data-ds-mini]')) { api.mini(!api.mini()); return; }
-        if (e.target.closest('[data-ds-present]')) { DS.present(true); return; }
+        if (e.target.closest('.ds-side__me')) { api.menu(); return; }
+        if (e.target.closest('[data-ds-present]')) { if (api.menu) api.menu(false); DS.present(true); return; }
+        if (e.target.closest('[data-ds-gaya]')) { DS.gaya.tukar(); return; }
         if (e.target.closest('[data-ds-theme]')) { var o = ['auto', 'light', 'dark'], c = o.indexOf(DS.theme.get()); DS.theme.set(o[(c + 1) % 3]); themeBtn(); return; }
         var it = e.target.closest('.ds-side__item');
+        if (it && api.menu && it.closest('.ds-side__menu')) api.menu(false);
         if (it && !it.disabled) { if (it.dataset.view) api.select(it.dataset.view); if (isMobile()) api.close(); }
       });
       root.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && api.menu && !$('.ds-side__menu').hidden) { api.menu(false); $('.ds-side__me').focus(); return; }
         if (e.key === 'Escape' && root.classList.contains('is-open')) { api.close(); var m = $('[data-ds-menu]'); if (m) m.focus(); return; }
         if (!e.target.classList || !e.target.classList.contains('ds-side__item') || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
         var v = items().filter(function (x) { return !x.hidden && !x.disabled && x.offsetParent; }), i = v.indexOf(e.target);
@@ -3822,6 +3933,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     });
     return { buka: buka, tutup: tutup, daftar: function (l) { lain = lain.concat(l || []); } };
   })();
+  DS.cmd.daftar([{ label: 'Tukar gaya: lapang / padat', kata: 'ketumpatan paparan', ikon: 'padat', fn: DS.gaya.tukar }]);
 
   w.DS = DS;
 })(window, document);
