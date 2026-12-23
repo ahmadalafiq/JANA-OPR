@@ -528,8 +528,20 @@ a.ds-card:active,.ds-card--klik:active{transform:translateY(0)}
 .ds-btn--icon{padding:0;width:36px}
 .ds-btn--icon.ds-btn--sm{width:30px}
 .ds-btn--block{width:100%}
-.ds-btn.is-busy{position:relative;color:transparent!important;pointer-events:none}
-.ds-btn.is-busy::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-color:var(--c) transparent var(--c) transparent;animation:ds-spin .7s linear infinite}
+/* Maklum balas butang (DS.tekan): ditekan → diproses → selesai. Berlaku pada semua butang app, bukan .ds-btn sahaja. */
+.is-tekan:not(:disabled):not([aria-disabled="true"]){scale:.95;filter:brightness(.88)}
+button,.ds-btn{-webkit-tap-highlight-color:transparent}
+.is-statik{position:relative}
+.is-busy{cursor:progress!important}
+.is-busy:not(.is-busy--teks):not(.is-busy--besar),.is-siap:not(.is-busy--besar){color:transparent!important}
+.is-busy:not(.is-busy--teks):not(.is-busy--besar)>*,.is-siap:not(.is-busy--besar)>*{opacity:0}
+.is-busy::after,.is-siap::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;box-sizing:border-box}
+.is-busy::after{border-radius:50%;border:2px solid;border-color:var(--tk,currentColor) transparent;animation:ds-spin .7s linear infinite}
+.is-siap::after{width:8px;height:14px;top:-3px;border:solid var(--tk,currentColor);border-width:0 2.5px 2.5px 0;rotate:45deg;animation:ds-siap .18s ease-out}
+.is-busy--besar>*{opacity:.45}
+.is-busy--besar::after{width:26px;height:26px}
+.is-busy--teks::after{position:static;display:inline-block;flex:none;width:14px;height:14px;margin:0 0 0 6px;vertical-align:-2px}
+@keyframes ds-siap{from{scale:.3;opacity:0}}
 .ds-link{background:none;border:0;padding:4px;color:var(--ds-brand-text);font-weight:600;cursor:pointer;font-size:var(--ds-fs-sm)}
 
 /* Borang */
@@ -3276,6 +3288,57 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     return w.length ? (w[0].charAt(0) + (w.length > 1 ? w[1].charAt(0) : '')).toUpperCase() : '?';
   };
 
+  /* ---------- Maklum balas butang (ditekan → diproses → selesai) ----------
+     Peringkat 1: kelas .is-tekan sebaik disentuh, untuk setiap butang (automatik).
+     Peringkat 2 & 3: pembungkus panggilan pelayan app memanggil DS.tekan.janji(promise), atau var siap = DS.tekan.mula(); … siap(true|false).
+     Butang yang baru ditekan memusing dan dikunci sehingga pelayan menjawab. Panggilan latar (chat, status online) tidak terjejas kerana
+     tiada butang ditekan pada saat itu. Kecualikan sesuatu bahagian dengan data-ds-tanpa-tunggu. */
+  DS.tekan = (function () {
+    var SEL = 'button,a.ds-btn,[role="button"]', TOLAK = '.ds-side,.ds-bar,.ds-kg,.exu-menu,[data-ds-tanpa-tunggu]', kini = null, kira = new WeakMap(), HAD = 360000;   // had masa satu panggilan Apps Script
+    function cari(e) { return e.target && e.target.closest ? e.target.closest(SEL) : null; }
+    /** Butang b dikira punca panggilan pelayan sehingga tugas semasa (dan microtask) selesai. */
+    function guna(b) { kini = b; setTimeout(function () { if (kini === b) kini = null; }, 0); }
+    w.addEventListener('pointerdown', function (e) {
+      var b = cari(e); if (!b || b.disabled) return;
+      var t0 = Date.now(); b.classList.add('is-tekan');
+      function lepas(x) {
+        w.removeEventListener('pointerup', lepas, true); w.removeEventListener('pointercancel', lepas, true);
+        setTimeout(function () { b.classList.remove('is-tekan'); }, x.type === 'pointercancel' ? 0 : Math.max(0, 160 - (Date.now() - t0)));   // sentuhan pantas masih kelihatan
+      }
+      w.addEventListener('pointerup', lepas, true); w.addEventListener('pointercancel', lepas, true);
+    }, true);
+    w.addEventListener('click', function (e) {
+      var b = cari(e);
+      if (b && b.classList.contains('is-busy')) { e.preventDefault(); e.stopImmediatePropagation(); return; }   // tekan dua kali
+      guna(b);
+    }, true);
+    function mula(b) {
+      b = b || kini;
+      if (!b || !b.isConnected || b.closest(TOLAK)) return function () {};
+      var n = kira.get(b) || 0, tamat = false; kira.set(b, n + 1);
+      if (!n) {
+        var cs = getComputedStyle(b), teks = b.disabled && b.textContent.trim().length > 1;   // app sudah mengunci dan menulis "Menyimpan…": kekalkan teksnya
+        b.classList.remove('is-siap'); b.style.setProperty('--tk', cs.color);
+        if (cs.position === 'static') b.classList.add('is-statik');
+        if (teks) b.classList.add('is-busy--teks'); else if (b.offsetHeight > 72) b.classList.add('is-busy--besar');
+        b.classList.add('is-busy'); b.setAttribute('aria-busy', 'true');
+      }
+      function siap(ok) {
+        if (tamat) return; tamat = true; clearTimeout(jam);
+        var m = kira.get(b) - 1; kira.set(b, m); if (m) return;
+        b.classList.remove('is-busy', 'is-busy--teks'); b.removeAttribute('aria-busy');
+        function kemas() { if (kira.get(b)) return; b.classList.remove('is-siap', 'is-statik', 'is-busy--besar'); b.style.removeProperty('--tk'); }
+        if (ok && b.isConnected && !teks) { b.classList.add('is-siap'); setTimeout(kemas, 900); } else kemas();
+      }
+      var jam = setTimeout(function () { siap(false); }, HAD);
+      return siap;
+    }
+    /** Tiada ✓ jika pelayan memulangkan { ok:false } atau { success:false }. */
+    function berjaya(r) { return !(r && (r.ok === false || r.success === false)); }
+    return { mula: mula, guna: guna, kini: function () { return kini; }, berjaya: berjaya,
+      janji: function (p, b) { var siap = mula(b); p.then(function (r) { siap(berjaya(r)); }, function () { siap(false); }); return p; } };
+  })();
+
   /* ---------- Modal ---------- */
   var stack = [];
   function lock() { d.documentElement.classList.toggle('ds-lock', stack.length > 0); }
@@ -3287,6 +3350,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
    */
   DS.modal = function (o) {
     o = o || {};
+    var punca = DS.tekan.kini();   // butang yang membuka dialog ini: ia yang memusing jika app memanggil pelayan selepas dialog ditutup
     return new Promise(function (resolve) {
       var dlg = d.createElement('dialog');
       dlg.className = 'ds-modal' + (o.size ? ' ds-modal--' + o.size : '');
@@ -3311,7 +3375,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       dlg.addEventListener('cancel', function (e) { if (o.dismissible === false) e.preventDefault(); });
       dlg.addEventListener('click', function (e) { if (e.target === dlg && o.dismissible !== false) dlg.close(); }); // klik latar
       dlg.addEventListener('close', function () {
-        stack.splice(stack.indexOf(dlg), 1); lock(); dlg.remove(); resolve(result);
+        stack.splice(stack.indexOf(dlg), 1); lock(); dlg.remove(); if (punca) DS.tekan.guna(punca); resolve(result);
       });
       d.body.appendChild(dlg); stack.push(dlg); lock();
       dlg.showModal();
@@ -3454,8 +3518,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   };
   /** Bungkus butang: DS.busy(btn, promise) */
   DS.busy = function (btn, p) {
-    btn.classList.add('is-busy'); btn.disabled = true;
-    return Promise.resolve(p).finally(function () { btn.classList.remove('is-busy'); btn.disabled = false; });
+    p = Promise.resolve(p); DS.tekan.janji(p, btn); btn.disabled = true;
+    return p.finally(function () { btn.disabled = false; });
   };
 
   /* ---------- RPC: google.script.run → Promise ---------- */
@@ -3467,7 +3531,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
    */
   DS.rpc = function (fn) {
     var args = Array.prototype.slice.call(arguments, 1);
-    return new Promise(function (ok, no) {
+    return DS.tekan.janji(new Promise(function (ok, no) {
       if (!(w.google && google.script && google.script.run)) return no(new Error('Buka melalui URL web app Apps Script.'));
       var tok = typeof DS.rpc.token === 'function' ? DS.rpc.token() : null;
       if (tok && DS.rpc.noToken.indexOf(fn) < 0) args.unshift(tok);
@@ -3478,7 +3542,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       });
       if (typeof r[fn] !== 'function') return no(new Error('Fungsi pelayan tiada: ' + fn));
       r[fn].apply(r, args);
-    });
+    }));
   };
   DS.rpc.token = null; DS.rpc.noToken = []; DS.rpc.onAuthError = null;
 
