@@ -872,13 +872,15 @@ html.ds-gated body{overflow:hidden}
 }
 /* Mudah alih: teks tidak dibesarkan sendiri bila pusing skrin; laci & modal tidak menolak skrol halaman */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.ds-side,.ds-modal__bd,.ds-table-wrap,.exu-pilih__ls{overscroll-behavior:contain}
+.ds-side,.ds-modal__bd,.exu-pilih__ls{overscroll-behavior:contain}
+.ds-table-wrap{overscroll-behavior-x:contain}   /* paksi x sahaja: contain menegak menahan leretan yang bermula di atas jadual, jadi halaman tidak bergerak */
 .ds-toasts{bottom:max(16px,env(safe-area-inset-bottom))}
 
 /* ---------- Bar bawah telefon (DS.shell, <div class="ds-shell" data-ds-bar="…">) ----------
    html.ds-ada-bar hanya diset apabila app memilihnya; app lain dan desktop tidak berubah. */
 .ds-bar{display:none}
 @media screen and (max-width:900px){
+  .ds-top{background:var(--ds-bg);backdrop-filter:none}   /* backdrop-filter menjadikan bar atas bekas position:fixed, jadi helaian launcher terkeluar di atas skrin */
   .ds-ada-bar{--ds-bar-h:calc(60px + env(safe-area-inset-bottom))}
   .ds-bar{position:fixed;left:0;right:0;bottom:0;z-index:calc(var(--ds-z-header) - 1);display:flex;box-sizing:border-box;height:var(--ds-bar-h);
     padding:0 4px env(safe-area-inset-bottom);background:var(--ds-surface);border-top:1px solid var(--ds-line)}
@@ -3678,9 +3680,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       if (!t) return;
       var dx = Math.abs(e.touches[0].clientX - t.x), dy = e.touches[0].clientY - t.y;
       if (!t.aktif) { if (Math.max(dx, Math.abs(dy)) < 6) return; if (dy <= dx || w.scrollY > 0) { t = null; return; } t.aktif = true; }
-      if (e.cancelable) e.preventDefault();
       t.n = Math.max(0, dy); papar(t.n);
-    }, { passive: false });
+    }, { passive: true });   // pasif: skrol tidak menunggu JS; tarikan asli dimatikan oleh overscroll-behavior dalam ds.css
     function henti(e) {
       if (!t) return;
       var x = t; t = null;
@@ -5153,7 +5154,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     '.btn:hover,.btn[aria-expanded="true"]{background:color-mix(in srgb,currentColor 12%,transparent)}',
     '.btn svg{width:20px;height:20px;fill:currentColor;stroke:none}',
     ':focus-visible{outline:3px solid var(--ring);outline-offset:2px}',
-    '.pn{position:absolute;right:0;top:calc(100% + 8px);z-index:900;width:360px;max-height:min(620px,calc(100dvh - 90px));display:flex;flex-direction:column;',
+    '.pn{text-align:left;position:absolute;right:0;top:calc(100% + 8px);z-index:900;width:360px;max-height:min(620px,calc(100dvh - 90px));display:flex;flex-direction:column;',
     'background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 48px rgba(16,24,40,.22);overflow:hidden;',
     'transform-origin:top right;animation:pop .14s cubic-bezier(.4,0,.2,1)}',
     '.pn[hidden]{display:none}',
