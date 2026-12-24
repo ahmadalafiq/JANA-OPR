@@ -400,6 +400,14 @@ body.ds{margin:0;background:var(--ds-bg);color:var(--ds-ink);font:var(--ds-fs-md
 .ds-side__t b{display:block;font-size:var(--ds-fs-md);font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ds-side__t small{display:block;font-size:12px;color:var(--ds-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ds-side__ln{flex:none;display:flex}
+/* Butang rumah ke Portal (DS.shell): desktop atas menu, telefon dalam bar atas */
+.ds-rumah{display:flex;align-items:center;gap:12px;flex:none;min-height:44px;margin:10px 8px 2px;padding:0 12px;border:1px solid var(--ds-brand-line);border-radius:var(--ds-r-lg);
+  background:var(--ds-brand-soft);color:var(--ds-brand-text);font:700 var(--ds-fs-md)/1.2 var(--ds-font);text-decoration:none!important}
+.ds-rumah:hover{border-color:currentColor}
+.ds-rumah:focus-visible{outline:2px solid var(--ds-focus);outline-offset:2px}
+.ds-rumah>.ds-ic{width:24px;height:24px;flex:none}
+.ds-top__act .ds-rumah{width:44px;height:44px;margin:0;padding:0;justify-content:center;border-radius:50%}
+.ds-top__act .ds-rumah>span{display:none}
 .ds-side__nav{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}
 .ds-side__sec{font-size:12px;font-weight:500;color:var(--ds-muted);padding:18px 10px 4px;white-space:nowrap;overflow:hidden;flex-shrink:0}
 .ds-side__sec:first-child{padding-top:4px}
@@ -430,6 +438,8 @@ body.ds{margin:0;background:var(--ds-bg);color:var(--ds-ink);font:var(--ds-fs-md
 /* Mod kecil (ikon sahaja) */
 .ds-shell.is-mini .ds-side__hd{flex-direction:column;padding:10px 6px;gap:6px}
 .ds-shell.is-mini :is(.ds-side__t,.ds-side__lbl,.ds-side__em){display:none}
+.ds-shell.is-mini .ds-side>.ds-rumah{justify-content:center;padding:0}
+.ds-shell.is-mini .ds-side>.ds-rumah>span{display:none}
 .ds-shell.is-mini .ds-side__sec{font-size:0;padding:8px 0 4px;margin:0 10px;border-top:1px solid var(--ds-line)}
 .ds-shell.is-mini .ds-side__sec:first-child{border-top:0;padding:0}
 .ds-shell.is-mini .ds-side__item{justify-content:center;padding:8px 0}
@@ -3923,6 +3933,17 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       var tgt = isMobile() ? $('.ds-top__act') : $('.ds-side__ln');
       if (tgt && l.parentNode !== tgt) tgt.appendChild(l);
       l.setAttribute('align', isMobile() ? 'right' : 'side');
+      letakRumah(l);
+    }
+    /* Butang rumah ke Portal: sentiasa kelihatan. Desktop: atas menu kiri; telefon: bar atas, sebelum launcher. */
+    function letakRumah(l) {
+      var u = ((w.SPBM_APPS || {}).portal || {}).url, a = root.querySelector('.ds-rumah'), nav = $('.ds-side__nav');
+      if (root.dataset.app === 'portal' || l.getAttribute('current') === 'portal' || !u || /GANTI/i.test(u)) return;
+      if (!a) {
+        a = d.createElement('a'); a.className = 'ds-rumah'; a.href = u; a.target = '_top'; a.title = 'Kembali ke INTEGRA Portal'; a.setAttribute('aria-label', a.title);
+        a.innerHTML = DS.icon('home') + '<span>Portal</span>';
+      }
+      if (isMobile()) l.parentNode.insertBefore(a, l); else if (nav) nav.parentNode.insertBefore(a, nav);
     }
     function syncTitles() {
       items().forEach(function (b) { var t = b.querySelector('.ds-side__lbl'); if (t && !b.title) b.title = t.textContent.trim(); });
@@ -5346,7 +5367,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     '.ft{border-top:1px solid var(--line);padding:9px 14px;display:flex;align-items:center;gap:10px;font-size:12px;background:color-mix(in srgb,var(--hov) 40%,var(--bg))}',
     '.ft label{display:flex;align-items:center;gap:6px;cursor:pointer;flex:1;color:var(--ink)}',
     '.ft input{accent-color:var(--brand);width:15px;height:15px}',
-    '.ft a{color:var(--brand);font-weight:600;text-decoration:none;display:flex;gap:4px;align-items:center}.ft a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}',
+    '.pl{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:12px;background:var(--soft);color:var(--ds-brand-text,var(--brand));font-size:15px;font-weight:700;text-decoration:none}',
+    '.pl[hidden]{display:none}.pl:hover{box-shadow:inset 0 0 0 1px currentColor}.pl svg{width:24px;height:24px}',
     '.kbd{color:var(--mut);font-size:10.5px}',
     '@media (max-width:560px){',
     ' .pn{position:fixed;left:0;right:0;top:auto;bottom:0;width:100%;max-height:85dvh;border-radius:18px 18px 0 0;transform-origin:bottom center}',
@@ -5367,9 +5389,10 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         '<div class="scrim" hidden></div>' +
         '<div class="pn" role="dialog" aria-label="Aplikasi SPbM" hidden>' +
         '<div class="hd"><div class="ttl"><b></b><small class="kbd">Alt+A · Ctrl+K cari</small><button class="x" aria-label="Tutup">' + svg('x') + '</button></div>' +
+        '<a class="pl" target="_top">' + svg('home', '') + 'Kembali ke Portal</a>' +
         '<div class="sr">' + svg('search') + '<input type="search" placeholder="Cari aplikasi…" aria-label="Cari aplikasi"></div></div>' +
         '<div class="bd"></div>' +
-        '<div class="ft"><label><input type="checkbox" class="nt-pref"> Sentiasa buka di tab baharu</label><a class="pl" target="_top">' + svg('home', '') + 'Portal</a></div>' +
+        '<div class="ft"><label><input type="checkbox" class="nt-pref"> Sentiasa buka di tab baharu</label></div>' +
         '</div>';
       this.$btn = r.querySelector('.btn'); this.$pn = r.querySelector('.pn'); this.$bd = r.querySelector('.bd');
       this.$q = r.querySelector('input[type=search]'); this.$pref = r.querySelector('.nt-pref'); this.$scrim = r.querySelector('.scrim');
@@ -5427,7 +5450,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       var nt = this.$pref.checked, org = reg.org || {};
       this._r.querySelector('.ttl b').textContent = org.name || 'Aplikasi';
       var pl = this._r.querySelector('.pl');
-      if (reg.portal && ready(reg.portal.url)) { pl.href = reg.portal.url; pl.hidden = false; } else pl.hidden = true;
+      if (cur !== 'portal' && reg.portal && ready(reg.portal.url)) { pl.href = reg.portal.url; pl.hidden = false; } else pl.hidden = true;
       this._r.querySelector('.sr').hidden = (reg.apps || []).length < 7;
 
       var apps = (reg.apps || []).filter(function (a) {
