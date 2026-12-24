@@ -265,6 +265,10 @@ input[type=file]{min-height:24px}
   --ds-warn:#96600f; --ds-warn-soft:#f8efe0;
   --ds-bad:#c4320a;  --ds-bad-soft:#fdeee8; --ds-on-bad:#fff;   /* ralat ≠ jenama: merah-oren */
 
+  /* Emas & pingat (jadual). --ds-on-brand-gold = teks emas atas kepala --ds-brand-strong, sama dalam kedua-dua mod */
+  --ds-gold:#c9a24a; --ds-gold-soft:#faf0d7; --ds-on-brand-gold:#ffe08a;
+  --ds-medal-1:#f6e3a1; --ds-on-medal-1:#5f4600; --ds-medal-2:#e4e7eb; --ds-on-medal-2:#39414c; --ds-medal-3:#f3d8c2; --ds-on-medal-3:#6e3a12;
+
   /* Warna unit (Takwim) — guna untuk tag/kategori sahaja */
   --ds-unit-hem:#27479a; --ds-unit-sukan:#14683c; --ds-unit-koku:#d98b00; --ds-unit-lain:#6b7280;
 
@@ -312,6 +316,7 @@ input[type=file]{min-height:24px}
     --ds-ink:#e8edf2; --ds-ink-2:#b4bfcc; --ds-muted:#98a6b5; --ds-line:#2b3541; --ds-line-strong:#3a4654;
     --ds-ok:#5fd08f; --ds-ok-soft:#16302a; --ds-info:#93acff; --ds-info-soft:#1d2748;
     --ds-warn:#f2b45a; --ds-warn-soft:#3a2b12; --ds-bad:#ff8a84; --ds-bad-soft:#3a1d1b;
+    --ds-gold:#cfa84f; --ds-gold-soft:#332a16; --ds-medal-1:#4a3a10; --ds-on-medal-1:#ffe08a; --ds-medal-2:#39424e; --ds-on-medal-2:#e4e9ef; --ds-medal-3:#4a2c18; --ds-on-medal-3:#f5c4a0;
     color-scheme:dark;
   }
 }
@@ -324,6 +329,7 @@ input[type=file]{min-height:24px}
   --ds-ink:#e8edf2; --ds-ink-2:#b4bfcc; --ds-muted:#98a6b5; --ds-line:#2b3541; --ds-line-strong:#3a4654;
   --ds-ok:#5fd08f; --ds-ok-soft:#16302a; --ds-info:#93acff; --ds-info-soft:#1d2748;
   --ds-warn:#f2b45a; --ds-warn-soft:#3a2b12; --ds-bad:#ff8a84; --ds-bad-soft:#3a1d1b;
+  --ds-gold:#cfa84f; --ds-gold-soft:#332a16; --ds-medal-1:#4a3a10; --ds-on-medal-1:#ffe08a; --ds-medal-2:#39424e; --ds-on-medal-2:#e4e9ef; --ds-medal-3:#4a2c18; --ds-on-medal-3:#f5c4a0;
   color-scheme:dark;
 }
 
@@ -613,7 +619,7 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
 .ds-drop:hover,.ds-drop.is-over{border-color:var(--ds-brand);background:var(--ds-brand-soft);color:var(--ds-ink)}
 
 /* Lencana & cip */
-.ds-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--ds-r-pill);font-size:12px;font-weight:600;
+.ds-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--ds-r-pill);font-size:12px;font-weight:600;
   background:var(--ds-hover);color:var(--ds-ink-2);white-space:nowrap}
 .ds-badge--ok{background:var(--ds-ok-soft);color:var(--ds-ok)}
 .ds-badge--info{background:var(--ds-info-soft);color:var(--ds-info)}
@@ -631,12 +637,15 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
 .ds-alert--warn{border-color:var(--ds-warn);background:var(--ds-warn-soft)}.ds-alert--warn .ds-ic{color:var(--ds-warn)}
 .ds-alert--bad{border-color:var(--ds-bad);background:var(--ds-bad-soft)}.ds-alert--bad .ds-ic{color:var(--ds-bad)}
 
-/* Jadual */
-.ds-table-wrap{overflow:auto;border:1px solid var(--ds-line-soft);border-radius:var(--ds-r-lg);background:var(--ds-surface);max-height:var(--ds-table-h,none)}
+/* Titik status: hanya pil dalam lajur Status (cip, tag nama dan pil angka tiada titik) */
+.ds-table td[data-label="Status"] .ds-badge::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Jadual. Gaya A (lalai): kepala cerah, garisan halus. B .ds-table--kad: ranking. C .ds-table--eks: laporan. B dan C boleh dipakai tanpa .ds-table */
+.ds-table-wrap{overflow:auto;border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);background:var(--ds-surface);max-height:var(--ds-table-h,none)}
 .ds-table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--ds-fs-sm)}
-.ds-table th{position:sticky;top:0;z-index:1;background:var(--ds-surface);text-align:center;font-weight:500;font-size:var(--ds-fs-xs);color:var(--ds-muted);
-  padding:9px 12px;border-bottom:1px solid var(--ds-line);white-space:nowrap}
-.ds-table td{padding:8px 12px;border-bottom:1px solid var(--ds-line-soft);vertical-align:middle;text-align:center}
+.ds-table th{position:sticky;top:0;z-index:1;background:var(--ds-surface-2);text-align:center;font-weight:600;font-size:var(--ds-fs-xs);color:var(--ds-muted);
+  padding:11px 12px;border-bottom:1px solid var(--ds-line);white-space:nowrap}
+.ds-table td{padding:10px 12px;border-bottom:1px solid var(--ds-line-soft);vertical-align:middle;text-align:center}
 /* Standard: SEMUA header di tengah; sel di tengah (nombor, tarikh, status, tindakan). Teks panjang (nama, tajuk, catatan) guna .ds-l */
 .ds-table td.ds-l{text-align:left}
 .ds-table tbody tr:last-child td{border-bottom:0}
@@ -650,6 +659,33 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
 .ds-table th[aria-sort]{cursor:pointer}
 .ds-table th[aria-sort="ascending"]::after{content:" ▲";font-size:9px}
 .ds-table th[aria-sort="descending"]::after{content:" ▼";font-size:9px}
+/* B: setiap baris satu kad. Skrin sempit: app menyusun baris sendiri, jadi kad sel hanya untuk skrin lebar dan cetakan */
+@media screen and (min-width:1025px),print{
+  .ds-table--kad{border-collapse:separate;border-spacing:0 12px;margin-block:-12px}
+  .ds-table--kad th{background:none;border:0;padding-bottom:0}
+  .ds-table--kad td{background:var(--ds-surface);border-block:1px solid var(--ds-line)}
+  .ds-table--kad td:first-child{border-inline-start:1px solid var(--ds-line);border-start-start-radius:var(--ds-r-lg);border-end-start-radius:var(--ds-r-lg)}
+  .ds-table--kad td:last-child{border-inline-end:1px solid var(--ds-line);border-start-end-radius:var(--ds-r-lg);border-end-end-radius:var(--ds-r-lg)}
+  .ds-table--kad tr:has(>td){filter:drop-shadow(0 3px 6px rgba(41,33,24,.07))}
+  .ds-table--kad tr:has(.ds-pingat--1)>td{background:color-mix(in srgb,var(--ds-gold-soft) 45%,var(--ds-surface));border-color:var(--ds-gold)}
+}
+.ds-pingat{display:inline-grid;place-items:center;min-width:32px;height:32px;box-sizing:border-box;border-radius:var(--ds-r-pill);font-weight:700;
+  background:var(--ds-surface-2);color:var(--ds-ink-2);border:1px solid var(--ds-line-strong);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ds-pingat--1{background:var(--ds-medal-1);color:var(--ds-on-medal-1);border-color:var(--ds-gold)}
+.ds-pingat--2{background:var(--ds-medal-2);color:var(--ds-on-medal-2);border-color:color-mix(in srgb,currentColor 40%,transparent)}
+.ds-pingat--3{background:var(--ds-medal-3);color:var(--ds-on-medal-3);border-color:color-mix(in srgb,currentColor 50%,transparent)}
+/* C: kepala jenama, garis emas, baris berselang, <tr class="ds-jumlah">. :where() = warna sel bermakna app (capai, hampir, dipilih) menang */
+.ds-table--eks{border-collapse:separate;border-spacing:0}
+.ds-table--eks th{background:var(--ds-brand-strong);color:var(--ds-on-brand);font-weight:600;border-bottom:3px solid var(--ds-gold)}
+.ds-table--eks tr:has(+tr>th)>th:not([rowspan]){border-bottom:1px solid color-mix(in srgb,var(--ds-on-brand) 30%,transparent)}
+.ds-table--eks tr:first-child>th:first-child{border-start-start-radius:calc(var(--ds-r-lg) - 1px)}
+.ds-table--eks tr:first-child>th:last-child{border-start-end-radius:calc(var(--ds-r-lg) - 1px)}
+:where(.ds-table--eks) :where(td){background:var(--ds-surface)}
+:where(.ds-table--eks tr:nth-child(even)) :where(td){background:var(--ds-surface-2)}
+.ds-table--eks tr.ds-jumlah>td{background:var(--ds-gold-soft);font-weight:700}
+.ds-table--eks tr.ds-jumlah:not(:first-child)>td{border-top:2px solid var(--ds-gold)}
+.ds-table--eks tr.ds-jumlah:not(:last-child)>td{border-bottom:2px solid var(--ds-gold)}
+.ds-table--eks :is(th,td){-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* Jadual bertindan (telefon): <table class="ds-table ds-table--stack"> + <td data-label="Status"> → setiap baris jadi kad */
 @media (max-width:720px){
   .ds-table--stack thead{display:none}
@@ -863,7 +899,10 @@ html.ds-lock{overflow:hidden}
 
 /* ---------- 9. CETAK ---------- */
 @media print{
-  :root{--ds-bg:#fff;--ds-surface:#fff;--ds-ink:#000;--ds-muted:#444;--ds-line:#bbb}
+  /* mod gelap: kertas tetap cerah (kepala dan jalur jadual dicetak tepat). :root:root mengatasi kedua-dua blok gelap */
+  :root:root{--ds-bg:#fff;--ds-surface:#fff;--ds-surface-2:#faf9f7;--ds-surface-sunken:#f1efeb;--ds-ink:#000;--ds-ink-2:#333;--ds-muted:#444;--ds-line:#bbb;--ds-line-soft:#ddd;
+    --ds-brand-strong:#8f1d17;--ds-brand-soft:#fbeceb;--ds-brand-text:#b3261e;--ds-gold:#c9a24a;--ds-gold-soft:#faf0d7;
+    --ds-ok:#276b4d;--ds-ok-soft:#e6f1eb;--ds-warn:#96600f;--ds-warn-soft:#f8efe0;--ds-bad:#c4320a;--ds-bad-soft:#fdeee8}
   .ds-hd,.ds-tabs,.ds-toasts,.ds-noprint,spbm-launcher,.ds-side,.ds-top,.ds-scrim{display:none!important}
   .ds-shell{display:block}
   .ds-card,.ds-stat{box-shadow:none;break-inside:avoid}
@@ -912,7 +951,8 @@ html.ds-gated body{overflow:hidden}
   html.exu-cetak #print-zone{display:block!important;color:#000}
   #print-zone h1{font-size:16pt;margin:0 0 4px}
   #print-zone .exu-pz-m{font-size:9pt;color:#444;margin:0 0 10px}
-  #print-zone table{width:100%;border-collapse:collapse;font-size:9pt}
+  .ds-table--kad tr:has(>td){filter:none}
+  #print-zone table{width:100%;margin:0;border-collapse:collapse;font-size:9pt}
   #print-zone th,#print-zone td{border:1px solid #999;padding:3px 5px;position:static!important}
   #print-zone thead{display:table-header-group}
   #print-zone tr{break-inside:avoid}
