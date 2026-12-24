@@ -917,7 +917,7 @@ html.ds-gated body{overflow:hidden}
 .ds-gate__logo svg{width:100%;height:100%}
 /* logo app: sekat `svg{stroke:currentColor}` global dalam CSS app (cincin warna pada sempadan logo) */
 .ds-gate__logo>svg,.is-logo>svg,[data-ds-logo]>svg{stroke:none}
-.ds-gate__app{font-size:var(--ds-fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ds-muted)}
+.ds-gate__app{font-size:var(--ds-fs-xs);font-weight:700;letter-spacing:.06em;color:var(--ds-muted)}
 .ds-gate h2{margin:14px 0 6px;font-size:var(--ds-fs-xl)}
 .ds-gate__p{margin:0;color:var(--ds-ink-2);font-size:var(--ds-fs-sm);line-height:1.55;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 .ds-gate__m{margin:10px 0 0;padding:8px 10px;border-radius:var(--ds-r);background:var(--ds-hover);font-size:var(--ds-fs-xs);color:var(--ds-ink-2)}
@@ -4297,7 +4297,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
           ralat: 'Sesi tidak dapat disahkan sekarang. Cuba lagi sebentar.' }[jenis];
         isi = '<h2>' + tajuk + '</h2><p class="ds-gate__p">' + DS.esc(teks) + '</p>' + (msg && jenis !== 'luar' ? '<p class="ds-gate__m">' + DS.esc(msg) + '</p>' : '') +
           '<div class="ds-gate__act">' + (jenis === 'ralat' ? '<button class="ds-btn ds-btn--primary ds-btn--lg" data-cuba>Cuba lagi</button>' : '') +
-          (url ? '<a class="ds-btn ' + (jenis === 'ralat' ? '' : 'ds-btn--primary ') + 'ds-btn--lg" href="' + DS.esc(url) + '" target="_top" rel="noopener">' + DS.icon('shield') + '<span>' + (jenis === 'tiada' ? 'Buka INTEGRA Portal' : 'Log masuk melalui Portal SPBM') + '</span></a>' : '<p class="ds-gate__m">URL Portal belum ditetapkan.</p>') + '</div>';
+          (url ? '<a class="ds-btn ' + (jenis === 'ralat' ? '' : 'ds-btn--primary ') + 'ds-btn--lg" href="' + DS.esc(url) + '" target="_top" rel="noopener">' + DS.icon('shield') + '<span>' + (jenis === 'tiada' ? 'Buka INTEGRA Portal' : 'Log masuk melalui INTEGRA Portal') + '</span></a>' : '<p class="ds-gate__m">URL Portal belum ditetapkan.</p>') + '</div>';
       }
       g.innerHTML = '<div class="ds-gate__card"><div class="ds-gate__logo">' + logo + '</div><div class="ds-gate__app">' + DS.esc(namaApp()) + '</div>' + isi +
         '<p class="ds-gate__ft">Sektor Pembangunan Murid · PPD Subis</p></div>';
