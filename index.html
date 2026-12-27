@@ -623,6 +623,21 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
 .ds-search .ds-input{padding-left:34px}
 .ds-check{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:var(--ds-fs-sm)}
 .ds-check input{accent-color:var(--ds-brand);width:16px;height:16px}
+.ds-pilih{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px 6px 10px;border:1px solid var(--ds-line-strong);border-radius:18px;background:var(--ds-surface);font-size:var(--ds-fs-sm);font-weight:500;cursor:pointer}
+.ds-pilih input{-webkit-appearance:none;appearance:none;flex:none;display:grid;width:18px;height:18px;margin:0;border:1.5px solid currentColor;border-radius:5px;outline:none;cursor:inherit;opacity:.7}
+.ds-pilih input[type=radio]{border-radius:50%}
+.ds-pilih input::after{content:"";background:var(--ds-on-brand);-webkit-mask:var(--ds-i-tanda) center/14px no-repeat;mask:var(--ds-i-tanda) center/14px no-repeat;transform:scale(0);transition:transform var(--ds-dur-2) var(--ds-ease-out)}
+.ds-pilih input:checked{background:var(--ds-brand);border-color:var(--ds-brand);opacity:1}
+.ds-pilih input:checked::after{transform:none}
+.ds-pilih:has(input:checked){background:var(--ds-brand-soft);border-color:var(--ds-brand);color:var(--ds-brand-text)}
+.ds-pilih:has(input:focus-visible){outline:2px solid var(--ds-focus);outline-offset:2px}
+.ds-pilih:has(input:disabled){opacity:.5}
+@media (forced-colors:active){.ds-pilih input{-webkit-appearance:auto;appearance:auto}.ds-pilih input::after{content:none}}
+@media (pointer:coarse),(max-width:900px){.ds-pilih{min-height:44px;border-radius:22px}}
+.ds-draf{flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ds-draf span{flex:1 1 280px}
+.ds-luar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:calc(var(--ds-z-toast) - 1);transform:translateX(-50%);width:max-content;
+  padding:8px 16px;border-radius:18px;background:var(--ds-ink);color:var(--ds-surface);font:600 var(--ds-fs-sm)/1.4 var(--ds-font);pointer-events:none}
 .ds-form{display:grid;gap:var(--ds-s3);grid-template-columns:repeat(auto-fill,minmax(var(--ds-col,220px),1fr))}
 .ds-form .ds-field--full{grid-column:1/-1}
 .ds-drop{border:2px dashed var(--ds-line-strong);border-radius:var(--ds-r-lg);padding:28px 16px;text-align:center;cursor:pointer;background:var(--ds-surface-2);color:var(--ds-muted)}
@@ -716,7 +731,7 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
 .ds-empty h3{margin:0;color:var(--ds-ink);font-size:var(--ds-fs-lg);letter-spacing:-.01em}
 .ds-empty p{margin:0;max-width:42ch;font-size:var(--ds-fs-sm);line-height:1.55}
 .ds-empty .ds-btn{margin-top:12px}
-.ds-empty__m{margin-top:6px;padding:6px 10px;border-radius:var(--ds-r);background:var(--ds-surface-sunken);font:var(--ds-fs-xs)/1.4 var(--ds-mono);color:var(--ds-ink-2);max-width:52ch;overflow-wrap:anywhere}
+.ds-empty__m{margin-top:6px;padding:6px 10px;border-radius:var(--ds-r);background:var(--ds-surface-sunken);font:var(--ds-fs-xs)/1.4 var(--ds-mono);color:var(--ds-ink-2);max-width:52ch;overflow-wrap:anywhere;white-space:pre-line}
 /* Ilustrasi keadaan (DS.ilus): garis currentColor + isian lembut jenama */
 .ds-ilus{width:120px;height:90px;margin-bottom:10px;color:var(--ds-muted);fill:none;stroke:none}  /* sekat svg{stroke} global CSS app */
 .ds-ilus .b{fill:var(--ds-brand-soft);stroke:none}.ds-ilus .s{fill:var(--ds-surface);stroke:currentColor;stroke-width:2}
@@ -774,6 +789,8 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
 .ds-kg__mh button .ds-ic{width:14px;height:14px}
 .ds-kg__m:hover .ds-kg__mh button,.ds-kg__mh button:focus-visible{opacity:1}.ds-kg__mh button:hover{color:var(--ds-bad)}
 .ds-kg__x{white-space:pre-wrap;overflow-wrap:anywhere}
+.ds-kg__st{margin-top:2px;font-size:var(--ds-fs-xs);color:var(--ds-muted)}.ds-kg__st b{color:var(--ds-bad)}
+.ds-kg__st button{min-height:44px;padding:0 16px 0 0;border:0;background:none;color:var(--ds-brand-text);font:600 var(--ds-fs-xs) var(--ds-font);cursor:pointer}
 .ds-kg__x a{color:var(--ds-link,var(--ds-brand))}
 .ds-kg__tag{color:var(--ds-brand-text);font-weight:700}.ds-kg__tag.is-me{background:var(--ds-brand);color:var(--ds-on-brand);border-radius:4px;padding:0 3px}
 .ds-kg__mut{color:var(--ds-muted);font-weight:400}
@@ -792,7 +809,7 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
 @media print{.ds-kg{display:none!important}}
 
 /* Mod pembentangan (DS.present) */
-html.ds-present .ds-side,html.ds-present .ds-top,html.ds-present .ds-scrim,html.ds-present .ds-toasts,html.ds-present .ds-kg{display:none!important}
+html.ds-present .ds-side,html.ds-present .ds-top,html.ds-present .ds-scrim,html.ds-present .ds-toasts,html.ds-present .ds-luar,html.ds-present .ds-kg{display:none!important}
 html.ds-present .ds-shell{grid-template-columns:1fr!important}
 html.ds-present .ds-shell__main{min-height:100dvh}
 .ds-present-x{position:fixed;right:16px;top:16px;z-index:var(--ds-z-toast);display:flex;align-items:center;gap:8px;padding:8px 14px;border:0;border-radius:var(--ds-r-pill);
@@ -913,7 +930,7 @@ html.ds-lock{overflow:hidden}
   :root:root{--ds-bg:#fff;--ds-surface:#fff;--ds-surface-2:#faf9f7;--ds-surface-sunken:#f1efeb;--ds-ink:#000;--ds-ink-2:#333;--ds-muted:#444;--ds-line:#bbb;--ds-line-soft:#ddd;
     --ds-brand-strong:#7d1523;--ds-brand-soft:#fbf1f2;--ds-brand-text:#9b1c2c;--ds-gold:#c9a24a;--ds-gold-soft:#faf0d7;
     --ds-ok:#276b4d;--ds-ok-soft:#e6f1eb;--ds-warn:#96600f;--ds-warn-soft:#f8efe0;--ds-bad:#c4320a;--ds-bad-soft:#fdeee8}
-  .ds-hd,.ds-tabs,.ds-toasts,.ds-noprint,spbm-launcher,.ds-side,.ds-top,.ds-scrim{display:none!important}
+  .ds-hd,.ds-tabs,.ds-toasts,.ds-luar,.ds-noprint,spbm-launcher,.ds-side,.ds-top,.ds-scrim{display:none!important}
   .ds-shell{display:block}
   .ds-card,.ds-stat{box-shadow:none;break-inside:avoid}
 }
@@ -1002,7 +1019,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .ds-bar [aria-current="page"]{color:var(--ds-brand-text);font-weight:700}
   .ds-ada-bar .ds-top__menu,.ds-ada-bar .ds-di-bar{display:none}
   .ds-ada-bar .ds-shell__main{padding-bottom:var(--ds-bar-h)}
-  .ds-ada-bar .ds-toasts{bottom:calc(var(--ds-bar-h) + 12px)}
+  .ds-ada-bar :is(.ds-toasts,.ds-luar){bottom:calc(var(--ds-bar-h) + 12px)}
   html.ds-present .ds-bar,html.ds-gated .ds-bar{display:none}
 }
 
@@ -3298,7 +3315,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
 
 /* ==========================================================================
    SPBM DS — JavaScript bersama (tanpa kebergantungan)
-   API:  DS.modal · DS.alert · DS.confirm · DS.prompt · DS.toast · DS.empty · DS.ralat · DS.skel · DS.ilus · DS.loading · DS.open · DS.kongsi · DS.present · DS.pusat (log masuk Portal) · DS.cmd (Ctrl+K) · DS.tapis (helaian tapisan telefon)
+   API:  DS.modal · DS.alert · DS.confirm · DS.prompt · DS.toast · DS.empty · DS.ralat · DS.skel · DS.ilus · DS.loading · DS.open · DS.kongsi · DS.present · DS.pusat (log masuk Portal) · DS.cmd (Ctrl+K) · DS.tapis (helaian tapisan telefon) · DS.draf · DS.mesej
          DS.rpc (google.script.run → Promise) · DS.store · DS.go · DS.esc · DS.fmt · DS.icon
    Semua app guna fungsi ini — JANGAN guna alert()/confirm()/prompt() pelayar lagi.
    ========================================================================== */
@@ -3508,13 +3525,29 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     });
   };
 
+  /* ---------- Mesej ralat ----------
+     DS.mesej(e): ralat teknikal → BM yang jelas (teks asal dalam konsol); mesej lain kekal tepat. */
+  var RALAT = [
+    [/^(Failed to fetch|Network ?(error|request failed)|Load failed|fetch failed|net::ERR|Connection failure|Address unavailable|The (network|Internet) connection)/i, 'Tidak dapat menghubungi pelayan. Semak sambungan internet, kemudian cuba lagi.'],
+    [/^(Exceeded maximum execution|Lock timeout|(Service|signal|The \w+) .*(timed out|aborted))/i, 'Pelayan lambat menjawab. Semak sama ada perubahan sudah disimpan sebelum cuba lagi.'],
+    [/^(Service (invoked too many|using too much)|Too many simultaneous|There (are|were) too many|Quota exceeded|(We.re sorry, a |A |Internal )?server error|Service .*(error|unavailable|failed)|Unexpected error|Request failed for )/i, 'Pelayan Google sibuk atau terganggu. Tunggu sebentar, kemudian cuba lagi.'],
+    [/^(You do not have permission|Authorization is required|Access denied)/i, 'Akses Google ditolak. Maklumkan kepada admin.'],
+    [/^(Cannot (read|set|access)|can't access|Unexpected (token|end)|Script error|Maximum call stack|\[object |[^:]+ is (not (a function|an object|defined|iterable|valid JSON)|undefined|null)\b)/i, 'Ralat dalam app. Muat semula halaman dan cuba lagi. Jika berulang, maklumkan kepada admin.']
+  ];
+  DS.mesej = function (e) {
+    var s = String((e && e.message) || e || ''), awal = (/^(\W*Gagal[^:]*: )?/.exec(s))[0];   // "Gagal menyimpan: " daripada app kekal
+    var m = s.slice(awal.length).replace(/^(\w*(Error|Exception):\s*)+/, '').replace(/^(SESI|AKSES|SESI_TAMAT|TIADA_AKSES):\s*/, '');
+    var r = RALAT.filter(function (x) { return x[0].test(m); })[0]; if (r) console.warn(m);
+    return awal + (r ? r[1] : m);
+  };
+
   /* ---------- Toast ---------- */
   var tbox;
   /** DS.toast('Disimpan', 'ok'|'bad'|'warn'|'info', ms=4000, { aksi: { label:'Buat asal', fn } })
    *  ms=0 → kekal sehingga ditutup. Bar masa di bawah; hover menjeda. Pulang: fungsi tutup. */
   var kurangGerak = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)');
   DS.toast = function (msg, type, ms, o) {
-    type = type || 'info'; o = o || {};
+    type = type || 'info'; o = o || {}; if (type === 'bad') msg = DS.mesej(msg);
     if (DS.present && DS.present.on()) { DS.present._held++; return function () {}; }   // mod pembentangan: notifikasi ditahan
     if (!tbox) { tbox = d.createElement('div'); tbox.className = 'ds-toasts'; tbox.setAttribute('role', 'status'); tbox.setAttribute('aria-live', 'polite'); d.body.appendChild(tbox); }
     var t = d.createElement('div'), lama = ms === 0 ? 0 : (ms || (type === 'bad' ? 7000 : 4000));
@@ -3578,7 +3611,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   /** DS.ralat(el, err, { cuba: fn, tajuk }) — gagal memuatkan: mesej bersih + "Cuba lagi" */
   DS.ralat = function (el, e, o) {
     o = o || {};
-    var m = String((e && e.message) || e || '').replace(/^(Error|TypeError|Exception):\s*/i, '').replace(/^(SESI|AKSES|SESI_TAMAT|TIADA_AKSES):\s*/, '').split('\n')[0];
+    var m = DS.mesej(e);
     return DS.empty(el, { ilus: 'ralat', kelas: 'ds-empty--ralat', tajuk: o.tajuk || 'Gagal memuatkan data', teks: 'Semak sambungan internet anda, kemudian cuba lagi.',
       html: m ? '<div class="ds-empty__m">' + DS.esc(m) + '</div>' : '', aksi: o.cuba ? { label: 'Cuba lagi', ikon: 'refresh', fn: o.cuba } : null });
   };
@@ -3650,6 +3683,60 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     set: function (k, v) { try { localStorage.setItem(this.ns + ':' + k, JSON.stringify(v)); } catch (e) {} },
     del: function (k) { try { localStorage.removeItem(this.ns + ':' + k); } catch (e) {} }
   };
+
+  /* ---------- Draf borang ----------
+     DS.draf({ id, pemilik: () => emel, ambil: () => ({ medan: nilai }), pulih: (obj) => {…} }) → simpan() · ada() · buang() · jalur(el)
+     ambil(): null = borang kosong (draf dipadam); undefined = draf tidak disentuh. Medan dengan No. KP/telefon tidak disimpan. */
+  DS.draf = (function () {
+    var semua = [], AWAL = 'draf:', HAD = 7 * 86400000,
+      SULIT = /(^|\D)(\d{6}[\s./\u2013\u2014-]*\d{2}[\s./\u2013\u2014-]*\d{4}|(\+?60|0)[\s/\u2013\u2014-]?\d([\s()./\u2013\u2014-]{0,2}\d){7,9})(?!\d)/;   // No. KP | telefon
+    function draf(o) {
+      var k = AWAL + o.id, jam = 0, api;
+      function saya() { return String(o.pemilik() || '').toLowerCase(); }
+      function baca() {
+        var x = DS.store.get(k, null);
+        if (x && !(Date.now() - x.t < HAD)) { DS.store.del(k); x = null; }
+        return x && saya() && x.e === saya() ? x : null;
+      }
+      function tulis() {
+        var v = saya() ? o.ambil() : undefined, bersih = {}, n = 0; if (v === undefined) return;
+        Object.keys(v || {}).forEach(function (m) { if (!SULIT.test(JSON.stringify(v[m]))) { bersih[m] = v[m]; n++; } });
+        if (n) DS.store.set(k, { e: saya(), t: Date.now(), o: bersih }); else DS.store.del(k);
+      }
+      api = {
+        simpan: function () { clearTimeout(jam); jam = setTimeout(tulis, 400); },
+        ada: function () { var x = baca(); return x && x.o; },
+        buang: function () { clearTimeout(jam); DS.store.del(k); },
+        jalur: function (el) {
+          el = sasaran(el); if (!el) return;
+          var x = baca(); if (!x) { el.innerHTML = ''; return; }
+          el.innerHTML = '<div class="ds-alert ds-draf"><span>Draf belum disimpan (' + DS.esc(DS.fmt.dateTime(x.t)) + ').</span>' +
+            '<button type="button" class="ds-btn ds-btn--primary ds-btn--sm">Sambung draf</button><button type="button" class="ds-btn ds-btn--sm">Buang</button></div>';
+          var b = el.querySelectorAll('button');
+          b[0].onclick = function () { clearTimeout(jam); DS.store.set(k, x); el.innerHTML = ''; o.pulih(x.o); };   // draf yang dipapar, bukan yang baru ditaip
+          b[1].onclick = function () { api.buang(); el.innerHTML = ''; };
+        }
+      };
+      semua.push(api); return api;
+    }
+    draf.buangSemua = function () {
+      semua.forEach(function (x) { x.buang(); });   // termasuk simpanan tertangguh
+      try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(DS.store.ns + ':' + AWAL) === 0) localStorage.removeItem(k); }); } catch (e) {}
+    };
+    return draf;
+  })();
+
+  /* ---------- Jalur luar talian ---------- */
+  (function () {
+    var el;
+    function semak() {
+      if (navigator.onLine !== false) { if (el) el.remove(); return; }
+      if (!el) { el = d.createElement('div'); el.className = 'ds-luar'; el.setAttribute('role', 'status'); }
+      d.body.appendChild(el); el.textContent = 'Luar talian. Semak sambungan internet.';
+    }
+    w.addEventListener('offline', semak); w.addEventListener('online', semak);
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', semak); else semak();
+  })();
 
   /* ---------- Navigasi (selamat dalam iframe Apps Script) ---------- */
   /** DS.go(url, newTab) — tab sama guna _top (wajib dalam GAS), tab baharu guna _blank */
@@ -3859,6 +3946,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
        medan: ['#fUnit', '#fPic', '#d1'],  // kawalan yang dipindahkan ke helaian (bersama label / .ds-field pembungkusnya)
        kira:  function () { return 2; },   // pilihan: bilangan tapisan aktif (lalai: medan yang ada nilai)
        semula: function () { … },          // kosongkan tapisan & lukis semula
+       hasil: function () { return 8; },   // pilihan: "Tunjuk 8 program"; null = belum diketahui
+       kata: 'program',
        id: 'ds-tapis'                      // pilihan: wajib berbeza jika app ada lebih daripada satu set tapisan
      });
      tapis.kira()  → kemas kini lencana selepas app menukar nilai sendiri (perubahan oleh pengguna dikira automatik).
@@ -3883,6 +3972,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       T.kira = function () {
         var n = T.o.kira ? T.o.kira() : T.isi.filter(function (x) { return kawalan(x.n).some(function (c) { return /^(checkbox|radio)$/.test(c.type) ? c.checked : c.value; }); }).length;
         lencana.textContent = n || ''; lencana.hidden = !n; btn.setAttribute('aria-label', n ? 'Tapis, ' + n + ' tapisan aktif' : 'Tapis');
+        var h = T.o.hasil && T.o.hasil();
+        dlg.querySelector('[data-tutup]').textContent = 'Tunjuk ' + (h == null ? 'hasil' : DS.fmt.num(h) + ' ' + (T.o.kata || 'hasil'));
       };
       T.pasang = function (o) {
         var fokus = dlg.contains(d.activeElement) && d.activeElement.id, lama = T.isi, bekas = typeof o.bekas === 'string' ? d.querySelector(o.bekas) : o.bekas;
@@ -3900,7 +3991,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         susun(); T.kira();
         if (fokus && dlg.open && (fokus = d.getElementById(fokus))) fokus.focus();
       };
-      btn.onclick = function () { DS.modal.show(dlg); };
+      btn.onclick = function () { T.kira(); DS.modal.show(dlg); };
       dlg.querySelector('[data-tutup]').onclick = function () { dlg.close(); };
       dlg.querySelector('[data-semula]').onclick = function () { T.o.semula(); T.kira(); };
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
@@ -4083,7 +4174,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
      DS.kongsi.nama(emel) · DS.kongsi.online(emel) · DS.kongsi.buka() · DS.kongsi.tutup() · DS.kongsi.segar()
      Pelayan: shared/gs/Kongsi.gs → kongsi(auth, op, arg). Notifikasi dalam app sahaja (tiada emel). */
   DS.kongsi = (function () {
-    var K = { cfg: null, nama: {}, ahli: [], online: {}, kini: 0, onMs: 75000, msg: [], akhir: -1, nv: '', baca: 0, timer: 0, sibuk: false, mula1: true, tag: {} };
+    var K = { cfg: null, nama: {}, ahli: [], online: {}, kini: 0, onMs: 75000, msg: [], akhir: -1, nv: '', baca: 0, timer: 0, sibuk: false, mula1: true, tag: {}, tunggu: [], giliran: Promise.resolve() };
     var panel, list, ta, menu, badgeEl, mi = -1, mItems = [];
     function $p(s) { return panel.querySelector(s); }
     function kunciBaca() { return 'kg:baca:' + K.cfg.app + ':' + K.cfg.emel; }
@@ -4118,6 +4209,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       ta.addEventListener('input', function () { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; cadang(); });
       ta.addEventListener('blur', function () { setTimeout(function () { menu.hidden = true; }, 150); });
       list.addEventListener('click', function (e) {
+        var c = e.target.closest('[data-cuba],[data-bt]'), m = c && K.tunggu[+(c.dataset.cuba || c.dataset.bt)];
+        if (m) { if (c.dataset.cuba) kirim(m, true); else { K.tunggu.splice(K.tunggu.indexOf(m), 1); lukis(); } return; }
         var b = e.target.closest('[data-pd]'); if (!b) return;
         DS.confirm('Padam mesej ini?', { danger: true, ok: 'Padam' }).then(function (y) {
           if (y) K.cfg.panggil('padam', { id: +b.dataset.pd }).then(function () { tanda(+b.dataset.pd); }).catch(function (x) { DS.toast(x.message || String(x), 'bad'); });
@@ -4138,18 +4231,23 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         K.kini = r.kini; K.online = r.online || {}; K.onMs = r.onlineMs || 75000; if (r.admin !== undefined) K.cfg.admin = !!r.admin;
         if (r.nama) { K.nama = r.nama; K.nv = r.nv; K.ahli = r.ahli || K.ahli; }
         terima(r.mesej || [], !K.mula1);
+        // K.akhir hanya maju ikut mesej yang ditarik detak: ID mesej sendiri atau r.akhir boleh melangkau mesej orang lain
+        K.akhir = (r.mesej || []).reduce(function (a, x) { return Math.max(a, x.id); }, Math.max(0, K.akhir));
         (r.padam || []).forEach(function (id) { K.msg.forEach(function (x) { if (x.id === id && !x.d) { x.d = true; x.x = ''; x.g = []; } }); });
         lukis('akhir');
-        if (r.akhir > K.akhir) K.akhir = r.akhir;
         K.mula1 = false; segar(); jadual();
       }).catch(function (e) { K.sibuk = false; if (/SESI_TAMAT|AKSES_TAMAT|AUTH/.test(String(e && e.message || e))) return api.henti(); jadual(); });
     }
-    function terima(m, baharu) {
+    function terima(m, baharu, sendiri) {
       var ada = {}; K.msg.forEach(function (x) { ada[x.id] = 1; });
       var dapat = m.filter(function (x) { return !ada[x.id]; });
       if (!dapat.length) return;
+      // mesej saya tiba melalui poll dahulu: buang mesej sementaranya
+      if (!sendiri) dapat.forEach(function (x) {
+        var p = x.e === K.cfg.emel && K.tunggu.filter(function (y) { return y.cuba && y.x === x.x && (y.s < 0 ? x.t > y.t - 120000 : x.id > y.s); })[0];
+        if (p) { p.siap = true; K.tunggu.splice(K.tunggu.indexOf(p), 1); }
+      });
       K.msg = K.msg.concat(dapat).sort(function (a, b) { return a.id - b.id; });
-      dapat.forEach(function (x) { if (x.id > K.akhir) K.akhir = x.id; });
       if (baharu) dapat.forEach(function (x) {
         if (x.e !== K.cfg.emel && x.g.indexOf(K.cfg.emel) >= 0 && x.id > K.baca && !terbuka()) DS.toast('@' + nama(x.e) + ' menyebut anda: ' + x.x.slice(0, 120), 'info', 8000);
       });
@@ -4166,20 +4264,21 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     function lukis(skrol) {
       if (!list) return;
       var bawah = list.scrollHeight - list.scrollTop - list.clientHeight < 60, h = '', hari = '';
-      K.msg.forEach(function (x) {
-        var dh = new Date(x.t).toDateString();
+      K.msg.concat(K.tunggu).forEach(function (x) {
+        var n = K.tunggu.indexOf(x), dh = new Date(x.t).toDateString();
         if (dh !== hari) { hari = dh; h += '<div class="ds-kg__hari">' + DS.fmt.date(x.t) + '</div>'; }
         var me = x.e === K.cfg.emel;
         h += '<div class="ds-kg__m' + (me ? ' is-me' : '') + (x.g.indexOf(K.cfg.emel) >= 0 ? ' is-tag' : '') + '">' + (me ? '' : av(x.e)) +
           '<div class="ds-kg__b"><div class="ds-kg__mh"><b title="' + DS.esc(x.e) + '">' + DS.esc(me ? 'Anda' : nama(x.e)) + '</b><time>' + masa(x.t) + '</time>' +
-          (!x.d && (me || K.cfg.admin) ? '<button type="button" data-pd="' + x.id + '" title="Padam mesej" aria-label="Padam mesej">' + DS.icon('trash') + '</button>' : '') + '</div>' +
-          (x.d ? '<i class="ds-kg__mut">Mesej dipadam</i>' : '<div class="ds-kg__x">' + teks(x) + '</div>') + '</div></div>';
+          (!x.d && n < 0 && (me || K.cfg.admin) ? '<button type="button" data-pd="' + x.id + '" title="Padam mesej" aria-label="Padam mesej">' + DS.icon('trash') + '</button>' : '') + '</div>' +
+          (x.d ? '<i class="ds-kg__mut">Mesej dipadam</i>' : '<div class="ds-kg__x">' + teks(x) + '</div>') +
+          (n < 0 ? '' : '<div class="ds-kg__st">' + (x.gagal ? '<b>Tidak dihantar.</b> ' + DS.esc(x.gagal) + '<br><button type="button" data-cuba="' + n + '">Cuba lagi</button><button type="button" data-bt="' + n + '">Buang</button>' : 'Menghantar…') + '</div>') + '</div></div>';
       });
       var lb = $p('[data-k=lama]'); list.innerHTML = ''; list.appendChild(lb);
       lb.hidden = !K.msg.length || K.msg[0].id <= 1;
       list.insertAdjacentHTML('beforeend', h || '<div class="ds-kg__kosong">' + DS.icon('chat') + '<p>Belum ada mesej. Mulakan perbualan — taip <b>@</b> untuk tag pengguna.</p></div>');
       if (skrol === 'akhir' && (bawah || K.mula1)) list.scrollTop = list.scrollHeight;
-      if (terbuka()) { K.baca = K.akhir; DS.store.set(kunciBaca(), K.baca); }
+      if (terbuka()) { K.baca = Math.max(K.baca, K.akhir); DS.store.set(kunciBaca(), K.baca); }
     }
     function segar() {
       // lencana: mesej belum dibaca daripada orang lain; "@" jika ada tag kepada saya
@@ -4203,11 +4302,27 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     function hantar() {
       var t = ta.value.trim(); if (!t) return;
       var tag = Object.keys(K.tag).filter(function (lbl) { return t.indexOf('@' + lbl) >= 0; }).map(function (lbl) { return K.tag[lbl]; });
-      ta.disabled = true;
-      K.cfg.panggil('hantar', { teks: t, tag: tag }).then(function (r) {
-        ta.disabled = false; ta.value = ''; ta.style.height = ''; K.tag = {}; ta.focus();
-        K.baca = Math.max(K.baca, (r.mesej[0] || {}).id || 0); terima(r.mesej || [], false); lukis('akhir'); list.scrollTop = list.scrollHeight; segar();
-      }).catch(function (e) { ta.disabled = false; DS.toast(e.message || String(e), 'bad'); });
+      ta.value = ''; ta.style.height = ''; K.tag = {}; menu.hidden = true; ta.focus();
+      var m = { e: K.cfg.emel, t: Date.now(), x: t, g: tag, s: K.akhir };
+      K.tunggu.push(m); kirim(m); list.scrollTop = list.scrollHeight;
+    }
+    /** Hantar mengikut giliran. ulang: semak dahulu sama ada pelayan sudah menerimanya. */
+    function kirim(m, ulang) {
+      var cfg = K.cfg; m.gagal = ''; lukis();
+      function luput() { return K.cfg !== cfg || m.siap; }
+      function masuk(r, sendiri) { terima(r && r.mesej || [], false, sendiri); }
+      K.giliran = K.giliran.then(function () { return luput() || !ulang ? null : cfg.panggil('detak', { sejak: m.s < 0 ? undefined : m.s, nv: K.nv }); }).then(function (r) {
+        if (luput()) return;
+        masuk(r); if (m.siap) return;
+        m.cuba = true; return cfg.panggil('hantar', { teks: m.x, tag: m.g });
+      }).then(function (r) {
+        if (K.cfg !== cfg) return;
+        var i = K.tunggu.indexOf(m); if (i >= 0) K.tunggu.splice(i, 1);
+        masuk(r, true); lukis('akhir'); segar();
+      }).catch(function (e) {
+        if (luput()) return;
+        m.gagal = DS.mesej(e) || 'Cuba lagi.'; lukis('akhir'); if (!terbuka()) DS.toast('Mesej chat tidak dihantar. ' + m.gagal, 'bad');
+      });
     }
     function soalan() { var v = ta.value.slice(0, ta.selectionStart), i = v.lastIndexOf('@'); if (i < 0 || (i > 0 && /\S/.test(v.charAt(i - 1)))) return null; var q = v.slice(i + 1); return /\n/.test(q) || q.length > 30 ? null : { i: i, q: q.toLowerCase() }; }
     function cadang() {
@@ -4249,7 +4364,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       mula: function (cfg) {
         api.henti();
         K.cfg = { app: cfg.app || 'app', panggil: cfg.panggil, emel: String(cfg.emel || '').toLowerCase(), admin: !!cfg.admin };
-        K.baca = DS.store.get(kunciBaca(), 0); K.mula1 = true; K.sibuk = false; K.tag = {};
+        K.baca = DS.store.get(kunciBaca(), 0); K.mula1 = true; K.sibuk = false; K.tag = {}; K.tunggu = []; K.giliran = Promise.resolve();
         bina(); detak();
       },
       henti: function () {
@@ -4373,7 +4488,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         return DS.confirm('Log keluar dari SEMUA app SPbM pada peranti ini? Anda perlu memasukkan kod emel semula untuk log masuk.', { title: 'Log keluar', ok: 'Log keluar', danger: true }).then(function (y) {
           if (!y) return false;
           var s = P.sesi;
-          return P.cfg.panggil('pusatKeluar', s).catch(function () {}).then(function () { DS.pusat.tamat('SESI_TAMAT: Anda telah log keluar.'); return true; });
+          return P.cfg.panggil('pusatKeluar', s).catch(function () {}).then(function () { DS.pusat.tamat('SESI_TAMAT: Anda telah log keluar.'); DS.draf.buangSemua(); return true; });
         });
       },
       /** Pengurusan Akaun di Portal: navigasi halaman atas (seperti launcher), bukan pop-up — tidak disekat pelayar. */
