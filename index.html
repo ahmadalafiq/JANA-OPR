@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Penjana One Page Report (OPR)</title>
     <!-- PWA: boleh dipasang di telefon/PC (manifest + sw.js + ikon/ dijana oleh tools/pwa-ikon.mjs) -->
-    <meta name="theme-color" content="#4b5563">
+    <meta name="theme-color" content="#072b4f">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="ikon/apple-180.png">
@@ -165,10 +165,13 @@
 
         /* ===== TEMA UI PENYUNTING (selaras Takwim SPBM / index 7) =====
            Hanya mengubah chrome penyunting (.no-print) & modal. Laporan A4 tidak disentuh. */
-        :root{--red:#9b1c2c;--red-d:#7d1523;--ink:#1c2230;--mute:#667085;--line:#e2e5ea;--g:#14683c;--gb:#e2f3e9;--b:#27479a;--bb:#e6ecfb;--nb:#eceef1}
+        :root{--red:#0b3f6b;--red-d:#072b4f;--ink:#0d1b2a;--mute:#586879;--line:#dbe4ec;--g:#14683c;--gb:#e2f3e9;--b:#0b3f6b;--bb:#e9f3f8;--nb:#ebf1f6}
+        /* Tema laporan lalai: navy + turquoise (jenama INTEGRA) */
+        .opr-bar-integra{background-image:linear-gradient(90deg,#072b4f,#0b5f96 55%,#00b89c)}.opr-navy{background-color:#072b4f}.opr-teal{background-color:#0a6f6d}
+        .text-integra-600{color:#0a7a7d}.text-integra-700{color:#0b3f6b}.border-integra-600{border-color:#00b89c}.opr-num-integra{background-color:#dcf5f0;color:#0a5a63}
         .a4-paper{font-family:'Inter',sans-serif}
         .tl-origin{transform-origin:top left}
-        :focus-visible{outline:3px solid #f0a8a3;outline-offset:2px}
+        :focus-visible{outline:3px solid #7fc9c6;outline-offset:2px}
         @media screen{
         html body{background:var(--ds-bg)!important;color:var(--ink)}
         /* Rangka bar sisi DS */
@@ -191,10 +194,11 @@ input[type=file]{min-height:24px}
         section.no-print label{color:var(--ink)}
         section.no-print input[type=checkbox]{accent-color:var(--b)}
         section.no-print input[type=file]{font-size:12px}
+        section.no-print .text-indigo-600,#quality-card .text-indigo-600{color:#0a7a7d!important}
         /* Kotak berwarna: ganti ungu/indigo dengan biru tema */
-        section.no-print .bg-purple-50,section.no-print .bg-indigo-50\/60,#quality-card{background:var(--bb)!important;border-color:#c5d1f1!important;color:var(--ink)!important}
+        section.no-print .bg-purple-50,section.no-print .bg-indigo-50\/60,#quality-card{background:var(--bb)!important;border-color:#b5d0e0!important;color:var(--ink)!important}
         section.no-print .text-purple-800,section.no-print .text-indigo-800,section.no-print .text-purple-700{color:var(--b)!important}
-        section.no-print .border-purple-300,section.no-print .border-indigo-200{border-color:#c5d1f1!important}
+        section.no-print .border-purple-300,section.no-print .border-indigo-200{border-color:#b5d0e0!important}
         #quality-card i{color:var(--b)!important}
         .ds-btn.hidden{display:none}
         .ds-btn.opr-ai{--b:var(--ds-info);--l:var(--ds-info);--c:var(--ds-surface);--h:color-mix(in srgb,var(--ds-info) 78%,#000)}
@@ -215,15 +219,15 @@ input[type=file]{min-height:24px}
         /* Modal pratonton */
         #pdfVisualModal>div{border-radius:12px!important}
         #reportsModal>div{border-radius:12px!important}
-        #reportsModal>div>div.bg-slate-900{background:#fff!important;color:var(--ink)!important;border-bottom:3px solid var(--red)!important}
+        #reportsModal>div>div.bg-slate-900{background:#fff!important;color:var(--ink)!important;border-bottom:3px solid #00b89c!important}
         #reportsModal>div>div.bg-slate-900 .text-slate-400,#reportsModal>div>div.bg-slate-900 button{color:var(--mute)!important}
         #reportsModal>div>div.bg-slate-900 h3 i{color:var(--red)!important}
-        #pdfVisualModal>div>div.bg-slate-900{background:#fff!important;color:var(--ink)!important;border-bottom:3px solid var(--red)!important}
+        #pdfVisualModal>div>div.bg-slate-900{background:#fff!important;color:var(--ink)!important;border-bottom:3px solid #00b89c!important}
         #pdfVisualModal>div>div.bg-slate-900 .text-slate-400{color:var(--mute)!important}
-        #pdfVisualModal>div>div.bg-slate-900 div.p-2.rounded-lg{background:#fbeceb!important;color:var(--red)!important}
+        #pdfVisualModal>div>div.bg-slate-900 div.p-2.rounded-lg{background:#e9f3f8!important;color:var(--red)!important}
         #pdfVisualModal>div>div.bg-slate-900 button.bg-indigo-600{color:#fff!important;background:var(--red)!important;border-radius:8px!important}
         #pdfVisualModal>div>div.bg-slate-900 button.bg-indigo-600:hover{background:var(--red-d)!important}
-        #pdfVisualModal .max-w-2xl{background:var(--bb)!important;border-color:#c5d1f1!important;color:var(--ink)!important}
+        #pdfVisualModal .max-w-2xl{background:var(--bb)!important;border-color:#b5d0e0!important;color:var(--ink)!important}
         #pdfVisualModal .max-w-2xl i{color:var(--b)!important}
         #pdfVisualModal .max-w-2xl span.bg-indigo-200\/60{background:#fff!important;color:var(--b)!important}
         }
@@ -247,26 +251,28 @@ input[type=file]{min-height:24px}
 
 /* ---------- 1. TOKEN ---------- */
 :root{
-  /* Jenama SUBIS INTEGRA (maroon, sama dengan UPBM) */
-  --ds-brand:#9b1c2c; --ds-brand-strong:#7d1523; --ds-brand-soft:#fbf1f2; --ds-brand-line:#e8c3c8;
-  --ds-on-brand:#fff; --ds-ring:#d9a0a8; --ds-brand-press:#651019; --ds-brand-text:#9b1c2c; --ds-focus:#9b1c2c;
+  /* Jenama SUBIS INTEGRA: navy (profesionalisme) + turquoise (inovasi), sama dengan UPBM */
+  --ds-brand:#0b3f6b; --ds-brand-strong:#072b4f; --ds-brand-soft:#e9f3f8; --ds-brand-line:#b5d0e0;
+  --ds-on-brand:#fff; --ds-ring:#7fc9c6; --ds-brand-press:#051f3b; --ds-brand-text:#0b3f6b; --ds-focus:#0a7a7d;
+  /* Aksen turquoise: garis kepala jadual, penanda aktif, baris jumlah. --ds-on-brand-accent = teks atas kepala navy */
+  --ds-accent:#00b89c; --ds-accent-soft:#dcf5f0; --ds-accent-text:#0a6f6d; --ds-on-brand-accent:#6ff0da;
 
   /* Neutral */
-  /* Neutral hangat (kertas): latar krim lembut, dakwat hampir hitam, kelabu batu */
-  --ds-bg:#f6f5f2; --ds-surface:#fff; --ds-surface-2:#faf9f7; --ds-hover:#f1efeb;
-  --ds-ink:#1a1917; --ds-ink-2:#47433e; --ds-muted:#69645d;
-  --ds-line:#e6e2dc; --ds-line-strong:#d3cdc5; --ds-line-soft:#eeebe6;
+  /* Neutral sejuk: latar biru kelabu lembut, dakwat navy pekat */
+  --ds-bg:#f3f7fa; --ds-surface:#fff; --ds-surface-2:#f8fafc; --ds-hover:#ebf1f6;
+  --ds-ink:#0d1b2a; --ds-ink-2:#3a4a5c; --ds-muted:#586879;
+  --ds-line:#dbe4ec; --ds-line-strong:#c2cfdb; --ds-line-soft:#e7edf3;
   /* Lapisan permukaan: sunken (telaga/latar input pasif) < surface < raised (menu, toast, popover) */
-  --ds-surface-raised:#fff; --ds-surface-sunken:#f0eee9;
+  --ds-surface-raised:#fff; --ds-surface-sunken:#e9eff5;
 
   /* Status */
   --ds-ok:#276b4d;   --ds-ok-soft:#e6f1eb;
-  --ds-info:#3b5b92; --ds-info-soft:#e9eef6;
+  --ds-info:#17609a; --ds-info-soft:#e6f0f9;
   --ds-warn:#96600f; --ds-warn-soft:#f8efe0;
   --ds-bad:#c4320a;  --ds-bad-soft:#fdeee8; --ds-on-bad:#fff;   /* ralat ≠ jenama: merah-oren */
 
-  /* Emas & pingat (jadual). --ds-on-brand-gold = teks emas atas kepala --ds-brand-strong, sama dalam kedua-dua mod */
-  --ds-gold:#c9a24a; --ds-gold-soft:#faf0d7; --ds-on-brand-gold:#ffe08a;
+  /* Emas & pingat: kedudukan dan tarikh gaji sahaja, bukan jenama */
+  --ds-gold:#c9a24a; --ds-gold-soft:#faf0d7;
   --ds-medal-1:#f6e3a1; --ds-on-medal-1:#5f4600; --ds-medal-2:#e4e7eb; --ds-on-medal-2:#39414c; --ds-medal-3:#f3d8c2; --ds-on-medal-3:#6e3a12;
 
   /* Warna unit (Takwim) — guna untuk tag/kategori sahaja */
@@ -284,9 +290,9 @@ input[type=file]{min-height:24px}
   /* Bentuk & bayang */
   --ds-r-sm:6px; --ds-r:9px; --ds-r-lg:12px; --ds-r-xl:16px; --ds-r-pill:999px;
   /* Bayang dua lapis (ambien + kunci) */
-  --ds-sh-1:0 1px 2px rgba(41,33,24,.04),0 2px 6px -1px rgba(41,33,24,.05);
-  --ds-sh-2:0 1px 2px rgba(41,33,24,.04),0 8px 20px -4px rgba(41,33,24,.10);
-  --ds-sh-3:0 8px 16px -4px rgba(41,33,24,.08),0 24px 56px -8px rgba(41,33,24,.22);
+  --ds-sh-1:0 1px 2px rgba(11,38,66,.04),0 2px 6px -1px rgba(11,38,66,.05);
+  --ds-sh-2:0 1px 2px rgba(11,38,66,.04),0 8px 20px -4px rgba(11,38,66,.10);
+  --ds-sh-3:0 8px 16px -4px rgba(11,38,66,.08),0 24px 56px -8px rgba(11,38,66,.22);
   --ds-rim:0 0 #0000;   /* sempadan cahaya atas kad (mod gelap) */
 
   /* Susun lapis */
@@ -308,26 +314,26 @@ input[type=file]{min-height:24px}
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ds-brand:#b5364a; --ds-brand-strong:#98283a; --ds-brand-press:#7d1f2f; --ds-brand-soft:#3a1c22; --ds-brand-line:#6b2b36; --ds-ring:#7a3440;
-    --ds-brand-text:#ff9dab; --ds-focus:#ff9dab; --ds-line-soft:#26303b; --ds-surface-raised:#232c37; --ds-surface-sunken:#0e1318; --ds-on-bad:#1a0605;
+    --ds-brand:#1f6fa8; --ds-brand-strong:#175a8c; --ds-brand-press:#114a75; --ds-brand-soft:#12303f; --ds-brand-line:#24556e; --ds-ring:#2b7f86;
+    --ds-brand-text:#8fd0f5; --ds-focus:#4fdcc8; --ds-accent:#19c9b0; --ds-accent-soft:#103a3a; --ds-accent-text:#6be6d4; --ds-line-soft:#1f2f40; --ds-surface-raised:#1b2b3b; --ds-surface-sunken:#08111b; --ds-on-bad:#1a0605;
     --ds-sh-1:0 1px 2px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.20); --ds-sh-2:0 2px 4px rgba(0,0,0,.30),0 8px 20px -2px rgba(0,0,0,.40);
     --ds-sh-3:0 8px 16px -4px rgba(0,0,0,.40),0 24px 56px -8px rgba(0,0,0,.60); --ds-rim:inset 0 1px 0 rgba(255,255,255,.05);
-    --ds-bg:#11161c; --ds-surface:#1c242e; --ds-surface-2:#202935; --ds-hover:#262f3a;
-    --ds-ink:#e8edf2; --ds-ink-2:#b4bfcc; --ds-muted:#98a6b5; --ds-line:#2b3541; --ds-line-strong:#3a4654;
-    --ds-ok:#5fd08f; --ds-ok-soft:#16302a; --ds-info:#93acff; --ds-info-soft:#1d2748;
+    --ds-bg:#0a1420; --ds-surface:#14212f; --ds-surface-2:#182736; --ds-hover:#1f3042;
+    --ds-ink:#e8edf2; --ds-ink-2:#b4bfcc; --ds-muted:#98a6b5; --ds-line:#26384a; --ds-line-strong:#37495c;
+    --ds-ok:#5fd08f; --ds-ok-soft:#16302a; --ds-info:#8fc1ff; --ds-info-soft:#15304a;
     --ds-warn:#f2b45a; --ds-warn-soft:#3a2b12; --ds-bad:#ff8a84; --ds-bad-soft:#3a1d1b;
     --ds-gold:#cfa84f; --ds-gold-soft:#332a16; --ds-medal-1:#4a3a10; --ds-on-medal-1:#ffe08a; --ds-medal-2:#39424e; --ds-on-medal-2:#e4e9ef; --ds-medal-3:#4a2c18; --ds-on-medal-3:#f5c4a0;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --ds-brand:#b5364a; --ds-brand-strong:#98283a; --ds-brand-press:#7d1f2f; --ds-brand-soft:#3a1c22; --ds-brand-line:#6b2b36; --ds-ring:#7a3440;
-    --ds-brand-text:#ff9dab; --ds-focus:#ff9dab; --ds-line-soft:#26303b; --ds-surface-raised:#232c37; --ds-surface-sunken:#0e1318; --ds-on-bad:#1a0605;
+  --ds-brand:#1f6fa8; --ds-brand-strong:#175a8c; --ds-brand-press:#114a75; --ds-brand-soft:#12303f; --ds-brand-line:#24556e; --ds-ring:#2b7f86;
+    --ds-brand-text:#8fd0f5; --ds-focus:#4fdcc8; --ds-accent:#19c9b0; --ds-accent-soft:#103a3a; --ds-accent-text:#6be6d4; --ds-line-soft:#1f2f40; --ds-surface-raised:#1b2b3b; --ds-surface-sunken:#08111b; --ds-on-bad:#1a0605;
     --ds-sh-1:0 1px 2px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.20); --ds-sh-2:0 2px 4px rgba(0,0,0,.30),0 8px 20px -2px rgba(0,0,0,.40);
     --ds-sh-3:0 8px 16px -4px rgba(0,0,0,.40),0 24px 56px -8px rgba(0,0,0,.60); --ds-rim:inset 0 1px 0 rgba(255,255,255,.05);
-  --ds-bg:#11161c; --ds-surface:#1c242e; --ds-surface-2:#202935; --ds-hover:#262f3a;
-  --ds-ink:#e8edf2; --ds-ink-2:#b4bfcc; --ds-muted:#98a6b5; --ds-line:#2b3541; --ds-line-strong:#3a4654;
-  --ds-ok:#5fd08f; --ds-ok-soft:#16302a; --ds-info:#93acff; --ds-info-soft:#1d2748;
+  --ds-bg:#0a1420; --ds-surface:#14212f; --ds-surface-2:#182736; --ds-hover:#1f3042;
+  --ds-ink:#e8edf2; --ds-ink-2:#b4bfcc; --ds-muted:#98a6b5; --ds-line:#26384a; --ds-line-strong:#37495c;
+  --ds-ok:#5fd08f; --ds-ok-soft:#16302a; --ds-info:#8fc1ff; --ds-info-soft:#15304a;
   --ds-warn:#f2b45a; --ds-warn-soft:#3a2b12; --ds-bad:#ff8a84; --ds-bad-soft:#3a1d1b;
   --ds-gold:#cfa84f; --ds-gold-soft:#332a16; --ds-medal-1:#4a3a10; --ds-on-medal-1:#ffe08a; --ds-medal-2:#39424e; --ds-on-medal-2:#e4e9ef; --ds-medal-3:#4a2c18; --ds-on-medal-3:#f5c4a0;
   color-scheme:dark;
@@ -416,7 +422,7 @@ body.ds{margin:0;background:var(--ds-bg);color:var(--ds-ink);font:var(--ds-fs-md
 .ds-side__item:hover{background:var(--ds-hover);color:var(--ds-ink)}
 .ds-side__item:focus-visible{outline:2px solid var(--ds-focus);outline-offset:-2px}
 .ds-side__item[aria-current="page"]{background:var(--ds-hover);color:var(--ds-ink);font-weight:600}
-.ds-side__item[aria-current="page"]::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--ds-brand)}
+.ds-side__item[aria-current="page"]::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--ds-accent)}
 .ds-side__item[disabled]{opacity:.45;cursor:not-allowed}
 .ds-side__item[hidden]{display:none}
 .ds-side__item>.ds-ic,.ds-side__item>i,.ds-side__item>svg{width:20px;height:20px;flex:none;font-size:17px;text-align:center}
@@ -505,10 +511,10 @@ body.ds{margin:0;background:var(--ds-bg);color:var(--ds-ink);font:var(--ds-fs-md
 :root[data-gaya="padat"] .ds-table td{padding:5px 10px}
 :root[data-gaya="padat"] .ds-table th{padding-top:6px;padding-bottom:6px}
 :root[data-gaya="padat"] .ds-side__item{min-height:36px;padding-top:6px;padding-bottom:6px}
-/* Bar sisi gelap (token tempatan; teks ≥ 7:1 atas #17191f) */
-:root[data-gaya="padat"] .ds-side{--ds-surface:#17191f;--ds-surface-2:#1f222a;--ds-hover:#2a2d36;--ds-ink:#f1f2f4;--ds-ink-2:#d3d5da;--ds-muted:#a9adb7;
-  --ds-line:#2a2d36;--ds-brand-soft:#2a2d36;--ds-brand-text:#ffffff;--ds-focus:#ff9dab;--ds-bad-soft:#3a1d1b;--ds-bad:#ff8a84;border-right-color:#2a2d36}
-:root[data-gaya="padat"] .ds-side__item[aria-current="page"]::before{background:#d8566a}
+/* Bar sisi navy (token tempatan; teks ≥ 7:1 atas #06203c) */
+:root[data-gaya="padat"] .ds-side{--ds-surface:#06203c;--ds-surface-2:#0b2a4b;--ds-hover:#12365c;--ds-ink:#f0f5fa;--ds-ink-2:#cfdce8;--ds-muted:#a5b8ca;
+  --ds-line:#17395d;--ds-brand-soft:#12365c;--ds-brand-text:#ffffff;--ds-focus:#4fdcc8;--ds-bad-soft:#3a1d1b;--ds-bad:#ff8a84;border-right-color:#17395d}
+:root[data-gaya="padat"] .ds-side__item[aria-current="page"]::before{background:#19c9b0}
 
 /* ---------- 4. KOMPONEN ---------- */
 /* Kad */
@@ -699,7 +705,7 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
   .ds-table--kad td{background:var(--ds-surface);border-block:1px solid var(--ds-line)}
   .ds-table--kad td:first-child{border-inline-start:1px solid var(--ds-line);border-start-start-radius:var(--ds-r-lg);border-end-start-radius:var(--ds-r-lg)}
   .ds-table--kad td:last-child{border-inline-end:1px solid var(--ds-line);border-start-end-radius:var(--ds-r-lg);border-end-end-radius:var(--ds-r-lg)}
-  .ds-table--kad tr:has(>td){filter:drop-shadow(0 3px 6px rgba(41,33,24,.07))}
+  .ds-table--kad tr:has(>td){filter:drop-shadow(0 3px 6px rgba(11,38,66,.07))}
   .ds-table--kad tr:has(.ds-pingat--1)>td{background:color-mix(in srgb,var(--ds-gold-soft) 45%,var(--ds-surface));border-color:var(--ds-gold)}
 }
 .ds-pingat{display:inline-grid;place-items:center;min-width:32px;height:32px;box-sizing:border-box;border-radius:var(--ds-r-pill);font-weight:700;
@@ -709,15 +715,15 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
 .ds-pingat--3{background:var(--ds-medal-3);color:var(--ds-on-medal-3);border-color:color-mix(in srgb,currentColor 50%,transparent)}
 /* C: kepala jenama, garis emas, baris berselang, <tr class="ds-jumlah">. :where() = warna sel bermakna app (capai, hampir, dipilih) menang */
 .ds-table--eks{border-collapse:separate;border-spacing:0}
-.ds-table--eks th{background:var(--ds-brand-strong);color:var(--ds-on-brand);font-weight:600;border-bottom:3px solid var(--ds-gold)}
+.ds-table--eks th{background:var(--ds-brand-strong);color:var(--ds-on-brand);font-weight:600;border-bottom:3px solid var(--ds-accent)}
 .ds-table--eks tr:has(+tr>th)>th:not([rowspan]){border-bottom:1px solid color-mix(in srgb,var(--ds-on-brand) 30%,transparent)}
 .ds-table--eks tr:first-child>th:first-child{border-start-start-radius:calc(var(--ds-r-lg) - 1px)}
 .ds-table--eks tr:first-child>th:last-child{border-start-end-radius:calc(var(--ds-r-lg) - 1px)}
 :where(.ds-table--eks) :where(td){background:var(--ds-surface)}
 :where(.ds-table--eks tr:nth-child(even)) :where(td){background:var(--ds-surface-2)}
-.ds-table--eks tr.ds-jumlah>td{background:var(--ds-gold-soft);font-weight:700}
-.ds-table--eks tr.ds-jumlah:not(:first-child)>td{border-top:2px solid var(--ds-gold)}
-.ds-table--eks tr.ds-jumlah:not(:last-child)>td{border-bottom:2px solid var(--ds-gold)}
+.ds-table--eks tr.ds-jumlah>td{background:var(--ds-accent-soft);font-weight:700}
+.ds-table--eks tr.ds-jumlah:not(:first-child)>td{border-top:2px solid var(--ds-accent)}
+.ds-table--eks tr.ds-jumlah:not(:last-child)>td{border-bottom:2px solid var(--ds-accent)}
 .ds-table--eks :is(th,td){-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* Jadual bertindan (telefon): <table class="ds-table ds-table--stack"> + <td data-label="Status"> → setiap baris jadi kad */
 @media (max-width:720px){
@@ -846,7 +852,7 @@ html:not(.ds-present) .ds-present-x{display:none}
 .ds-shell.is-mini .ds-side__menu .ds-side__lbl{display:revert}
 .ds-shell.is-mini .ds-side__menu .ds-side__item{justify-content:flex-start;padding:8px 10px}
 .ds-shell.is-mini .ds-side__me>.ds-ic{display:none}
-:root[data-gaya="padat"] .ds-side__menu{--ds-surface-raised:#1f222a;border-color:#2a2d36}
+:root[data-gaya="padat"] .ds-side__menu{--ds-surface-raised:#0b2a4b;border-color:#17395d}
 
 /* ---------- 5. MODAL (asas <dialog> natif) ---------- */
 dialog.ds-modal{padding:0;border:0;border-radius:var(--ds-r-xl);background:var(--ds-surface);color:var(--ds-ink);box-shadow:var(--ds-sh-3);
@@ -935,8 +941,8 @@ html.ds-lock{overflow:hidden}
 /* ---------- 9. CETAK ---------- */
 @media print{
   /* mod gelap: kertas tetap cerah (kepala dan jalur jadual dicetak tepat). :root:root mengatasi kedua-dua blok gelap */
-  :root:root{--ds-bg:#fff;--ds-surface:#fff;--ds-surface-2:#faf9f7;--ds-surface-sunken:#f1efeb;--ds-ink:#000;--ds-ink-2:#333;--ds-muted:#444;--ds-line:#bbb;--ds-line-soft:#ddd;
-    --ds-brand-strong:#7d1523;--ds-brand-soft:#fbf1f2;--ds-brand-text:#9b1c2c;--ds-gold:#c9a24a;--ds-gold-soft:#faf0d7;
+  :root:root{--ds-bg:#fff;--ds-surface:#fff;--ds-surface-2:#f8fafc;--ds-surface-sunken:#e9eff5;--ds-ink:#000;--ds-ink-2:#333;--ds-muted:#444;--ds-line:#bbb;--ds-line-soft:#ddd;
+    --ds-brand-strong:#072b4f;--ds-brand-soft:#e9f3f8;--ds-brand-text:#0b3f6b;--ds-accent:#00b89c;--ds-accent-soft:#dcf5f0;--ds-accent-text:#0a6f6d;--ds-gold:#c9a24a;--ds-gold-soft:#faf0d7;
     --ds-ok:#276b4d;--ds-ok-soft:#e6f1eb;--ds-warn:#96600f;--ds-warn-soft:#f8efe0;--ds-bad:#c4320a;--ds-bad-soft:#fdeee8}
   .ds-hd,.ds-tabs,.ds-toasts,.ds-luar,.ds-noprint,spbm-launcher,.ds-side,.ds-top,.ds-scrim{display:none!important}
   .ds-shell{display:block}
@@ -1164,6 +1170,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <button type="button" class="ds-side__item" onclick="resetWithConfirm()"><span data-ds-icon="refresh"></span><span class="ds-side__lbl">Reset</span></button>
             <div class="ds-side__sec">Tema PDF</div>
             <div class="opr-tema" role="group" aria-label="Tema PDF">
+                <button type="button" onclick="setPdfTheme('integra')" style="background:linear-gradient(135deg,#072b4f 50%,#00b89c 50%)" title="Navy INTEGRA" aria-label="Tema Navy INTEGRA"></button>
                 <button type="button" onclick="setPdfTheme('indigo')" style="background:#4f46e5" title="Indigo Executive" aria-label="Tema Indigo Executive"></button>
                 <button type="button" onclick="setPdfTheme('emerald')" style="background:#059669" title="Emerald Green" aria-label="Tema Emerald Green"></button>
                 <button type="button" onclick="setPdfTheme('navy')" style="background:#0369a1" title="Royal Navy" aria-label="Tema Royal Navy"></button>
@@ -1479,7 +1486,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <div id="a4-paper-element" class="a4-paper text-slate-800 bg-white border border-slate-300 relative">
                 
                 <!-- Bar Hiasan Atas Gradien -->
-                <div id="theme-accent-bar" class="h-2.5 w-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-400"></div>
+                <div id="theme-accent-bar" class="h-2.5 w-full bg-gradient-to-r opr-bar-integra"></div>
 
                 <div id="a4-inner-content-el" class="a4-inner-content">
                     <!-- Pembungkus Kandungan Utama Mengembang Penuh (flex-1) -->
@@ -1502,7 +1509,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                                 </div>
                             </div>
                             <div class="text-right shrink-0">
-                                <span id="theme-badge" class="inline-block bg-slate-900 text-white text-[length:var(--opr-fs-fixed-4)] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                                <span id="theme-badge" class="inline-block opr-navy text-white text-[length:var(--opr-fs-fixed-4)] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
                                     ONE PAGE REPORT (OPR)
                                 </span>
                             </div>
@@ -1511,7 +1518,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                         <!-- Grid Kad Maklumat Program -->
                         <div class="grid grid-cols-2 gap-1.5 text-[length:var(--opr-fs-fixed-3)] shrink-0">
                             <!-- Nama Program -->
-                            <div id="theme-main-card" class="col-span-2 bg-slate-900 text-white p-2.5 rounded-lg flex items-center justify-start gap-2 shadow-xs border border-slate-800">
+                            <div id="theme-main-card" class="col-span-2 opr-navy text-white p-2.5 rounded-lg flex items-center justify-start gap-2 shadow-xs border border-slate-800">
                                 <span class="text-[length:var(--opr-fs-fixed-2)] font-extrabold text-slate-300 uppercase tracking-wider shrink-0 bg-white/10 px-2 py-0.5 rounded">NAMA PROGRAM</span>
                                 <h3 id="out-nama-program" class="font-bold text-xs uppercase tracking-wide text-white text-left flex-1 leading-snug">
                                     LAPORAN PROGRAM / AKTIVITI
@@ -1521,7 +1528,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                             <!-- Tarikh -->
                             <div class="bg-slate-50 border border-slate-200 p-1.5 rounded-lg flex items-center justify-start gap-1.5 min-w-0 shadow-2xs">
                                 <span class="font-bold text-slate-600 text-[length:var(--opr-fs-fixed-2)] flex items-center shrink-0 min-w-[72px] whitespace-nowrap">
-                                    <i class="fa-regular fa-calendar-days text-indigo-600 theme-icon mr-1.5"></i>TARIKH
+                                    <i class="fa-regular fa-calendar-days text-integra-600 theme-icon mr-1.5"></i>TARIKH
                                 </span>
                                 <span class="text-slate-400 font-bold text-[length:var(--opr-fs-fixed-2)] shrink-0">:</span>
                                 <span id="out-tarikh" class="font-bold text-slate-900 text-[length:var(--opr-fs-fixed-3)] text-left truncate flex-1 ml-0.5">-</span>
@@ -1530,7 +1537,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                             <!-- Masa -->
                             <div class="bg-slate-50 border border-slate-200 p-1.5 rounded-lg flex items-center justify-start gap-1.5 min-w-0 shadow-2xs">
                                 <span class="font-bold text-slate-600 text-[length:var(--opr-fs-fixed-2)] flex items-center shrink-0 min-w-[72px] whitespace-nowrap">
-                                    <i class="fa-regular fa-clock text-indigo-600 theme-icon mr-1.5"></i>MASA
+                                    <i class="fa-regular fa-clock text-integra-600 theme-icon mr-1.5"></i>MASA
                                 </span>
                                 <span class="text-slate-400 font-bold text-[length:var(--opr-fs-fixed-2)] shrink-0">:</span>
                                 <span id="out-masa" class="font-bold text-slate-900 text-[length:var(--opr-fs-fixed-3)] text-left truncate flex-1 ml-0.5">-</span>
@@ -1539,7 +1546,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                             <!-- Tempat -->
                             <div class="bg-slate-50 border border-slate-200 p-1.5 rounded-lg flex items-center justify-start gap-1.5 min-w-0 shadow-2xs">
                                 <span class="font-bold text-slate-600 text-[length:var(--opr-fs-fixed-2)] flex items-center shrink-0 min-w-[72px] whitespace-nowrap">
-                                    <i class="fa-solid fa-location-dot text-indigo-600 theme-icon mr-1.5"></i>TEMPAT
+                                    <i class="fa-solid fa-location-dot text-integra-600 theme-icon mr-1.5"></i>TEMPAT
                                 </span>
                                 <span class="text-slate-400 font-bold text-[length:var(--opr-fs-fixed-2)] shrink-0">:</span>
                                 <span id="out-tempat" class="font-bold text-slate-900 text-[length:var(--opr-fs-fixed-3)] text-left truncate flex-1 ml-0.5">-</span>
@@ -1548,7 +1555,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                             <!-- Anjuran -->
                             <div class="bg-slate-50 border border-slate-200 p-1.5 rounded-lg flex items-center justify-start gap-1.5 min-w-0 shadow-2xs">
                                 <span class="font-bold text-slate-600 text-[length:var(--opr-fs-fixed-2)] flex items-center shrink-0 min-w-[72px] whitespace-nowrap">
-                                    <i class="fa-solid fa-building text-indigo-600 theme-icon mr-1.5"></i>ANJURAN
+                                    <i class="fa-solid fa-building text-integra-600 theme-icon mr-1.5"></i>ANJURAN
                                 </span>
                                 <span class="text-slate-400 font-bold text-[length:var(--opr-fs-fixed-2)] shrink-0">:</span>
                                 <span id="out-anjuran" class="font-bold text-slate-900 text-[length:var(--opr-fs-fixed-3)] text-left truncate flex-1 ml-0.5">-</span>
@@ -1560,17 +1567,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                             <div class="col-span-2 flex gap-1.5">
                                 <div class="flex-[65] bg-slate-50 border border-slate-200 p-1.5 rounded-lg flex items-start justify-start gap-1.5 min-w-0 shadow-2xs">
                                     <span class="font-bold text-slate-600 text-[length:var(--opr-fs-fixed-2)] flex items-center shrink-0 min-w-[72px] whitespace-nowrap mt-px">
-                                        <i class="fa-solid fa-users text-indigo-600 theme-icon mr-1.5"></i>SASARAN
+                                        <i class="fa-solid fa-users text-integra-600 theme-icon mr-1.5"></i>SASARAN
                                     </span>
                                     <span class="text-slate-400 font-bold text-[length:var(--opr-fs-fixed-2)] shrink-0 mt-px">:</span>
                                     <span id="out-sasaran" class="font-bold text-slate-900 text-[length:var(--opr-fs-fixed-3)] text-left line-clamp-2 flex-1 ml-0.5">-</span>
                                 </div>
                                 <div class="flex-[35] bg-slate-50 border border-slate-200 p-1.5 rounded-lg flex items-start justify-start gap-1.5 min-w-0 shadow-2xs">
                                     <span class="font-bold text-slate-600 text-[length:var(--opr-fs-fixed-2)] flex items-center shrink-0 min-w-[72px] whitespace-nowrap mt-px">
-                                        <i class="fa-solid fa-user-check text-indigo-600 theme-icon mr-1.5"></i>KEHADIRAN
+                                        <i class="fa-solid fa-user-check text-integra-600 theme-icon mr-1.5"></i>KEHADIRAN
                                     </span>
                                     <span class="text-slate-400 font-bold text-[length:var(--opr-fs-fixed-2)] shrink-0 mt-px">:</span>
-                                    <span id="out-kehadiran" class="font-extrabold text-indigo-700 theme-highlight text-[length:var(--opr-fs-fixed-3)] text-left line-clamp-2 flex-1 ml-0.5">-</span>
+                                    <span id="out-kehadiran" class="font-extrabold text-integra-700 theme-highlight text-[length:var(--opr-fs-fixed-3)] text-left line-clamp-2 flex-1 ml-0.5">-</span>
                                 </div>
                             </div>
                         </div>
@@ -1587,8 +1594,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                                 
                                 <!-- 0. Isu & Justifikasi -->
                                 <div id="out-isu-wrap" class="shrink-0 hidden">
-                                    <div id="theme-sec-0" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-indigo-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
-                                        <i class="fa-solid fa-circle-exclamation text-indigo-600 theme-icon text-sm"></i>
+                                    <div id="theme-sec-0" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-integra-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
+                                        <i class="fa-solid fa-circle-exclamation text-integra-600 theme-icon text-sm"></i>
                                         <h3 class="sec-h text-[length:var(--opr-fs-3)] font-black tracking-wider uppercase text-slate-950" data-t="ISU & JUSTIFIKASI">ISU & JUSTIFIKASI</h3>
                                     </div>
                                     <div id="out-isu" class="bg-slate-50/80 border border-slate-200 rounded-lg p-2 text-[length:var(--opr-fs-3)] leading-relaxed font-medium text-slate-800"></div>
@@ -1596,8 +1603,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
                                 <!-- 1. Objektif Program -->
                                 <div class="flex flex-col flex-1">
-                                    <div id="theme-sec-1" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-indigo-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
-                                        <i class="fa-solid fa-bullseye text-indigo-600 theme-icon text-sm"></i>
+                                    <div id="theme-sec-1" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-integra-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
+                                        <i class="fa-solid fa-bullseye text-integra-600 theme-icon text-sm"></i>
                                         <h3 class="sec-h text-[length:var(--opr-fs-3)] font-black tracking-wider uppercase text-slate-950" data-t="OBJEKTIF & SASARAN">1. OBJEKTIF PROGRAM</h3>
                                     </div>
                                     <div id="out-obj-list" class="bg-slate-50/80 border border-slate-200 rounded-lg p-2 text-[length:var(--opr-fs-3)] space-y-1 flex-1 leading-relaxed">
@@ -1607,8 +1614,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
                                 <!-- 2. Ringkasan Implementasi -->
                                 <div class="flex flex-col flex-1">
-                                    <div id="theme-sec-2" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-indigo-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
-                                        <i class="fa-solid fa-list-check text-indigo-600 theme-icon text-sm"></i>
+                                    <div id="theme-sec-2" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-integra-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
+                                        <i class="fa-solid fa-list-check text-integra-600 theme-icon text-sm"></i>
                                         <h3 class="sec-h text-[length:var(--opr-fs-3)] font-black tracking-wider uppercase text-slate-950" data-t="PELAKSANAAN & PEMANTAUAN">2. RINGKASAN IMPLEMENTASI</h3>
                                     </div>
                                     <div id="out-imp-list" class="bg-slate-50/80 border border-slate-200 rounded-lg p-2 text-[length:var(--opr-fs-3)] space-y-1 flex-1 leading-relaxed">
@@ -1618,8 +1625,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
                                 <!-- 3. Impak & Analisis SWOT -->
                                 <div class="shrink-0">
-                                    <div id="theme-sec-3" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-indigo-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm">
-                                        <i class="fa-solid fa-chart-pie text-indigo-600 theme-icon text-sm"></i>
+                                    <div id="theme-sec-3" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-integra-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm">
+                                        <i class="fa-solid fa-chart-pie text-integra-600 theme-icon text-sm"></i>
                                         <h3 class="sec-h text-[length:var(--opr-fs-3)] font-black tracking-wider uppercase text-slate-950" data-t="DAPATAN / IMPAK & SWOT">3. IMPAK & ANALISIS SWOT</h3>
                                     </div>
                                     <div id="out-data-wrap" class="hidden mb-1.5 bg-white border border-slate-300 rounded-lg p-2 text-[length:var(--opr-fs-2)]"></div>
@@ -1641,7 +1648,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                                         </div>
                                         <!-- Ancaman/Cabaran (Threats) -->
                                         <div class="bg-rose-50/90 border border-rose-300 rounded-lg p-2">
-                                            <span id="theme-swoc-badge" class="inline-block bg-rose-700 text-white font-black text-[length:var(--opr-fs-1)] px-1.5 py-0.5 rounded uppercase mb-1 shadow-2xs">Cabaran (T)</span>
+                                            <span id="theme-swoc-badge" class="inline-block opr-teal text-white font-black text-[length:var(--opr-fs-1)] px-1.5 py-0.5 rounded uppercase mb-1 shadow-2xs">Cabaran (T)</span>
                                             <div id="out-swoc-t" class="text-rose-950 font-medium leading-relaxed text-[length:var(--opr-fs-2)] space-y-1"></div>
                                         </div>
                                     </div>
@@ -1650,8 +1657,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                             
                                 <!-- 5. Refleksi & Tindakan Susulan -->
                                 <div id="out-ref-wrap" class="shrink-0 hidden">
-                                    <div id="theme-sec-5" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-indigo-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
-                                        <i class="fa-solid fa-arrow-trend-up text-indigo-600 theme-icon text-sm"></i>
+                                    <div id="theme-sec-5" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-integra-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
+                                        <i class="fa-solid fa-arrow-trend-up text-integra-600 theme-icon text-sm"></i>
                                         <h3 class="sec-h text-[length:var(--opr-fs-3)] font-black tracking-wider uppercase text-slate-950" data-t="REFLEKSI & TINDAKAN SUSULAN">REFLEKSI & TINDAKAN SUSULAN</h3>
                                     </div>
                                     <div class="grid grid-cols-2 gap-1.5 text-[length:var(--opr-fs-2)]">
@@ -1663,8 +1670,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
                             <!-- LAJUR KANAN: Galeri Gambar Dinamik (Dinamik col-span) -->
                             <div id="a4-right-col" class="col-span-5 flex flex-col h-full min-h-0">
-                                <div id="theme-sec-4" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-indigo-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
-                                    <i class="fa-solid fa-camera text-indigo-600 theme-icon text-sm"></i>
+                                <div id="theme-sec-4" class="flex items-center gap-1.5 bg-slate-100 border-l-[5px] border-integra-600 px-2.5 py-1.5 rounded-r-md mb-1.5 shadow-sm shrink-0">
+                                    <i class="fa-solid fa-camera text-integra-600 theme-icon text-sm"></i>
                                     <h3 class="sec-h text-[length:var(--opr-fs-3)] font-black tracking-wider uppercase text-slate-950" data-t="GALERI / EVIDENS">4. GALERI</h3>
                                 </div>
 
@@ -1785,7 +1792,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             unitPemilik: 'Sektor Pembangunan Murid',
         }, window.OPR_CONFIG || {});
         document.title = 'Penjana One Page Report (OPR) — ' + CFG.namaPendek;
-        let activeThemeKey = 'indigo';
+        let activeThemeKey = 'integra';
         let _currentReportId = null, _currentReportName = '';   // laporan OPR Saya yang sedang disunting
         const MAX_IMAGES = 3;
         let imageCount = 3;   // bilangan gambar dalam laporan: 0 - 3
@@ -1929,6 +1936,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
         // Konfigurasi Tema
         const themes = {
+            integra: {
+                accent: 'opr-bar-integra',
+                badge: 'opr-navy text-white',
+                mainCard: 'opr-navy text-white',
+                icon: 'text-integra-600',
+                highlight: 'text-integra-700',
+                secBorder: 'border-integra-600',
+                numBadge: 'opr-num-integra',
+                swocBadge: 'opr-teal text-white'
+            },
             indigo: {
                 accent: 'from-indigo-600 via-indigo-500 to-sky-400',
                 badge: 'bg-indigo-900 text-white',
@@ -1989,9 +2006,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         function generateDefaultLogoSvg() {
             const svg = `
                 <svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
-                    <rect width="100%" height="100%" rx="20" fill="#1e293b"/>
-                    <circle cx="70" cy="58" r="34" stroke="#818cf8" stroke-width="5" fill="none"/>
-                    <path d="M70 30 L79 49 L100 52 L84 67 L89 88 L70 77 L51 88 L56 67 L40 52 L61 49 Z" fill="#818cf8"/>
+                    <rect width="100%" height="100%" rx="20" fill="#072b4f"/>
+                    <circle cx="70" cy="58" r="34" stroke="#5fe8d2" stroke-width="5" fill="none"/>
+                    <path d="M70 30 L79 49 L100 52 L84 67 L89 88 L70 77 L51 88 L56 67 L40 52 L61 49 Z" fill="#5fe8d2"/>
                     <text x="70" y="118" font-family="sans-serif" font-size="12" font-weight="extrabold" text-anchor="middle" fill="#ffffff">${escHtml(CFG.logoTeks)}</text>
                 </svg>
             `;
@@ -2001,7 +2018,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         // Fungsi Kawalan Tema
         function setPdfTheme(themeKey) {
             activeThemeKey = themeKey;
-            const t = themes[themeKey] || themes.indigo;
+            const t = themes[themeKey] || themes.integra;
             
             const accentBar = document.getElementById('theme-accent-bar');
             if (accentBar) accentBar.className = `h-2.5 w-full bg-gradient-to-r ${t.accent}`;
@@ -2013,15 +2030,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             if (mainCard) mainCard.className = `col-span-2 ${t.mainCard} text-white p-2.5 rounded-lg flex items-center justify-start gap-2 shadow-xs border border-slate-800`;
 
             document.querySelectorAll('.theme-icon').forEach(el => {
-                el.className = el.className.replace(/text-(indigo|emerald|sky|rose)-\d+/, t.icon);
+                el.className = el.className.replace(/text-(integra|indigo|emerald|sky|rose)-\d+/, t.icon);
             });
             document.querySelectorAll('.theme-highlight').forEach(el => {
                 el.className = `font-extrabold ${t.highlight} text-[length:var(--opr-fs-fixed-3)] text-left line-clamp-2 flex-1 ml-0.5`;
             });
 
-            ['theme-sec-1', 'theme-sec-2', 'theme-sec-3', 'theme-sec-4'].forEach(id => {
+            ['theme-sec-0', 'theme-sec-1', 'theme-sec-2', 'theme-sec-3', 'theme-sec-4', 'theme-sec-5'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) el.className = el.className.replace(/border-(indigo|emerald|sky|rose)-\d+/, t.secBorder);
+                if (el) el.className = el.className.replace(/border-(integra|indigo|emerald|sky|rose)-\d+/, t.secBorder);
             });
 
             document.querySelectorAll('.theme-num').forEach(el => {
@@ -2222,7 +2239,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             const fitMode = document.getElementById('sel-img-fit')?.value || 'cover';
             const fitClass = fitMode === 'contain' ? 'object-contain bg-slate-900/10' : 'object-cover';
             const showCaption = document.getElementById('chk-show-caption')?.checked ?? true;
-            const colors = ['#4f46e5', '#0284c7', '#059669'];
+            const colors = ['#0b3f6b', '#0067a8', '#0a7470'];
 
             let html = '';
             for (let i = 1; i <= n; i++) {
@@ -2481,7 +2498,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         function frmShow(id, on) { document.getElementById(id)?.classList.toggle('hidden', !on); }
 
         function renderFramework() {
-            const t = themes[activeThemeKey] || themes.indigo;
+            const t = themes[activeThemeKey] || themes.integra;
             const modSkpm = document.getElementById('chk-mod-skpm')?.checked !== false;
             document.getElementById('fw-body')?.classList.toggle('hidden', !modSkpm);
             frmShow('quality-card', modSkpm);
@@ -2582,7 +2599,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             const objContainer = document.getElementById('out-obj-list');
             const objInputs = document.querySelectorAll('.inp-obj-item');
             objContainer.innerHTML = '';
-            const t = themes[activeThemeKey] || themes.indigo;
+            const t = themes[activeThemeKey] || themes.integra;
 
             if (objInputs.length === 0) {
                 objContainer.innerHTML = '<p class="text-slate-400 italic text-[length:var(--opr-fs-2)]">- Tiada Objektif Dinyatakan -</p>';
@@ -2706,9 +2723,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             document.getElementById('inp-cap-2').value = 'Sesi Ceramah Utama Integriti';
             document.getElementById('inp-cap-3').value = 'Aktiviti LDK Kumpulan 3';
             
-            loadedImages[1] = generateLocalSvgDataUrl('Gambar 1: Perasmian', '#4f46e5');
-            loadedImages[2] = generateLocalSvgDataUrl('Gambar 2: Sesi Ceramah', '#0284c7');
-            loadedImages[3] = generateLocalSvgDataUrl('Gambar 3: Aktiviti LDK', '#059669');
+            loadedImages[1] = generateLocalSvgDataUrl('Gambar 1: Perasmian', '#0b3f6b');
+            loadedImages[2] = generateLocalSvgDataUrl('Gambar 2: Sesi Ceramah', '#0067a8');
+            loadedImages[3] = generateLocalSvgDataUrl('Gambar 3: Aktiviti LDK', '#0a7470');
             applyImageCountUI(3);
 
             const setInpValue = (id, val) => {
@@ -2948,7 +2965,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                 loadedImages = { 1: safeImg(data.loadedImages[1]), 2: safeImg(data.loadedImages[2]), 3: safeImg(data.loadedImages[3]) };
             }
             if (safeImg(data.logoSrc)) document.getElementById('out-logo').src = data.logoSrc;
-            setPdfTheme(data.theme || 'indigo');
+            setPdfTheme(data.theme || 'integra');
 
             updatePreview();
             return true;
@@ -3300,20 +3317,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         window.addEventListener('resize', scheduleFit);
     </script>
 <script id="spbm-ds-js">
-window.SPBM_APPS={"$schema":"./apps.schema.json","version":1,"updated":"2026-12-11","org":{"name":"INTEGRA Gerbang","sub":"Sektor Pembangunan Murid · PPD Subis"},"portal":{"url":"https://script.google.com/macros/s/AKfycbykes9tColz2ewxmCQhmRRrm1FcQPefyWtr-0fUfLQbldLnu163kMDLPzXVfYjmxZlY/exec"},"pwa":{"url":"https://portal-spbm.vercel.app"},"groups":[{"id":"data","label":"Data & Analisis"},{"id":"urus","label":"Pengurusan"},{"id":"penjana","label":"Penjana Dokumen"},{"id":"pautan","label":"Pautan Pantas"}],"apps":[{"id":"pajsk","group":"data","name":"Analisis PAJSK","desc":"Analisis PAJSK sekolah, laporan murid & imbasan Drive","url":"https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyQj22jXmu2dEGVCZNsi9_59u2MuRzZ1WEeQ-M39Fg9MvVER7ccpr4fTeS58uy_vR0U/exec","icon":"chart","color":"#b3261e","status":"aktif","sso":true},{"id":"hem","group":"data","name":"Kehadiran & Salah Laku","desc":"Dashboard kehadiran bulanan & salah laku murid (HEM)","url":"https://script.google.com/macros/s/AKfycbyyIyqQt_Jhhv8YVFPmmXc8GTSZ4hetOKbqAvcRybjiQ6wW5EBw8heT5R0gHRMNLCwA3A/exec","icon":"users","color":"#27479a","status":"aktif","sso":true},{"id":"takwim","group":"urus","name":"Takwim SPbM","desc":"Takwim program unit HEM, Sukan & Kokurikulum","url":"https://script.google.com/macros/s/AKfycby7Of0VOoTjR-e7v_p7uaK1ncOeaY8eH86V2ZT1WwDqFEyuAoIt-K8kfm_qpmXK6RdQEQ/exec","icon":"calendar","color":"#14683c","status":"aktif","sso":true},{"id":"logsurat","group":"urus","name":"Log Surat","desc":"Daftar surat masuk & keluar SPbM","url":"https://script.google.com/macros/s/AKfycbwYMfhODjBmWIAjyWtU9ldGMlksLAOZcLGIbNpyUwC_szQEVhO5BvCHwhAF1ERy1ic_/exec","icon":"mail","color":"#1d4ed8","status":"aktif","sso":true},{"id":"dokumentasi","group":"urus","name":"Dokumentasi","desc":"Galeri dokumentasi & gambar program sektor","url":"https://script.google.com/macros/s/AKfycbwZbSrnrTCP57GgaD4CWu1xHMOus38Lz7WO9oV-LaNMJJJGdcyIDc8xxmIrdXvk4XHm/exec","icon":"image","color":"#9a5b00","status":"aktif","sso":true},{"id":"sijil","group":"penjana","name":"Jana Sijil","desc":"Jana sijil PDF automatik daripada CSV/Excel","url":"https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbxhKOhsMJkYXBzPBAwRcuo9CGDVO9Mc24N_o2UFEx0xGnzIru0MCh_2TUxI9mL4yiww/exec","icon":"award","color":"#8f1d17","status":"aktif"},{"id":"opr","group":"penjana","name":"Jana OPR","desc":"One Page Report A4 dengan bantuan AI","url":"https://jana-opr.vercel.app/","icon":"file","color":"#4b5563","status":"aktif"},{"id":"upbm-subis","group":"pautan","name":"UPBM Subis","desc":"Laman web UPBM Subis","url":"https://upbmsubis.vercel.app/","icon":"home","color":"#14683c","status":"aktif"},{"id":"laman-3k","group":"pautan","name":"Kebajikan & Kesihatan 3K","desc":"Laman Google Sites Kebajikan & Kesihatan 3K, PPD Subis","url":"https://sites.google.com/moe-dl.edu.my/kebajikankesihatan3kppdsubis?usp=sharing","icon":"home","color":"#0f766e","status":"aktif"},{"id":"laman-pajsk","group":"pautan","name":"PAJSK KPM","desc":"Laman rujukan PAJSK KPM (Google Sites)","url":"https://sites.google.com/moe-dl.edu.my/pajskkpm/utama","icon":"book","color":"#b3261e","status":"aktif"},{"id":"sekolah-selamat","group":"pautan","name":"Garis Panduan Sekolah Selamat","desc":"Panduan Garis Panduan Sekolah Selamat KPM (Google Sites)","url":"https://sites.google.com/moe.gov.my/sekolahselamat/full-page-embed","icon":"book","color":"#b45309","status":"aktif"},{"id":"epenyata-gaji","group":"pautan","name":"ePenyata Gaji","desc":"Penyata gaji & laporan (ANM)","url":"https://epenyatagaji-laporan.anm.gov.my/Layouts/Login/Login.aspx","icon":"file","color":"#1e3a8a","status":"aktif"},{"id":"hrmis","group":"pautan","name":"HRMIS","desc":"Sistem Pengurusan Maklumat Sumber Manusia","url":"https://hrmis2.eghrmis.gov.my/HRMISNET/Common/Main/Login.aspx","icon":"users","color":"#374151","status":"aktif"},{"id":"idme","group":"pautan","name":"IDME KPM","desc":"Log masuk ID MOE (IDME)","url":"https://idme.moe.gov.my/login","icon":"grid","color":"#2563eb","status":"aktif"}]};
+window.SPBM_APPS={"$schema":"./apps.schema.json","version":1,"updated":"2026-12-11","org":{"name":"Gerbang INTEGRA","sub":"Sektor Pembangunan Murid · PPD Subis"},"portal":{"url":"https://script.google.com/macros/s/AKfycbykes9tColz2ewxmCQhmRRrm1FcQPefyWtr-0fUfLQbldLnu163kMDLPzXVfYjmxZlY/exec"},"pwa":{"url":"https://portal-spbm.vercel.app"},"groups":[{"id":"data","label":"Data & Analisis"},{"id":"urus","label":"Pengurusan"},{"id":"penjana","label":"Penjana Dokumen"},{"id":"pautan","label":"Pautan Pantas"}],"apps":[{"id":"pajsk","group":"data","name":"Analisis PAJSK","desc":"Analisis PAJSK sekolah, laporan murid & imbasan Drive","url":"https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyQj22jXmu2dEGVCZNsi9_59u2MuRzZ1WEeQ-M39Fg9MvVER7ccpr4fTeS58uy_vR0U/exec","icon":"chart","color":"#12588f","status":"aktif","sso":true},{"id":"hem","group":"data","name":"Kehadiran & Salah Laku","desc":"Dashboard kehadiran bulanan & salah laku murid (HEM)","url":"https://script.google.com/macros/s/AKfycbyyIyqQt_Jhhv8YVFPmmXc8GTSZ4hetOKbqAvcRybjiQ6wW5EBw8heT5R0gHRMNLCwA3A/exec","icon":"users","color":"#0b3f6b","status":"aktif","sso":true},{"id":"takwim","group":"urus","name":"Takwim SPbM","desc":"Takwim program unit HEM, Sukan & Kokurikulum","url":"https://script.google.com/macros/s/AKfycby7Of0VOoTjR-e7v_p7uaK1ncOeaY8eH86V2ZT1WwDqFEyuAoIt-K8kfm_qpmXK6RdQEQ/exec","icon":"calendar","color":"#0a7470","status":"aktif","sso":true},{"id":"logsurat","group":"urus","name":"Log Surat","desc":"Daftar surat masuk & keluar SPbM","url":"https://script.google.com/macros/s/AKfycbwYMfhODjBmWIAjyWtU9ldGMlksLAOZcLGIbNpyUwC_szQEVhO5BvCHwhAF1ERy1ic_/exec","icon":"mail","color":"#0067a8","status":"aktif","sso":true},{"id":"dokumentasi","group":"urus","name":"Dokumentasi","desc":"Galeri dokumentasi & gambar program sektor","url":"https://script.google.com/macros/s/AKfycbwZbSrnrTCP57GgaD4CWu1xHMOus38Lz7WO9oV-LaNMJJJGdcyIDc8xxmIrdXvk4XHm/exec","icon":"image","color":"#0b7f8f","status":"aktif","sso":true},{"id":"sijil","group":"penjana","name":"Jana Sijil","desc":"Jana sijil PDF automatik daripada CSV/Excel","url":"https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbxhKOhsMJkYXBzPBAwRcuo9CGDVO9Mc24N_o2UFEx0xGnzIru0MCh_2TUxI9mL4yiww/exec","icon":"award","color":"#0a5a63","status":"aktif"},{"id":"opr","group":"penjana","name":"Jana OPR","desc":"One Page Report A4 dengan bantuan AI","url":"https://jana-opr.vercel.app/","icon":"file","color":"#2f5577","status":"aktif"},{"id":"upbm-subis","group":"pautan","name":"UPBM Subis","desc":"Laman web UPBM Subis","url":"https://upbmsubis.vercel.app/","icon":"home","color":"#072b4f","status":"aktif"},{"id":"laman-3k","group":"pautan","name":"Kebajikan & Kesihatan 3K","desc":"Laman Google Sites Kebajikan & Kesihatan 3K, PPD Subis","url":"https://sites.google.com/moe-dl.edu.my/kebajikankesihatan3kppdsubis?usp=sharing","icon":"home","color":"#0f766e","status":"aktif"},{"id":"laman-pajsk","group":"pautan","name":"PAJSK KPM","desc":"Laman rujukan PAJSK KPM (Google Sites)","url":"https://sites.google.com/moe-dl.edu.my/pajskkpm/utama","icon":"book","color":"#b3261e","status":"aktif"},{"id":"sekolah-selamat","group":"pautan","name":"Garis Panduan Sekolah Selamat","desc":"Panduan Garis Panduan Sekolah Selamat KPM (Google Sites)","url":"https://sites.google.com/moe.gov.my/sekolahselamat/full-page-embed","icon":"book","color":"#b45309","status":"aktif"},{"id":"epenyata-gaji","group":"pautan","name":"ePenyata Gaji","desc":"Penyata gaji & laporan (ANM)","url":"https://epenyatagaji-laporan.anm.gov.my/Layouts/Login/Login.aspx","icon":"file","color":"#1e3a8a","status":"aktif"},{"id":"hrmis","group":"pautan","name":"HRMIS","desc":"Sistem Pengurusan Maklumat Sumber Manusia","url":"https://hrmis2.eghrmis.gov.my/HRMISNET/Common/Main/Login.aspx","icon":"users","color":"#374151","status":"aktif"},{"id":"idme","group":"pautan","name":"IDME KPM","desc":"Log masuk ID MOE (IDME)","url":"https://idme.moe.gov.my/login","icon":"grid","color":"#2563eb","status":"aktif"}]};
 window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ewxmCQhmRRrm1FcQPefyWtr-0fUfLQbldLnu163kMDLPzXVfYjmxZlY/exec?format=json";
 /* Logo rasmi setiap app Portal SPBM (SVG, 48×48). Dijana oleh tools/logo.py — jangan ubah terus.
    Guna: <div class="ds-side__logo" data-ds-logo="takwim"></div>  ·  launcher & portal memaparkan logo yang sama. */
 (function () {
   var raw = {
-"portal": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"#7c0b23\"/><path fill=\"#d5ac39\" d=\"M12.54 19.93C12.87 20.29 13.32 20.62 13.76 20.73C13.87 20.12 13.81 19.47 13.82 18.84C13.83 17.1 14.04 15.46 14.78 13.87C18.38 6.02 29.65 6.18 33.2 13.99C34.47 16.8 33.79 18.08 34.16 20.72C34.6 20.66 35.09 20.27 35.38 19.93C35.79 17.71 35.1 14.64 34.01 12.66C28.94 3.52 15.39 5.28 12.84 15.4C12.49 16.8 12.3 18.5 12.54 19.93zM22.1 17.04C22.33 17.79 22.73 18.44 22.88 19.23C22.68 19.03 22.63 18.65 22.7 19.23C22.79 19.88 23.03 20.47 23.09 21.11C23.21 22.35 22.89 26.5 23.1 27.28C23.14 27.44 23.77 28.33 23.92 28.49C24.1 28.35 24.76 27.49 24.82 27.28C25.04 26.49 24.71 22.22 24.83 20.95C24.87 20.51 25.28 19.61 25.3 19.23C25.34 18.36 25.09 19.82 25.1 18.92L25.82 17.04C25.61 15.85 24.96 14.36 24 13.6C23.06 14.14 22.23 16 22.1 17.04zM21.73 35.62C22.35 34.85 22.44 32.75 22.76 31.74C22.33 30.9 22.11 29.95 21.55 29.16C19.9 26.85 18.37 26.07 16.03 24.89C15.6 24.67 15.22 24.37 14.78 24.19C13.75 23.77 12.93 23.22 12.04 22.47C11.9 22.35 11.62 22.2 11.49 22.07C10.68 21.27 10.01 20.17 9.67 19.15C9.59 18.93 9.59 18.67 9.5 18.45C9.43 18.27 9.29 18.18 9.15 18.07C8.77 18.28 8.88 19.41 8.9 19.86C8.93 20.91 9.2 21.91 9.69 22.84C12.13 27.42 18.41 26.39 20.72 31.51C21.34 32.9 21.41 34.17 21.73 35.62zM38.78 18.14C38.69 18.21 38.57 18.26 38.5 18.37C38.33 18.62 38.35 18.96 38.26 19.23C38.15 19.53 37.51 20.77 37.32 21.03C36.78 21.79 36.06 22.4 35.34 23.01C34.76 23.5 33.96 23.78 33.3 24.11C32.92 24.3 32.58 24.51 32.21 24.73C31.97 24.87 31.66 24.9 31.43 25.05C30.04 25.89 28.6 26.57 27.47 27.91C27.23 28.18 26.9 28.4 26.69 28.69C25.88 29.82 25.32 31.15 24.89 32.44C24.82 32.64 24.88 32.87 24.81 33.07C24.17 35 24.16 36.89 22.78 38.54C22.54 38.83 22.36 39.16 22.05 39.43C21.64 39.78 20.73 40.36 20.25 40.52C20.03 40.6 19.73 40.62 19.54 40.76C19.39 40.87 19.32 41.01 19.15 41.12C19.58 41.31 20.21 41.25 20.72 41.25C23.14 41.24 22.73 40.83 24.24 39.32C24.74 39.88 25.05 40.6 25.64 41.13C26.28 41.36 28.83 41.33 29.47 41.12C29.02 40.81 28.51 40.55 28.08 40.18C26.69 38.99 26.25 37.25 26.25 35.49C26.25 33.91 26.69 32.31 27.5 30.96C28.08 29.99 28.8 29.14 29.71 28.47C32.4 26.47 35.85 26.35 37.9 23.37C38.68 22.23 39.05 20.85 39.04 19.47C39.04 19.29 39.01 18.09 38.85 18.08C38.82 18.08 38.8 18.15 38.78 18.14z\"/><path fill=\"#fff\" d=\"M15.01 21.54L16.18 22.1C16.48 19.75 15.88 17.36 16.87 15.09C19.62 8.74 28.75 9.07 31.2 15.48C32.02 17.62 31.45 19.9 31.74 22.09L32.93 21.5C33.06 19.54 33.11 17.37 32.53 15.48C29.85 6.83 17.44 7.27 15.22 16.03C14.95 17.11 14.97 18.2 14.96 19.31C14.96 20.05 14.92 20.82 15.01 21.54zM19.89 17.04C22.93 20.4 21.83 22.01 22.14 26.11L23.3 27.51C23.49 26.5 23.38 25.29 23.37 24.23C23.35 21.87 23.63 19.34 21.52 17.75C21.05 17.39 20.45 17.09 19.89 17.04zM24.63 27.5L25.79 26.11C25.97 22.01 25.09 20.35 28.04 17.04C27.51 17.06 26.94 17.34 26.49 17.67C24.28 19.26 24.55 21.89 24.55 24.31C24.55 25.35 24.43 26.51 24.63 27.5zM18.45 41.13C19.37 41.21 20.38 40.74 21.19 40.27C21.62 40.03 22.02 39.75 22.38 39.4C25.35 36.53 24.29 31.86 27.22 28.46C30.51 24.63 36.15 24.59 38.31 19.62C38.54 19.09 38.69 18.5 38.78 17.96C38.15 18.78 37.59 19.61 36.82 20.33C33.49 23.43 28.81 24.02 25.91 27.83C22.73 32.02 24.22 36.9 20.33 40.01C19.75 40.47 19.08 40.78 18.45 41.13zM9.22 18.06C9.24 18.76 9.53 19.46 9.85 20.1C11.97 24.39 16.64 24.5 19.78 27.48C21.13 28.77 21.88 30.24 22.59 31.93L23.28 30.02C21.06 24.65 16.1 24.18 12.04 21.12C10.67 20.08 10.25 19.26 9.22 18.06zM20.25 34.54C20.28 33.74 19.97 32.87 19.61 32.13C18.08 29.01 15.27 28.51 12.43 27.09C11.61 26.68 10.52 25.73 9.93 25.48C10.44 28.27 12.32 30.17 14.93 31.13C16.08 31.55 17.26 31.91 18.29 32.57C19.09 33.09 19.67 33.8 20.25 34.54zM27.67 34.54C28.24 33.79 28.83 33.1 29.63 32.57C30.66 31.9 31.84 31.55 32.99 31.13C35.63 30.17 37.43 28.27 37.99 25.48C37.28 25.79 36.34 26.66 35.49 27.09C32.61 28.55 29.7 29.03 28.23 32.29C27.91 32.99 27.62 33.81 27.67 34.54z\"/></svg>",
-"takwim": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-takwim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3e835f\"/><stop offset=\"1\" stop-color=\"#105531\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-takwim)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"11\" y=\"14\" width=\"26\" height=\"23\" rx=\"4\"/><path d=\"M11 21h26M18 10v7M30 10v7\"/></g><path d=\"M18.5 29.5l3.5 3.5 7-7\" fill=\"none\" stroke=\"#ffd166\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-"logsurat": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-logsurat\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#456ddf\"/><stop offset=\"1\" stop-color=\"#173fb1\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-logsurat)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"15\" width=\"25\" height=\"19\" rx=\"3.5\"/><path d=\"M9.8 16.5l11.7 9 11.7-9\"/></g><circle cx=\"35\" cy=\"15\" r=\"6.5\" fill=\"#ffd166\"/><path d=\"M32.3 15h5.4M35.3 12.4l2.6 2.6-2.6 2.6\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-"dokumentasi": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-dokumentasi\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ac782d\"/><stop offset=\"1\" stop-color=\"#7e4a00\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-dokumentasi)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 18.5a3.5 3.5 0 0 1 3.5-3.5h3.5l2.5-3.5h9l2.5 3.5h3.5a3.5 3.5 0 0 1 3.5 3.5v13a3.5 3.5 0 0 1-3.5 3.5h-21a3.5 3.5 0 0 1-3.5-3.5z\"/><circle cx=\"24\" cy=\"25\" r=\"6\"/></g><circle cx=\"24\" cy=\"25\" r=\"2.6\" fill=\"#ffd166\"/></svg>",
-"hem": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-hem\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#4d68ac\"/><stop offset=\"1\" stop-color=\"#1f3a7e\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-hem)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"12\" width=\"24\" height=\"27\" rx=\"3.5\"/><path d=\"M19 9.5h10v5H19z\"/><path d=\"M24 30h7M24 23h7\"/></g><path d=\"M16.5 23l1.8 1.8 3-3M16.5 30l1.8 1.8 3-3\" fill=\"none\" stroke=\"#ffd166\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
-"pajsk": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-pajsk\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c04d46\"/><stop offset=\"1\" stop-color=\"#921f18\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-pajsk)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 37V28M20 37V22M28 37V25M36 37V16\"/><path d=\"M10 37h28\"/></g><path d=\"M20 9.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z\" fill=\"#ffd166\"/></svg>",
-"sijil": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-sijil\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a34540\"/><stop offset=\"1\" stop-color=\"#751712\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-sijil)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"12\" width=\"32\" height=\"22\" rx=\"3\"/><path d=\"M14 19h13M14 25h9\"/></g><circle cx=\"32\" cy=\"27\" r=\"5.5\" fill=\"#ffd166\"/><path d=\"M29.3 31.5l-1.3 7 4-2.2 4 2.2-1.3-7\" fill=\"#ffd166\"/></svg>",
-"opr": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-opr\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6b737f\"/><stop offset=\"1\" stop-color=\"#3d4551\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-opr)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 9h14l7 7v23a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z\"/><path d=\"M28 9v7h7M17 22h9\"/></g><rect x=\"17\" y=\"27\" width=\"3.4\" height=\"8\" rx=\"1\" fill=\"#ffd166\"/><rect x=\"22.3\" y=\"30\" width=\"3.4\" height=\"5\" rx=\"1\" fill=\"#ffd166\"/><rect x=\"27.6\" y=\"25\" width=\"3.4\" height=\"10\" rx=\"1\" fill=\"#ffd166\"/></svg>"
+"portal": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-portal-a\" x1=\"0.6\" y1=\"0\" x2=\"0.2\" y2=\"1\"><stop offset=\"0\" stop-color=\"#06375f\"/><stop offset=\"1\" stop-color=\"#021a35\"/></linearGradient><linearGradient id=\"spbm-lg-portal-b\" x1=\"0.1\" y1=\"0\" x2=\"0.6\" y2=\"1\"><stop offset=\"0\" stop-color=\"#00c79f\"/><stop offset=\"0.4\" stop-color=\"#0797a0\"/><stop offset=\"0.7\" stop-color=\"#005c97\"/><stop offset=\"1\" stop-color=\"#063a68\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"#fff\"/><path fill=\"url(#spbm-lg-portal-a)\" d=\"M7.74 16.66L24.05 8.07L24.05 13.72L10.95 20.9L10.95 38.14L6 39.61zM11.6 21.82L14.59 20.14L14.59 37.16L11.6 37.92z\"/><path fill=\"url(#spbm-lg-portal-b)\" d=\"M24.05 8.07L40.26 16.44L42 39.61L33.52 37.21L33.52 19.11L24.05 13.72z\"/><path fill=\"#fff\" d=\"M34.5 17.31L36.13 17.31L36.13 18.94L34.5 18.94z\"/><path fill=\"#fff\" d=\"M36.34 18.73L38.08 18.73L38.08 20.47L36.34 20.47z\"/><path fill=\"#fff\" d=\"M36.29 16.11L37.38 16.11L37.38 17.2L36.29 17.2z\"/><path fill=\"#d5dbe0\" d=\"M34.5 20.41L36.34 20.41L36.34 22.26L34.5 22.26z\"/><g fill=\"none\" stroke=\"#7f8e99\" stroke-width=\"0.82\"><path d=\"M22.42 39.93L22.42 34.39L19.05 31.07M25.85 39.93L25.85 34.39L29.22 31.07M24.11 39.93L24.11 34.6M20.79 39.93L20.79 36.24L18.24 33.84L15.52 33.84L13.67 32.86M19.65 39.93L19.65 37.76L18.24 36.78M28.51 39.93L28.51 37.76L29.93 36.78M27.43 39.93L27.43 36.24L30.09 33.84L32.7 33.84L34.44 32.86\"/></g><circle cx=\"24.11\" cy=\"33.79\" r=\"0.82\" fill=\"#fff\" stroke=\"#7f8e99\" stroke-width=\"0.44\"/><circle cx=\"13.07\" cy=\"32.21\" r=\"0.82\" fill=\"#fff\" stroke=\"#7f8e99\" stroke-width=\"0.44\"/><circle cx=\"35.04\" cy=\"32.21\" r=\"0.82\" fill=\"#fff\" stroke=\"#7f8e99\" stroke-width=\"0.44\"/><circle cx=\"17.69\" cy=\"36.24\" r=\"0.82\" fill=\"#fff\" stroke=\"#7f8e99\" stroke-width=\"0.44\"/><circle cx=\"30.53\" cy=\"36.24\" r=\"0.82\" fill=\"#fff\" stroke=\"#7f8e99\" stroke-width=\"0.44\"/><circle cx=\"24.05\" cy=\"25.09\" r=\"5.6\" fill=\"none\" stroke=\"#04213f\" stroke-width=\"1.41\"/><circle cx=\"24.05\" cy=\"19.81\" r=\"2.56\" fill=\"#04b38d\" stroke=\"#fff\" stroke-width=\"0.49\"/><circle cx=\"18.29\" cy=\"28.46\" r=\"2.56\" fill=\"#04b38d\" stroke=\"#fff\" stroke-width=\"0.49\"/><circle cx=\"29.76\" cy=\"28.46\" r=\"2.56\" fill=\"#04b38d\" stroke=\"#fff\" stroke-width=\"0.49\"/></svg>",
+"takwim": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-takwim\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#368d89\"/><stop offset=\"1\" stop-color=\"#085f5b\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-takwim)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"11\" y=\"14\" width=\"26\" height=\"23\" rx=\"4\"/><path d=\"M11 21h26M18 10v7M30 10v7\"/></g><path d=\"M18.5 29.5l3.5 3.5 7-7\" fill=\"none\" stroke=\"#5fe8d2\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+"logsurat": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-logsurat\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2d82b7\"/><stop offset=\"1\" stop-color=\"#005489\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-logsurat)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"15\" width=\"25\" height=\"19\" rx=\"3.5\"/><path d=\"M9.8 16.5l11.7 9 11.7-9\"/></g><circle cx=\"35\" cy=\"15\" r=\"6.5\" fill=\"#5fe8d2\"/><path d=\"M32.3 15h5.4M35.3 12.4l2.6 2.6-2.6 2.6\" fill=\"none\" stroke=\"#0067a8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+"dokumentasi": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-dokumentasi\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3696a3\"/><stop offset=\"1\" stop-color=\"#096875\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-dokumentasi)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 18.5a3.5 3.5 0 0 1 3.5-3.5h3.5l2.5-3.5h9l2.5 3.5h3.5a3.5 3.5 0 0 1 3.5 3.5v13a3.5 3.5 0 0 1-3.5 3.5h-21a3.5 3.5 0 0 1-3.5-3.5z\"/><circle cx=\"24\" cy=\"25\" r=\"6\"/></g><circle cx=\"24\" cy=\"25\" r=\"2.6\" fill=\"#5fe8d2\"/></svg>",
+"hem": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-hem\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#366185\"/><stop offset=\"1\" stop-color=\"#093357\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-hem)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"12\" width=\"24\" height=\"27\" rx=\"3.5\"/><path d=\"M19 9.5h10v5H19z\"/><path d=\"M24 30h7M24 23h7\"/></g><path d=\"M16.5 23l1.8 1.8 3-3M16.5 30l1.8 1.8 3-3\" fill=\"none\" stroke=\"#5fe8d2\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+"pajsk": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-pajsk\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3c76a3\"/><stop offset=\"1\" stop-color=\"#0e4875\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-pajsk)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 37V28M20 37V22M28 37V25M36 37V16\"/><path d=\"M10 37h28\"/></g><path d=\"M20 9.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z\" fill=\"#5fe8d2\"/></svg>",
+"sijil": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-sijil\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#36777f\"/><stop offset=\"1\" stop-color=\"#084951\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-sijil)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"12\" width=\"32\" height=\"22\" rx=\"3\"/><path d=\"M14 19h13M14 25h9\"/></g><circle cx=\"32\" cy=\"27\" r=\"5.5\" fill=\"#5fe8d2\"/><path d=\"M29.3 31.5l-1.3 7 4-2.2 4 2.2-1.3-7\" fill=\"#5fe8d2\"/></svg>",
+"opr": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><defs><linearGradient id=\"spbm-lg-opr\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#54738f\"/><stop offset=\"1\" stop-color=\"#264561\"/></linearGradient></defs><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"url(#spbm-lg-opr)\"/><path d=\"M0 12A12 12 0 0 1 12 0h24a12 12 0 0 1 12 12v6C34 24 14 12 0 22z\" fill=\"#fff\" opacity=\".08\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 9h14l7 7v23a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z\"/><path d=\"M28 9v7h7M17 22h9\"/></g><rect x=\"17\" y=\"27\" width=\"3.4\" height=\"8\" rx=\"1\" fill=\"#5fe8d2\"/><rect x=\"22.3\" y=\"30\" width=\"3.4\" height=\"5\" rx=\"1\" fill=\"#5fe8d2\"/><rect x=\"27.6\" y=\"25\" width=\"3.4\" height=\"10\" rx=\"1\" fill=\"#5fe8d2\"/></svg>"
 }, n = 0, L = {};
   /* Setiap bacaan memberi ID gradien unik: gradien dalam elemen tersembunyi (display:none) tidak dilukis oleh pelayar,
      jadi logo yang sama dalam beberapa tempat tidak boleh berkongsi ID. */
@@ -4039,7 +4056,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       var u = ((w.SPBM_APPS || {}).portal || {}).url, a = root.querySelector('.ds-rumah'), nav = $('.ds-side__nav');
       if (root.dataset.app === 'portal' || l.getAttribute('current') === 'portal' || !u || /GANTI/i.test(u)) return;
       if (!a) {
-        a = d.createElement('a'); a.className = 'ds-rumah'; a.href = u; a.target = '_top'; a.title = 'Kembali ke INTEGRA Gerbang'; a.setAttribute('aria-label', a.title);
+        a = d.createElement('a'); a.className = 'ds-rumah'; a.href = u; a.target = '_top'; a.title = 'Kembali ke Gerbang INTEGRA'; a.setAttribute('aria-label', a.title);
         a.innerHTML = DS.icon('home') + '<span>Gerbang</span>';
       }
       if (isMobile()) l.parentNode.insertBefore(a, l); else if (nav) nav.parentNode.insertBefore(a, nav);
@@ -4478,12 +4495,12 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       if (jenis === 'muat') isi = '<p class="ds-gate__p"><span class="ds-spin"></span> Mengesahkan log masuk…</p>';
       else {
         var tajuk = { luar: 'Log masuk diperlukan', tiada: 'Tiada akses ke app ini', ralat: 'Gerbang tidak dapat dihubungi' }[jenis];
-        var teks = { luar: 'Log masuk sekali di INTEGRA Gerbang untuk membuka semua app SPbM. Jika anda sudah log masuk di peranti ini, klik butang di bawah — tiada kod diperlukan.',
-          tiada: 'Akaun anda belum diberi akses ke app ini. Minta admin menandakan app ini untuk anda di INTEGRA Gerbang → Pengurusan Akaun.',
+        var teks = { luar: 'Log masuk sekali di Gerbang INTEGRA untuk membuka semua app SPbM. Jika anda sudah log masuk di peranti ini, klik butang di bawah — tiada kod diperlukan.',
+          tiada: 'Akaun anda belum diberi akses ke app ini. Minta admin menandakan app ini untuk anda di Gerbang INTEGRA → Pengurusan Akaun.',
           ralat: 'Sesi tidak dapat disahkan sekarang. Cuba lagi sebentar.' }[jenis];
         isi = '<h2>' + tajuk + '</h2><p class="ds-gate__p">' + DS.esc(teks) + '</p>' + (msg && jenis !== 'luar' ? '<p class="ds-gate__m">' + DS.esc(msg) + '</p>' : '') +
           '<div class="ds-gate__act">' + (jenis === 'ralat' ? '<button class="ds-btn ds-btn--primary ds-btn--lg" data-cuba>Cuba lagi</button>' : '') +
-          (url ? '<a class="ds-btn ' + (jenis === 'ralat' ? '' : 'ds-btn--primary ') + 'ds-btn--lg" href="' + DS.esc(url) + '" target="_top" rel="noopener">' + DS.icon('shield') + '<span>' + (jenis === 'tiada' ? 'Buka INTEGRA Gerbang' : 'Log masuk melalui INTEGRA Gerbang') + '</span></a>' : '<p class="ds-gate__m">URL Gerbang belum ditetapkan.</p>') + '</div>';
+          (url ? '<a class="ds-btn ' + (jenis === 'ralat' ? '' : 'ds-btn--primary ') + 'ds-btn--lg" href="' + DS.esc(url) + '" target="_top" rel="noopener">' + DS.icon('shield') + '<span>' + (jenis === 'tiada' ? 'Buka Gerbang INTEGRA' : 'Log masuk melalui Gerbang INTEGRA') + '</span></a>' : '<p class="ds-gate__m">URL Gerbang belum ditetapkan.</p>') + '</div>';
       }
       g.innerHTML = '<div class="ds-gate__card"><div class="ds-gate__logo">' + logo + '</div><div class="ds-gate__app">' + DS.esc(namaApp()) + '</div>' + isi +
         '<p class="ds-gate__ft">Sektor Pembangunan Murid · PPD Subis</p></div>';
@@ -4785,7 +4802,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   if (w.EXU) return;
   var EXU = w.EXU = {};
   var ORG = 'Sektor Pembangunan Murid (SPbM), PPD Subis';
-  var TEMA = '7D1523', TEMA_SOFT = 'FBF1F2', ZEBRA = 'FAFAFB', GARIS = 'D0D5DD';
+  var TEMA = '072B4F', TEMA_SOFT = 'E9F3F8', ZEBRA = 'F8FAFC', GARIS = 'D0D5DD';
   var CDN = {
     exceljs: ['https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js', 'ExcelJS'],
     sheetjs: ['https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js', 'XLSX'],
@@ -4806,7 +4823,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     if (CFG.app) return CFG.app;
     var l = d.querySelector('spbm-launcher'), id = l && l.getAttribute('current');
     var a = id && (w.SPBM_APPS && w.SPBM_APPS.apps || []).filter(function (x) { return x.id === id; })[0];
-    return a ? a.name : (d.title || 'INTEGRA Gerbang');
+    return a ? a.name : (d.title || 'Gerbang INTEGRA');
   }
   EXU.namaFail = function (s) {
     var t = String(s || 'JADUAL').normalize ? String(s || 'JADUAL').normalize('NFD').replace(/[̀-ͯ]/g, '') : String(s || 'JADUAL');
@@ -5183,7 +5200,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       c.width = cv.width; c.height = cv.height + atas + bawah;
       g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
       g.drawImage(cv, 0, atas);
-      g.fillStyle = '#7d1523'; g.font = 'bold 28px Inter, Arial, sans-serif'; g.fillText(String(ctx.tajuk || '').slice(0, 120), 20, 42);
+      g.fillStyle = '#072b4f'; g.font = 'bold 28px Inter, Arial, sans-serif'; g.fillText(String(ctx.tajuk || '').slice(0, 120), 20, 42);
       g.fillStyle = '#667085'; g.font = '20px Inter, Arial, sans-serif';
       var p = EXU._pen(ctx);
       g.fillText((namaApp() + ' · Dijana ' + cap() + (p ? ' · Penapis: ' + p : '')).slice(0, 200), 20, c.height - 16);
@@ -5485,7 +5502,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   var CSS = [
     ':host{position:relative;display:inline-block;font-family:var(--ds-font,"Public Sans",system-ui,sans-serif);color:inherit;',
     '--bg:var(--ds-surface,#fff);--ink:var(--ds-ink,#1c2230);--mut:var(--ds-muted,#667085);--line:var(--ds-line,#e2e5ea);',
-    '--hov:var(--ds-hover,#eceef1);--brand:var(--ds-brand,#9b1c2c);--soft:var(--ds-brand-soft,#fbf1f2);--ring:var(--ds-ring,#d9a0a8)}',
+    '--hov:var(--ds-hover,#eceef1);--brand:var(--ds-brand,#0b3f6b);--soft:var(--ds-brand-soft,#e9f3f8);--ring:var(--ds-ring,#7fc9c6)}',
     '*{box-sizing:border-box}',
     'svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
     '.btn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}',
