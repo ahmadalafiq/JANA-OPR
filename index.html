@@ -446,6 +446,14 @@ body.ds{margin:0;background:var(--ds-bg);color:var(--ds-ink);font:var(--ds-fs-md
 .ds-shell.is-mini .ds-side__badge{position:absolute;top:2px;right:6px;min-width:16px;height:16px;font-size:10px;padding:0 4px}
 .ds-shell.is-mini .ds-side__user{justify-content:center;padding:6px 0}
 .ds-shell.is-mini [data-ds-mini]>.ds-ic{transform:rotate(180deg)}
+/* Label terapung mod kecil (DS.shell pasangTip) */
+.ds-tip{position:fixed;z-index:var(--ds-z-launcher);display:flex;align-items:center;gap:10px;max-width:280px;padding:9px 13px;border-radius:var(--ds-r);background:var(--ds-ink);color:var(--ds-surface);
+  font:600 var(--ds-fs-sm)/1.35 var(--ds-font);letter-spacing:-.005em;box-shadow:var(--ds-sh-3);pointer-events:none;opacity:0;visibility:hidden;transform:translate(-6px,-50%);
+  transition:opacity var(--ds-dur-1) var(--ds-ease-out),transform var(--ds-dur-2) var(--ds-ease-out),visibility 0s var(--ds-dur-1)}
+.ds-tip.is-on{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}
+.ds-tip::before{content:"";position:absolute;left:-4px;top:50%;width:10px;height:10px;border-radius:2px;background:inherit;transform:translateY(-50%) rotate(45deg)}
+.ds-tip kbd{flex:none;padding:2px 6px;border-radius:var(--ds-r-sm);background:color-mix(in srgb,currentColor 16%,transparent);font:600 var(--ds-fs-xs)/1.3 var(--ds-font)}
+@media print{.ds-tip{display:none}}
 /* Bar atas kawasan kandungan */
 .ds-shell__main{min-width:0;display:flex;flex-direction:column}
 .ds-top{position:sticky;top:0;z-index:var(--ds-z-header);display:flex;align-items:center;gap:var(--ds-s3);min-height:var(--ds-header-h);padding:8px var(--ds-gut);
@@ -4039,6 +4047,48 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     function syncTitles() {
       items().forEach(function (b) { var t = b.querySelector('.ds-side__lbl'); if (t && !b.title) b.title = t.textContent.trim(); });
     }
+    /* Label terapung bagi bar sisi yang dikecilkan. title natif disimpan sementara supaya dua label tidak muncul serentak. */
+    function pasangTip() {
+      var tip = d.createElement('div'), kini = null, asal = '', tm = 0, tutup = 0;
+      tip.className = 'ds-tip'; tip.setAttribute('aria-hidden', 'true'); d.body.appendChild(tip);
+      function cari(e) {
+        if (isMobile() || !root.classList.contains('is-mini') || !e.target.closest || e.target.closest('.ds-side__menu')) return null;
+        var l = e.target.closest('spbm-launcher');
+        var b = l ? l.shadowRoot && l.shadowRoot.querySelector('.btn') : e.target.closest('.ds-side__item,.ds-rumah,.ds-side__me');
+        return b && b.getAttribute('aria-expanded') !== 'true' ? b : null;   // menunya terbuka: label akan menindih
+      }
+      function sorok() {
+        clearTimeout(tm);
+        if (!kini) return;
+        if (!kini.title) kini.title = asal;   // app mungkin sudah menukar title semasa label terbuka
+        if (kini._tipNama) { kini.removeAttribute('aria-label'); kini._tipNama = false; }
+        if (tip.classList.contains('is-on')) tutup = Date.now();
+        kini = null; tip.classList.remove('is-on');
+      }
+      function tunjuk(b) {
+        if (!b || b === kini) return;
+        sorok(); if (!b.title) return;
+        kini = b; asal = b.title;
+        var m = /^(.*?)(?: \((Alt\+\w)\))?$/.exec(asal), nama = b.hasAttribute('data-ds-mini') ? 'Kembangkan menu' : m[1];
+        if (!b.hasAttribute('aria-label')) { b.setAttribute('aria-label', nama); b._tipNama = true; }
+        b.removeAttribute('title');
+        tm = setTimeout(function () {
+          if (!b.isConnected) return sorok();
+          var r = b.getBoundingClientRect();
+          tip.innerHTML = '<span>' + DS.esc(nama) + '</span>' + (m[2] ? '<kbd>' + m[2] + '</kbd>' : '');
+          tip.style.left = $('.ds-side').getBoundingClientRect().right + 6 + 'px'; tip.style.top = r.top + r.height / 2 + 'px';
+          tip.classList.add('is-on');
+        }, Date.now() - tutup < 300 ? 0 : 120);
+      }
+      var sisi = $('.ds-side'); if (!sisi) return;
+      sisi.addEventListener('mouseover', function (e) { var b = cari(e); b ? tunjuk(b) : sorok(); });
+      sisi.addEventListener('mouseleave', sorok);
+      sisi.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) tunjuk(cari(e)); });
+      sisi.addEventListener('focusout', sorok);
+      sisi.addEventListener('click', sorok, true);
+      sisi.addEventListener('scroll', sorok, true);
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape') sorok(); });
+    }
     api.open = function () { root.classList.add('is-open'); var f = $('.ds-side__item[aria-current="page"]') || items()[0]; if (f) f.focus(); kembali.sync(); };
     api.close = function () { root.classList.remove('is-open'); kembali.sync(); };
     api.mini = function (on) {
@@ -4134,7 +4184,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         };
         d.addEventListener('click', function (e) { if (!mn.hidden && !e.target.closest('.ds-side__ft')) api.menu(false); });
       }
-      syncTitles(); themeBtn(); placeLauncher();
+      syncTitles(); themeBtn(); placeLauncher(); pasangTip();
       if (root.hasAttribute('data-ds-bar')) binaBar();
       (mq.addEventListener ? mq.addEventListener('change', placeLauncher) : mq.addListener(placeLauncher));
       root.addEventListener('click', function (e) {
@@ -4488,7 +4538,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         return DS.confirm('Log keluar dari SEMUA app SPbM pada peranti ini? Anda perlu memasukkan kod emel semula untuk log masuk.', { title: 'Log keluar', ok: 'Log keluar', danger: true }).then(function (y) {
           if (!y) return false;
           var s = P.sesi;
-          return P.cfg.panggil('pusatKeluar', s).catch(function () {}).then(function () { DS.pusat.tamat('SESI_TAMAT: Anda telah log keluar.'); DS.draf.buangSemua(); return true; });
+          return P.cfg.panggil('pusatKeluar', s).catch(function (e) { if (kod(e) !== 'luar') throw e; }).then(function () { DS.pusat.tamat('SESI_TAMAT: Anda telah log keluar.'); DS.draf.buangSemua(); return true; },
+            function (e) { DS.toast('Belum log keluar: peranti ini masih aktif. Cuba lagi. (' + bersih(e) + ')', 'bad', 0); return false; });
         });
       },
       /** Pengurusan Akaun di Portal: navigasi halaman atas (seperti launcher), bukan pop-up — tidak disekat pelayar. */
