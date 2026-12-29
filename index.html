@@ -3351,7 +3351,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   Object.keys(raw).forEach(function (k) { Object.defineProperty(L, k, { enumerable: true, get: function () { n++; return raw[k].replace(/spbm-lg-([a-z0-9-]+)/g, 'spbm-lg-$1-' + n); } }); });
   window.SPBM_LOGOS = L;
   /* Logo sekolah Subis: pwa/logo/<KOD>.webp, dihos bersama shell PWA (registry pwa.url). Pilihan gambar profil (DS.avatar). */
-  window.SPBM_LOGO_SEKOLAH = {YCC4402:'SJK (C) CHEE MUNG',YCC4403:'SJK (C) CHIN NAM',YCC4401:'SJK (C) CHUNG HUA SIBUTI',YCC4404:'SJK (C) CHUNG HUA SUNGAI LUMUT',YBB4412:'SK BATU NIAH',YBB4408:'SK BATU TELLINGAI',YBA4407:'SK BEKENU',YBA4405:'SK BELIAU AHAD',YBB4401:'SK BELIAU ISA',YBA4403:'SK KAMPUNG ANGUS',YBB4418:'SK KAMPUNG BULAU',YBB4406:'SK KAMPUNG BUNGAI',YBB4403:'SK KAMPUNG IRAN',YBB4416:'SK KAMPUNG KUALA SIBUTI',YBA4404:'SK KAMPUNG MASJID',YBA4411:'SK KAMPUNG SELANYAU',YBB4421:'SK KAMPUNG SUBAK',YBB4411:'SK KAMPUNG TARIKAN',YBB4422:'SK KAMPUNG TEGAGENG',YBB4423:'SK KELAPA SAWIT NO 1',YBB4426:'SK KELAPA SAWIT NO 2',YBB4427:'SK KELAPA SAWIT NO 3',YBA4402:'SK KELAPA SAWIT NO 4',YBB4429:'SK KELAPA SAWIT NO 5',YBA4417:'SK KELURU TENGAH',YBA4406:'SK KITA',YBA4412:'SK RANCANGAN SEPUPOK',YBB4404:'SK RUMAH BARAT',YBB4430:'SK RUMAH ESSAU',YBB4407:'SK RUMAH GOYANG',YBA4415:'SK RUMAH MENTALI',YBB4413:'SK RUMAH RANGGONG',YBB4405:'SK RUMAH TINGGI',YBA4413:'SK RUMAH UNDI',YBA4414:'SK SUAI 1',YBB4419:'SK SUNGAI BAKAS',YBB4415:'SK SUNGAI LAMAUS',YBB4409:'SK SUNGAI MANONG',YBB4414:'SK SUNGAI SAEH',YBB4425:'SK SUNGAI SEBATU',YBB4410:'SK SUNGAI TANGAP',YBA4416:'SK TANJUNG BELIPAT',YBA4408:'SK TAWAKAL SATAP',YBA4410:'SK ULU SATAP',YEE4301:'SMK BAKONG',YEA4402:'SMK BEKENU',YEE4401:'SMK LUAR BANDAR MIRI',YEA4401:'SMK SUAI',YEB4401:'SMK SUBIS'};
+  window.SPBM_LOGO_SEKOLAH = {YCC4402:'SJK (C) CHEE MUNG',YCC4403:'SJK (C) CHIN NAM',YCC4401:'SJK (C) CHUNG HUA SIBUTI',YCC4404:'SJK (C) CHUNG HUA SG LUMUT',YBB4412:'SK BATU NIAH',YBB4408:'SK BATU TELLINGAI',YBA4407:'SK BEKENU',YBA4405:'SK BELIAU AHAD',YBB4401:'SK BELIAU ISA',YBA4403:'SK KPG. ANGUS',YBB4418:'SK KPG. BULAU',YBB4406:'SK KPG. BUNGAI',YBB4403:'SK KPG. IRAN',YBB4416:'SK KPG. KUALA SIBUTI',YBA4404:'SK KPG. MASJID',YBA4411:'SK KPG. SELANYAU',YBB4421:'SK KPG. SUBAK',YBB4411:'SK KPG. TARIKAN',YBB4422:'SK KPG. TEGAGENG',YBB4423:'SK KELAPA SAWIT NO. 1',YBB4426:'SK KELAPA SAWIT NO. 2',YBB4427:'SK KELAPA SAWIT NO. 3',YBA4402:'SK KELAPA SAWIT NO. 4',YBB4429:'SK KELAPA SAWIT NO. 5',YBA4417:'SK KELURU TENGAH',YBA4406:'SK KITA',YBA4412:'SK RANCANGAN SEPUPOK',YBB4404:'SK RUMAH BARAT',YBB4430:'SK RUMAH ESSAU',YBB4407:'SK RUMAH GOYANG',YBA4415:'SK RUMAH MENTALI',YBB4413:'SK RUMAH RANGGONG',YBB4405:'SK RUMAH TINGGI',YBA4413:'SK RUMAH UNDI',YBA4414:'SK SUAI 1',YBB4419:'SK SG. BAKAS',YBB4415:'SK SG. LAMAUS',YBB4409:'SK SG. MANONG',YBB4414:'SK SG. SAEH',YBB4425:'SK SG. SEBATU',YBB4410:'SK SG. TANGAP',YBA4416:'SK TANJUNG BELIPAT',YBA4408:'SK TAWAKAL SATAP',YBA4410:'SK ULU SATAP',YEE4301:'SMK BAKONG',YEA4402:'SMK BEKENU',YEE4401:'SMK LUAR BANDAR MIRI',YEA4401:'SMK SUAI',YEB4401:'SMK SUBIS'};
 })();
 
 /* ==========================================================================
@@ -5055,6 +5055,14 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   }
   EXU._selamat = selamat;
 
+  /* Cetakan/PDF jadual guna nama penuh sekolah (skrin, Excel dan CSV kekal ringkas). Hanya teks yang keseluruhannya nama sekolah, dengan atau tanpa (KOD). */
+  var PENUH = null;
+  function penuhSek(t) {
+    if (!PENUH) { var L = w.SPBM_LOGO_SEKOLAH || {}; PENUH = {}; Object.keys(L).forEach(function (k) { PENUH[L[k]] = L[k].replace(/^SJK \(C\) /, 'SEKOLAH JENIS KEBANGSAAN (CINA) ').replace(/^SMK /, 'SEKOLAH MENENGAH KEBANGSAAN ').replace(/^SK /, 'SEKOLAH KEBANGSAAN '); }); }
+    var m = /^(\s*)(.*?)(\s*\(Y[A-Z]{2}\d{4}\))?(\s*)$/.exec(t), p = m && PENUH.hasOwnProperty(m[2]) && PENUH[m[2]];
+    return p ? m[1] + p + (m[3] || '') + m[4] : t;
+  }
+  EXU._penuhSek = penuhSek;
   function nilaiTeks(v, j) {
     if (v == null || v === '') return '';
     if (j === 'peratus' && typeof v === 'number') return v + '%';
@@ -5257,7 +5265,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
           }
           halamanBaru();
           h.baris.forEach(function (r, i) {
-            var sel = r.map(function (v, c) { return nilaiTeks(v, h.lajur[c].jenis); });
+            var sel = r.map(function (v, c) { return penuhSek(nilaiTeks(v, h.lajur[c].jenis)); });
             var anggar = Math.max.apply(null, sel.map(function (s, c) { return bungkus(s, font, cw[c] - 6).length || 1; })) * LH + 4;
             if (y - anggar < M + 18) halamanBaru();
             lukisBaris(sel, font, i % 2 ? ZB : null);
@@ -5317,6 +5325,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     z.innerHTML = '<h1>' + esc(ctx.tajuk || '') + '</h1><p class="exu-pz-m">' + esc(ORG + ' · ' + namaApp() + ' · Dijana ' + cap()) + (p ? '<br>Penapis: ' + esc(p) : '') + '</p>';
     var c = el.cloneNode(true);
     Array.prototype.forEach.call(c.querySelectorAll('.exu,.exu-abai'), function (x) { x.remove(); });
+    var tw = d.createTreeWalker(c, 4), tn; while ((tn = tw.nextNode())) { var tp = penuhSek(tn.nodeValue); if (tp !== tn.nodeValue) tn.nodeValue = tp; }
     z.appendChild(c);
     var st = d.createElement('style'); st.id = 'exu-page'; st.textContent = '@page{size:A4 ' + (ctx.orient === 'P' ? 'portrait' : 'landscape') + ';margin:12mm}';
     d.head.appendChild(st); d.body.appendChild(z); d.documentElement.classList.add('exu-cetak');
