@@ -1101,6 +1101,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .ds-ada-bar :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea){font-size:max(16px,1em)!important}
 }
 
+/* Penafian (shared/penafian.js) */
+.ds-pnf{margin:auto auto 0;padding:20px var(--ds-gut) 16px;max-width:75ch;text-align:center;font-size:var(--ds-fs-xs);line-height:1.6;color:var(--ds-muted)}
+.ds-pnf__b{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ds-brand-text);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.ds-pnf__isi{font-size:var(--ds-fs-sm);line-height:1.6}
+.ds-pnf__isi ol{margin:12px 0;padding-left:1.6em;display:grid;gap:10px}
+.ds-pnf__isi p{margin:0}
+.ds-pnf__isi--skrol{max-height:46dvh;overflow:auto;padding:12px 14px;border:1px solid var(--ds-line);border-radius:var(--ds-r)}
+.ds-pnf__aku{align-items:flex-start;min-height:44px;margin-top:14px;line-height:1.5}
+.ds-pnf__aku input{flex:none;margin-top:3px}
+.ds-pnf__r{margin:6px 0 0;min-height:1.5em;font-size:var(--ds-fs-sm);color:var(--ds-bad)}
+@media print{.ds-pnf{display:none!important}}
+html.ds-present .ds-pnf{display:none}
+
 </style>
     <!-- Susunan telefon: selepas ds.css dan styles.css supaya menang tanpa !important -->
     <style>
@@ -1181,7 +1194,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <button type="button" class="ds-side__item" onclick="exportDraft()" title="Simpan draf sebagai fail JSON"><span data-ds-icon="dl"></span><span class="ds-side__lbl">Simpan (JSON)</span></button>
             <button type="button" class="ds-side__item" onclick="document.getElementById('inp-draft').click()" title="Buka draf daripada fail JSON"><span data-ds-icon="up"></span><span class="ds-side__lbl">Buka (JSON)</span></button>
             <input type="file" id="inp-draft" accept=".json,application/json" hidden onchange="importDraft(event)">
-            <button type="button" class="ds-side__item" onclick="resetWithConfirm()"><span data-ds-icon="refresh"></span><span class="ds-side__lbl">Reset</span></button>
+            <button type="button" class="ds-side__item" onclick="resetWithConfirm()"><span data-ds-icon="refresh"></span><span class="ds-side__lbl">Set semula</span></button>
             <div class="ds-side__sec">Tema PDF</div>
             <div class="opr-tema" role="group" aria-label="Tema PDF">
                 <button type="button" onclick="setPdfTheme('integra')" style="background:linear-gradient(135deg,#072b4f 50%,#00b89c 50%)" title="Navy INTEGRA" aria-label="Tema Navy INTEGRA"></button>
@@ -1924,7 +1937,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                 uiToast('Kandungan AI telah diisi. Tekan "Buat Asal Janaan AI" untuk kembali kepada kandungan sebelumnya.');
             } catch (err) {
                 console.error(err);
-                uiToast(`Gagal menjana kandungan dengan AI: ${err.name === 'AbortError' ? 'Permintaan melebihi 60 saat.' : (err.message || 'Sila cuba lagi.')}${/404|Failed to fetch|NetworkError|Unexpected token|JSON/i.test(err.message || '') ? '\n\n(Pastikan app sudah dideploy ke Vercel dengan fail /api/generate.js dan GEMINI_API_KEY ditetapkan.)' : ''}`);
+                uiToast(`Gagal menjana kandungan dengan AI: ${err.name === 'AbortError' ? 'Permintaan melebihi 60 saat.' : (err.message || 'Sila cuba lagi.')}${/404|Failed to fetch|NetworkError|Unexpected token|JSON/i.test(err.message || '') ? '\n\n(Pastikan aplikasi sudah dideploy ke Vercel dengan fail /api/generate.js dan GEMINI_API_KEY ditetapkan.)' : ''}`);
             } finally {
                 window._aiBusy = false;
                 aiBtns.forEach(b => { b.disabled = false; b.classList.remove('opacity-60', 'cursor-not-allowed'); });
@@ -3062,7 +3075,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             const cur = document.getElementById('reports-current');
             if (!box) return;
             if (cur) cur.textContent = _currentReportId
-                ? `Sedang disunting: "${_currentReportName}" — "Simpan" akan mengemaskini laporan ini.`
+                ? `Sedang disunting: "${_currentReportName}" — "Simpan" akan mengemas kini laporan ini.`
                 : 'Borang semasa belum disimpan dalam OPR Saya.';
             const btnNew = document.getElementById('btn-report-save-new');
             if (btnNew) btnNew.classList.toggle('hidden', !_currentReportId);
@@ -3080,7 +3093,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                 <div class="flex items-center gap-2 p-2.5 border-b border-slate-100 ${r.id === _currentReportId ? 'bg-indigo-50' : ''}">
                     <div class="flex-1 min-w-0">
                         <p class="text-xs font-bold text-slate-800 truncate">${escHtml(r.nama)}</p>
-                        <p class="text-[10px] text-slate-500">${r.tarikh ? escHtml(formatTarikhMalay(r.tarikh)) + ' · ' : ''}Dikemaskini ${escHtml(fmtMasaSimpan(r.dikemaskini))}</p>
+                        <p class="text-[10px] text-slate-500">${r.tarikh ? escHtml(formatTarikhMalay(r.tarikh)) + ' · ' : ''}Dikemas kini ${escHtml(fmtMasaSimpan(r.dikemaskini))}</p>
                     </div>
                     <button type="button" data-act="open" data-id="${escHtml(r.id)}" class="ds-btn ds-btn--sm ds-btn--primary">Buka</button>
                     <button type="button" data-act="tpl" data-id="${escHtml(r.id)}" class="ds-btn ds-btn--sm" title="Salin sebagai templat untuk program baharu">Templat</button>
@@ -3573,7 +3586,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     [/^(Exceeded maximum execution|Lock timeout|(Service|signal|The \w+) .*(timed out|aborted))/i, 'Pelayan lambat menjawab. Semak sama ada perubahan sudah disimpan sebelum cuba lagi.'],
     [/^(Service (invoked too many|using too much)|Too many simultaneous|There (are|were) too many|Quota exceeded|(We.re sorry, a |A |Internal )?server error|Service .*(error|unavailable|failed)|Unexpected error|Request failed for )/i, 'Pelayan Google sibuk atau terganggu. Tunggu sebentar, kemudian cuba lagi.'],
     [/^(You do not have permission|Authorization is required|Access denied)/i, 'Akses Google ditolak. Maklumkan kepada admin.'],
-    [/^(Cannot (read|set|access)|can't access|Unexpected (token|end)|Script error|Maximum call stack|\[object |[^:]+ is (not (a function|an object|defined|iterable|valid JSON)|undefined|null)\b)/i, 'Ralat dalam app. Muat semula halaman dan cuba lagi. Jika berulang, maklumkan kepada admin.']
+    [/^(Cannot (read|set|access)|can't access|Unexpected (token|end)|Script error|Maximum call stack|\[object |[^:]+ is (not (a function|an object|defined|iterable|valid JSON)|undefined|null)\b)/i, 'Ralat dalam aplikasi. Muat semula halaman dan cuba lagi. Jika berulang, maklumkan kepada admin.']
   ];
   DS.mesej = function (e) {
     var s = String((e && e.message) || e || ''), awal = (/^(\W*Gagal[^:]*: )?/.exec(s))[0];   // "Gagal menyimpan: " daripada app kekal
@@ -3703,7 +3716,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   DS.rpc = function (fn) {
     var args = Array.prototype.slice.call(arguments, 1);
     return DS.tekan.janji(new Promise(function (ok, no) {
-      if (!(w.google && google.script && google.script.run)) return no(new Error('Buka melalui URL web app Apps Script.'));
+      if (!(w.google && google.script && google.script.run)) return no(new Error('Buka melalui URL aplikasi web Apps Script.'));
       var tok = typeof DS.rpc.token === 'function' ? DS.rpc.token() : null;
       if (tok && DS.rpc.noToken.indexOf(fn) < 0) args.unshift(tok);
       var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) {
@@ -4264,7 +4277,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     function nama(e) { e = String(e || '').toLowerCase(); return K.nama[e] || e.split('@')[0]; }
     function online(e) { var t = K.online[String(e || '').toLowerCase()]; return !!t && K.kini - t < K.onMs; }
     function masa(t) { var x = new Date(t), n = new Date(); return x.toDateString() === n.toDateString() ? x.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' }) : DS.fmt.dateTime(t); }
-    function lihat(e) { var t = K.online[e]; return online(e) ? 'Online' : t ? 'Dilihat ' + masa(t) : 'Luar talian'; }
+    function lihat(e) { var t = K.online[e]; return online(e) ? 'Dalam talian' : t ? 'Dilihat ' + masa(t) : 'Luar talian'; }
     function av(e) { return '<span class="ds-kg-av" data-ds-av="' + DS.esc(e) + '" aria-hidden="true">' + DS.esc(DS.inisial(nama(e))) + '<i class="ds-kg-dot' + (online(e) ? ' is-on' : '') + '"></i></span>'; }
 
     function bina() {
@@ -4272,16 +4285,16 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       if (nav && !d.querySelector('[data-ds-chat]')) {
         var sec = d.createElement('div'); sec.className = 'ds-side__sec'; sec.textContent = 'Komunikasi'; sec.setAttribute('data-ds-kg', '');
         var b = d.createElement('button'); b.type = 'button'; b.className = 'ds-side__item'; b.setAttribute('data-ds-chat', ''); b.setAttribute('data-ds-kg', '');
-        b.innerHTML = DS.icon('chat') + '<span class="ds-side__lbl">Chat &amp; pengguna</span><span class="ds-side__badge" data-ds-kg-badge></span>'; b.title = 'Chat & pengguna online';
+        b.innerHTML = DS.icon('chat') + '<span class="ds-side__lbl">Sembang &amp; pengguna</span><span class="ds-side__badge" data-ds-kg-badge></span>'; b.title = 'Sembang & pengguna dalam talian';
         b.onclick = function () { panel.classList.contains('is-open') ? api.tutup() : api.buka(); };
         nav.appendChild(sec); nav.appendChild(b); badgeEl = b.querySelector('[data-ds-kg-badge]');
       }
-      panel = d.createElement('aside'); panel.className = 'ds-kg'; panel.setAttribute('aria-label', 'Chat'); panel.hidden = true;
-      panel.innerHTML = '<div class="ds-kg__hd"><div><b>Chat</b><small data-k="sub"></small></div><button type="button" class="ds-btn ds-btn--ghost ds-btn--icon" data-k="x" aria-label="Tutup chat">' + DS.icon('x') + '</button></div>' +
-        '<details class="ds-kg__on" data-k="ond"><summary><span data-k="onn">0 online</span><span class="ds-kg__mut">· pengguna</span></summary><div class="ds-kg__ul" data-k="ul"></div></details>' +
+      panel = d.createElement('aside'); panel.className = 'ds-kg'; panel.setAttribute('aria-label', 'Sembang'); panel.hidden = true;
+      panel.innerHTML = '<div class="ds-kg__hd"><div><b>Sembang</b><small data-k="sub"></small></div><button type="button" class="ds-btn ds-btn--ghost ds-btn--icon" data-k="x" aria-label="Tutup sembang">' + DS.icon('x') + '</button></div>' +
+        '<details class="ds-kg__on" data-k="ond"><summary><span data-k="onn">0 dalam talian</span><span class="ds-kg__mut">· pengguna</span></summary><div class="ds-kg__ul" data-k="ul"></div></details>' +
         '<div class="ds-kg__list" data-k="list" aria-live="polite"><button type="button" class="ds-kg__lama" data-k="lama" hidden>Mesej lebih lama</button></div>' +
         '<div class="ds-kg__menu" data-k="menu" role="listbox" hidden></div>' +
-        '<form class="ds-kg__f" data-k="f"><textarea rows="1" data-k="ta" placeholder="Tulis mesej… taip @ untuk tag" maxlength="1000" aria-label="Mesej"></textarea>' +
+        '<form class="ds-kg__f" data-k="f"><textarea rows="1" data-k="ta" placeholder="Tulis mesej… taip @ untuk sebut nama" maxlength="1000" aria-label="Mesej"></textarea>' +
         '<button type="submit" class="ds-btn ds-btn--primary ds-btn--icon" aria-label="Hantar">' + DS.icon('send') + '</button></form>';
       d.body.appendChild(panel);
       list = $p('[data-k=list]'); ta = $p('[data-k=ta]'); menu = $p('[data-k=menu]');
@@ -4359,7 +4372,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       });
       var lb = $p('[data-k=lama]'); list.innerHTML = ''; list.appendChild(lb);
       lb.hidden = !K.msg.length || K.msg[0].id <= 1;
-      list.insertAdjacentHTML('beforeend', h || '<div class="ds-kg__kosong">' + DS.icon('chat') + '<p>Belum ada mesej. Mulakan perbualan — taip <b>@</b> untuk tag pengguna.</p></div>');
+      list.insertAdjacentHTML('beforeend', h || '<div class="ds-kg__kosong">' + DS.icon('chat') + '<p>Belum ada mesej. Mulakan perbualan — taip <b>@</b> untuk sebut pengguna.</p></div>');
       if (skrol === 'akhir' && (bawah || K.mula1)) list.scrollTop = list.scrollHeight;
       if (terbuka()) { K.baca = Math.max(K.baca, K.akhir); DS.store.set(kunciBaca(), K.baca); }
       DS.avatar.lukis(list);
@@ -4405,7 +4418,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         masuk(r, true); lukis('akhir'); segar();
       }).catch(function (e) {
         if (luput()) return;
-        m.gagal = DS.mesej(e) || 'Cuba lagi.'; lukis('akhir'); if (!terbuka()) DS.toast('Mesej chat tidak dihantar. ' + m.gagal, 'bad');
+        m.gagal = DS.mesej(e) || 'Cuba lagi.'; lukis('akhir'); if (!terbuka()) DS.toast('Mesej sembang tidak dihantar. ' + m.gagal, 'bad');
       });
     }
     function soalan() { var v = ta.value.slice(0, ta.selectionStart), i = v.lastIndexOf('@'); if (i < 0 || (i > 0 && /\S/.test(v.charAt(i - 1)))) return null; var q = v.slice(i + 1); return /\n/.test(q) || q.length > 30 ? null : { i: i, q: q.toLowerCase() }; }
@@ -4522,7 +4535,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         '<button type="button" class="ds-btn" data-g="">Guna huruf nama</button></div></div>' +
         '<label class="ds-field"><span class="ds-label">Atau pilih logo sekolah</span><input class="ds-input" type="search" data-k="cari" placeholder="Cari nama sekolah"></label>' +
         '<div class="ds-av__grid">' + Object.keys(L).map(function (k) { return '<button type="button" class="ds-av__l" data-g="logo:' + k + '"><img alt="" loading="lazy" src="' + DS.esc(url('logo:' + k)) + '"><span>' + DS.esc(L[k]) + '</span></button>'; }).join('') + '</div>' +
-        '<p class="ds-muted" style="font-size:var(--ds-fs-xs);margin:10px 0 0">Gambar dilihat oleh pengguna app SPbM yang telah log masuk sahaja.</p>';
+        '<p class="ds-muted" style="font-size:var(--ds-fs-xs);margin:10px 0 0">Gambar dilihat oleh pengguna aplikasi SPbM yang telah log masuk sahaja.</p>';
       function pilih(g) {
         kini = g; hias(b.querySelector('[data-k=lihat]'), g);
         b.querySelectorAll('.ds-av__l').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.g === g)); });
@@ -4591,16 +4604,16 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       var url = portalUrl('ke=' + encodeURIComponent(P.cfg.app)), isi;
       if (jenis === 'muat') isi = '<p class="ds-gate__p"><span class="ds-spin"></span> Mengesahkan log masuk…</p>';
       else {
-        var tajuk = { luar: 'Log masuk diperlukan', tiada: 'Tiada akses ke app ini', ralat: 'Gerbang tidak dapat dihubungi' }[jenis];
-        var teks = { luar: 'Log masuk sekali di Gerbang INTEGRA untuk membuka semua app SPbM. Jika anda sudah log masuk di peranti ini, klik butang di bawah — tiada kod diperlukan.',
-          tiada: 'Akaun anda belum diberi akses ke app ini. Minta admin menandakan app ini untuk anda di Gerbang INTEGRA → Pengurusan Akaun.',
+        var tajuk = { luar: 'Log masuk diperlukan', tiada: 'Tiada akses ke aplikasi ini', ralat: 'Gerbang tidak dapat dihubungi' }[jenis];
+        var teks = { luar: 'Log masuk sekali di Gerbang INTEGRA untuk membuka semua aplikasi SPbM. Jika anda sudah log masuk di peranti ini, klik butang di bawah — tiada kod diperlukan.',
+          tiada: 'Akaun anda belum diberi akses ke aplikasi ini. Minta admin menandakan aplikasi ini untuk anda di Gerbang INTEGRA → Pengurusan Akaun.',
           ralat: 'Sesi tidak dapat disahkan sekarang. Cuba lagi sebentar.' }[jenis];
         isi = '<h2>' + tajuk + '</h2><p class="ds-gate__p">' + DS.esc(teks) + '</p>' + (msg && jenis !== 'luar' ? '<p class="ds-gate__m">' + DS.esc(msg) + '</p>' : '') +
           '<div class="ds-gate__act">' + (jenis === 'ralat' ? '<button class="ds-btn ds-btn--primary ds-btn--lg" data-cuba>Cuba lagi</button>' : '') +
           (url ? '<a class="ds-btn ' + (jenis === 'ralat' ? '' : 'ds-btn--primary ') + 'ds-btn--lg" href="' + DS.esc(url) + '" target="_top" rel="noopener">' + DS.icon('shield') + '<span>' + (jenis === 'tiada' ? 'Buka Gerbang INTEGRA' : 'Log masuk melalui Gerbang INTEGRA') + '</span></a>' : '<p class="ds-gate__m">URL Gerbang belum ditetapkan.</p>') + '</div>';
       }
       g.innerHTML = '<div class="ds-gate__card"><div class="ds-gate__logo">' + logo + '</div><div class="ds-gate__app">' + DS.esc(namaApp()) + '</div>' + isi +
-        '<p class="ds-gate__ft">Sektor Pembangunan Murid · PPD Subis</p></div>';
+        '<p class="ds-gate__ft">Sektor Pembangunan Murid · PPD Subis<br>' + (DS.penafian ? DS.penafian.baris() : '') + '</p></div>';
       var c = g.querySelector('[data-cuba]'); if (c) c.onclick = function () { semak(); };
     }
     function tutupGerbang() { var g = d.querySelector('.ds-gate'); if (g) g.remove(); d.documentElement.classList.remove('ds-gated'); }
@@ -4611,6 +4624,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       tutupGerbang();
       try { P.cfg.masuk(P.u); } catch (e) { console.error(e); }
       DS.avatar.mula({ emel: p.e, panggil: function (g) { return P.cfg.panggil('pusatAvatar', P.sesi, g); } });
+      if (DS.penafian) DS.penafian.semak(p.e, function (y) { return P.cfg.panggil('pusatPenafian', P.sesi, w.PENAFIAN.v, y); }, DS.pusat.keluar);
       tiket(); clearInterval(P.timer); P.timer = setInterval(tiket, 8 * 60000);
     }
     function gagal(e) { var k = kod(e); if (k !== 'ralat') { DS.store.del(kunci()); P.sesi = ''; } gerbang(k, bersih(e)); }
@@ -4645,12 +4659,12 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       /** Sesi tamat semasa digunakan (dipanggil oleh pengendali ralat app). */
       tamat: function (e) {
         clearInterval(P.timer); var k = kod(e) === 'ralat' ? 'luar' : kod(e);
-        DS.store.del(kunci()); P.sesi = ''; P.u = null; w.SPBM_TIKET = null; DS.avatar.henti();
+        DS.store.del(kunci()); P.sesi = ''; P.u = null; w.SPBM_TIKET = null; DS.avatar.henti(); if (DS.penafian) DS.penafian.henti();
         try { P.cfg.keluar && P.cfg.keluar(); } catch (x) {}
         gerbang(k, bersih(e));
       },
       keluar: function () {
-        return DS.confirm('Log keluar dari SEMUA app SPbM pada peranti ini? Anda perlu memasukkan kod emel semula untuk log masuk.', { title: 'Log keluar', ok: 'Log keluar', danger: true }).then(function (y) {
+        return DS.confirm('Log keluar dari SEMUA aplikasi SPbM pada peranti ini? Anda perlu memasukkan kod e-mel semula untuk log masuk.', { title: 'Log keluar', ok: 'Log keluar', danger: true }).then(function (y) {
           if (!y) return false;
           var s = P.sesi;
           return P.cfg.panggil('pusatKeluar', s).catch(function (e) { if (kod(e) !== 'luar') throw e; }).then(function () { DS.pusat.tamat('SESI_TAMAT: Anda telah log keluar.'); DS.draf.buangSemua(); return true; },
@@ -4661,7 +4675,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       urus: function () { var u = portalUrl('urus=1'); if (u) DS.go(u); else DS.toast('URL Gerbang belum ditetapkan.', 'warn'); },
       portal: function (q) { return portalUrl(q); },
       import: function () {
-        return DS.confirm('Hantar semua pengguna lama app ini (yang telah diluluskan & akses kekal) ke senarai pusat Gerbang? App ini akan ditanda untuk mereka.', { title: 'Import pengguna lama', ok: 'Import' }).then(function (y) {
+        return DS.confirm('Hantar semua pengguna lama aplikasi ini (yang telah diluluskan & akses kekal) ke senarai pusat Gerbang? Aplikasi ini akan ditanda untuk mereka.', { title: 'Import pengguna lama', ok: 'Import' }).then(function (y) {
           if (!y) return;
           DS.loading.show('Mengimport ke Gerbang…');
           return P.cfg.panggil('pusatImport', P.sesi).then(function (r) {
@@ -4694,7 +4708,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         try { if (d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(function () {}); } catch (e) {}
         if (exitBtn) exitBtn.classList.remove('is-show');
         var n = api._held; api._held = 0;
-        if (n) DS.toast(n + ' notifikasi ditahan semasa pembentangan. Semak chat / lencana untuk butiran.', 'info');
+        if (n) DS.toast(n + ' notifikasi ditahan semasa pembentangan. Semak sembang / lencana untuk butiran.', 'info');
       }
       w.dispatchEvent(new CustomEvent('ds:present', { detail: { on: on } }));
       return on;
@@ -4847,7 +4861,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     function buka() {
       if (dlg) return dlg.querySelector('input').focus();
       dlg = d.createElement('dialog'); dlg.className = 'ds-modal ds-cmd'; dlg.setAttribute('aria-label', 'Palet arahan');
-      dlg.innerHTML = '<div class="ds-cmd__q">' + DS.icon('search') + '<input type="text" role="combobox" aria-expanded="true" aria-controls="ds-cmd-l" aria-autocomplete="list" placeholder="Cari app, paparan atau tindakan…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>' +
+      dlg.innerHTML = '<div class="ds-cmd__q">' + DS.icon('search') + '<input type="text" role="combobox" aria-expanded="true" aria-controls="ds-cmd-l" aria-autocomplete="list" placeholder="Cari aplikasi, paparan atau tindakan…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>' +
         '<div class="ds-cmd__l" id="ds-cmd-l" role="listbox"></div>' +
         '<div class="ds-cmd__ft"><span><kbd>↑</kbd> <kbd>↓</kbd> pilih</span><span><kbd>Enter</kbd> buka</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> tab baharu</span></div>';
       var inp = dlg.querySelector('input'); aktif = 0;
@@ -4872,6 +4886,77 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   DS.cmd.daftar([{ label: 'Tukar gaya: lapang / padat', kata: 'ketumpatan paparan', ikon: 'padat', fn: DS.gaya.tukar }]);
 
   w.DS = DS;
+})(window, document);
+
+/* Penafian dan Terma Penggunaan: SATU teks untuk semua aplikasi SUBIS INTEGRA.
+   Sumber: portal-pajsk-kpi/shared/penafian-teks.js. Salinan sama tepat: upbmsubis/idm/penafian-teks.js.
+   Ubah teks = naikkan v, dan PUSAT.PENAFIAN dalam apps/portal/src/Code.gs. Pengguna diminta membaca semula. */
+window.PENAFIAN = {
+  v: '1.0', tarikh: '29 Disember 2026',
+  tajuk: 'Penafian dan Terma Penggunaan',
+  ringkas: 'Untuk kegunaan rasmi sahaja. Semak maklumat sebelum digunakan. Tertakluk kepada',
+  akuan: 'Saya telah membaca dan memahami Penafian dan Terma Penggunaan. Saya akan menggunakan aplikasi ini untuk tujuan rasmi dan melindungi data murid, guru dan ibu bapa.',
+  nota: 'Teks ini belum disemak oleh pegawai undang-undang dan akan dikemas kini selepas semakan.',
+  isi: [
+    ['Tujuan', 'Aplikasi ini disediakan oleh Sektor Pembangunan Murid, Pejabat Pendidikan Daerah Subis (PPD Subis) untuk membantu pengurusan kerja rasmi. Penggunaannya terhad kepada tujuan tersebut.'],
+    ['Bukan pengganti rekod rasmi', 'Maklumat dalam aplikasi ini ialah bahan bantu kerja. Jika terdapat percanggahan, sistem rasmi Kementerian Pendidikan Malaysia, pekeliling, surat dan dokumen asal yang berkuat kuasa hendaklah diguna pakai.'],
+    ['Ketepatan maklumat', 'Maklumat bergantung pada data yang dimasukkan oleh pengguna dan sumber luar. PPD Subis berusaha memastikan maklumat tepat dan terkini, tetapi tidak menjamin maklumat itu lengkap atau bebas daripada kesilapan. Pengguna hendaklah menyemak maklumat sebelum membuat keputusan, mencetak atau mengedarkannya.'],
+    ['Kandungan janaan automatik', 'Analisis, kedudukan, cadangan, bacaan dokumen dan teks yang dijana oleh komputer atau kecerdasan buatan (AI) mungkin tidak tepat. Pengguna bertanggungjawab menyemak dan mengesahkannya. Jangan masukkan nombor kad pengenalan, maklumat kesihatan, maklumat disiplin atau maklumat terperingkat ke dalam ruangan AI.'],
+    ['Tanggungjawab pengguna', 'Pengguna bertanggungjawab atas data yang dimasukkan dan tindakan yang dibuat melalui akaunnya. Pengguna hendaklah merahsiakan kod log masuk dan PIN, log keluar daripada peranti yang dikongsi, dan melaporkan penggunaan tanpa kebenaran dengan segera.'],
+    ['Data peribadi dan kerahsiaan', 'Data murid, guru dan ibu bapa hanya boleh dilihat dan digunakan untuk tugas rasmi. Pengguna dilarang menyalin, memuat turun, mengambil tangkap layar atau berkongsi data tersebut tanpa kebenaran. Kewajipan di bawah undang-undang, pekeliling dan arahan keselamatan yang berkuat kuasa kekal terpakai.'],
+    ['Fail yang dimuat turun', 'Selepas fail dimuat turun, dicetak atau dihantar, pengguna bertanggungjawab atas penyimpanan, perkongsian dan pelupusannya.'],
+    ['Gambar dan kandungan pengguna', 'Pengguna hendaklah mempunyai hak atau kebenaran untuk memuat naik gambar, logo dan dokumen. Kandungan yang tidak sesuai boleh dibuang tanpa notis.'],
+    ['Rekod penggunaan', 'Log masuk dan tindakan tertentu direkodkan untuk tujuan keselamatan, audit dan penyelesaian masalah.'],
+    ['Perkhidmatan pihak ketiga', 'Aplikasi ini menggunakan perkhidmatan luar seperti Google, Supabase, Vercel dan Telegram. PPD Subis tidak mengawal ketersediaan perkhidmatan atau kandungan pautan luar.'],
+    ['Gangguan perkhidmatan', 'Aplikasi mungkin tergendala, diubah atau dihentikan untuk penyelenggaraan atau sebab lain. Pengguna hendaklah menyimpan salinan dokumen penting dan tidak menunggu saat akhir untuk menghantar maklumat.'],
+    ['Had tanggungan', 'Setakat yang dibenarkan oleh undang-undang, PPD Subis dan pegawainya tidak bertanggungjawab atas kehilangan atau kerosakan yang timbul daripada penggunaan aplikasi, kebergantungan pada maklumatnya, atau gangguan perkhidmatan. Perenggan ini tidak mengecualikan tanggungan yang tidak boleh dikecualikan di sisi undang-undang.'],
+    ['Penyalahgunaan', 'Akses boleh digantung atau ditamatkan. Tindakan tatatertib atau undang-undang boleh diambil mengikut peruntukan yang berkuat kuasa.'],
+    ['Pindaan', 'Terma ini boleh dipinda. Pengguna akan diminta membaca versi baharu sebelum meneruskan penggunaan.'],
+    ['Undang-undang dan pertanyaan', 'Terma ini ditafsirkan mengikut undang-undang Malaysia. Kesilapan data, kebimbangan privasi atau pertanyaan boleh dikemukakan kepada admin Sektor Pembangunan Murid, PPD Subis.']
+  ],
+  /* Teks tetap di atas sahaja, tiada input pengguna */
+  html: function () {
+    return '<p><b>Versi ' + this.v + '</b> · Berkuat kuasa ' + this.tarikh + '</p><ol>' +
+      this.isi.map(function (x) { return '<li><b>' + x[0] + '.</b> ' + x[1] + '</li>'; }).join('') + '</ol><p><small>' + this.nota + '</small></p>';
+  }
+};
+
+/* Penafian: baris ringkas (kaki halaman, skrin log masuk), dialog teks penuh, dan pengakuan sekali bagi setiap versi.
+   Pengakuan direkod oleh Gerbang (Sheet PENAFIAN). Jika pelayan gagal dihubungi, kerja tidak disekat: ditanya semula pada log masuk berikutnya. */
+(function (w, d) {
+  'use strict';
+  var DS = w.DS, T = w.PENAFIAN, minta = 0;
+  function baris() { return T.ringkas + ' <button type="button" class="ds-pnf__b" data-penafian>' + T.tajuk + '</button>.'; }
+  function buka() { return DS.modal({ title: T.tajuk, icon: 'shield', body: '<div class="ds-pnf__isi">' + T.html() + '</div>' }); }
+  d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-penafian]')) { e.preventDefault(); buka(); } });
+  function kaki() {
+    d.querySelectorAll('.ds-shell__main').forEach(function (m) {
+      if (m.querySelector('.ds-pnf')) return;
+      var p = d.createElement('p'); p.className = 'ds-pnf'; p.innerHTML = baris(); m.appendChild(p);
+    });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', kaki); else kaki();
+  /** emel: pengguna semasa. panggil(terima) -> Promise<boolean>: sudah mengaku versi T.v? keluar() -> Promise<boolean>. */
+  function semak(emel, panggil, keluar) {
+    var no = ++minta, tanda = T.v + ':' + emel;
+    if (DS.store.get('penafian', '') === tanda) return;
+    panggil(false).then(function (sudah) {
+      if (no !== minta) return;
+      if (sudah === true) return DS.store.set('penafian', tanda);
+      if (sudah !== false) return;
+      DS.modal({ title: T.tajuk, icon: 'shield', dismissible: false,
+        body: '<div class="ds-pnf__isi ds-pnf__isi--skrol" tabindex="0" role="region" aria-label="' + T.tajuk + '">' + T.html() + '</div>' +
+          '<label class="ds-check ds-pnf__aku"><input type="checkbox"><span>' + T.akuan + '</span></label><p class="ds-pnf__r" role="alert"></p>',
+        actions: [
+          { label: 'Log keluar', onClick: function (dlg) { keluar().then(function (y) { if (y) dlg.close(); }); return false; } },
+          { label: 'Teruskan', variant: 'primary', onClick: function (dlg) {
+            if (!dlg.querySelector('.ds-pnf__aku input').checked) { dlg.querySelector('.ds-pnf__r').textContent = 'Tandakan kotak pengakuan untuk meneruskan.'; return false; }
+            panggil(true).then(function (y) { if (y === true) DS.store.set('penafian', tanda); }, function (e) { console.warn('Penafian belum direkod: ' + (e && e.message || e)); });
+          } }
+        ] });
+    }, function (e) { console.warn('Penafian tidak dapat disemak: ' + (e && e.message || e)); });
+  }
+  DS.penafian = { baris: baris, buka: buka, semak: semak, henti: function () { minta++; } };
 })(window, document);
 
 /* ==========================================================================
@@ -5102,7 +5187,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     dash.mergeCells('B2:E2');
     var t = dash.getCell('B2'); t.value = def.tajuk || 'Laporan'; t.font = { bold: true, size: 16, color: { argb: 'FFFFFFFF' } };
     t.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: argb(TEMA) } }; t.alignment = { vertical: 'middle', indent: 1 }; dash.getRow(2).height = 30;
-    var info = [['Unit', ORG], ['WebApp', namaApp()], ['Tarikh dijana', cap(bila)], ['Penapis aktif', def.penapis || 'Tiada']];
+    var info = [['Unit', ORG], ['Aplikasi web', namaApp()], ['Tarikh dijana', cap(bila)], ['Penapis aktif', def.penapis || 'Tiada']];
     info.forEach(function (r, i) {
       var row = dash.getRow(4 + i); row.getCell(2).value = r[0]; row.getCell(2).font = { bold: true, color: { argb: 'FF4B5563' } };
       dash.mergeCells('C' + (4 + i) + ':E' + (4 + i)); row.getCell(3).value = r[1]; row.getCell(3).alignment = { wrapText: true, vertical: 'top' };
@@ -5186,7 +5271,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   function bukuSheetJS(X, def) {
     var wb = X.utils.book_new(), guna = ['DASHBOARD'], hd = { font: { bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: TEMA } }, alignment: { wrapText: true, vertical: 'center' } };
     var nama = def.helaian.map(function (h) { return EXU.namaHelaian(h.nama || h.tajuk, guna); });
-    var dr = [[def.tajuk || 'Laporan'], ['Unit', ORG], ['WebApp', namaApp()], ['Tarikh dijana', cap()], ['Penapis aktif', def.penapis || 'Tiada'], [], ['INDEKS HELAIAN', 'Rekod']]
+    var dr = [[def.tajuk || 'Laporan'], ['Unit', ORG], ['Aplikasi web', namaApp()], ['Tarikh dijana', cap()], ['Penapis aktif', def.penapis || 'Tiada'], [], ['INDEKS HELAIAN', 'Rekod']]
       .concat(def.helaian.map(function (h, i) { return [nama[i], h.baris.length]; }));
     var ds = X.utils.aoa_to_sheet(dr); ds.A1.s = { font: { bold: true, sz: 16, color: { rgb: TEMA } } }; ds['!cols'] = [{ wch: 36 }, { wch: 40 }];
     X.utils.book_append_sheet(wb, ds, 'DASHBOARD');
