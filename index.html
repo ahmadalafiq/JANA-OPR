@@ -438,6 +438,17 @@ body.ds{margin:0;background:var(--ds-bg);color:var(--ds-ink);font:var(--ds-fs-md
 .ds-side__ft{border-top:1px solid var(--ds-line-soft);padding:8px;display:flex;flex-direction:column;gap:2px}
 .ds-side__user{display:flex;align-items:center;gap:10px;padding:6px 10px 8px;min-width:0}
 .ds-side__av{width:30px;height:30px;border-radius:50%;background:var(--ds-brand-soft);color:var(--ds-brand-text);display:grid;place-items:center;font-weight:700;font-size:12px;letter-spacing:-.02em;flex:none}
+.is-gambar{background-color:#fff!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;color:transparent!important;box-shadow:inset 0 0 0 1px var(--ds-line)}
+.is-gambar--logo{background-size:76%!important}
+.ds-av__kini{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.ds-av__kini .ds-side__av{width:72px;height:72px;font-size:24px}
+.ds-av__act{display:flex;gap:8px;flex-wrap:wrap}
+.ds-av__fail{position:relative;overflow:hidden}.ds-av__fail input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ds-av__fail:focus-within{outline:2px solid var(--ds-brand);outline-offset:2px}
+.ds-av__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px;max-height:44vh;overflow:auto;padding:2px}
+.ds-av__l{border:1px solid var(--ds-line);border-radius:var(--ds-r);background:#fff;color:#1d2939;padding:8px 6px;font:inherit;font-size:var(--ds-fs-xs);line-height:1.3;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+.ds-av__l:hover{border-color:var(--ds-brand)}.ds-av__l[aria-pressed="true"]{border-color:var(--ds-brand);box-shadow:0 0 0 2px var(--ds-brand)}
+.ds-av__l img{width:52px;height:52px;object-fit:contain}
 .ds-side__em{font-size:var(--ds-fs-xs);color:var(--ds-ink-2);min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35} /* nama · emel penuh (tidak dipotong) */
 .ds-side__item--out:hover{background:var(--ds-bad-soft);color:var(--ds-bad)}
 [data-ds-mini]>.ds-ic{transition:transform .18s var(--ds-ease)}
@@ -462,6 +473,8 @@ body.ds{margin:0;background:var(--ds-bg);color:var(--ds-ink);font:var(--ds-fs-md
 @media print{.ds-tip{display:none}}
 /* Bar atas kawasan kandungan */
 .ds-shell__main{min-width:0;display:flex;flex-direction:column}
+/* Desktop: lebar kandungan sama pada setiap tab dan app (tanpa width, main mengecut ikut kandungan) */
+@media screen and (min-width:901px){.ds-shell__main>main{box-sizing:border-box;width:100%;max-width:var(--ds-max);margin-inline:auto}}
 .ds-top{position:sticky;top:0;z-index:var(--ds-z-header);display:flex;align-items:center;gap:var(--ds-s3);min-height:var(--ds-header-h);padding:8px var(--ds-gut);
   background:color-mix(in srgb,var(--ds-bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent;box-shadow:0 1px 0 var(--ds-line-soft);color:var(--ds-ink);font:var(--ds-fs-md)/1.4 var(--ds-font)}
 .ds-top__menu{display:none;width:40px;height:40px;margin-left:-6px;border:0;border-radius:50%;background:none;color:inherit;place-items:center;cursor:pointer;flex:none}
@@ -1192,7 +1205,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         </div>
     </header>
 
-    <main class="print-container max-w-[1600px] mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6" data-kini="1">
+    <main class="print-container p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6" data-kini="1">
         <nav class="opr-langkah" aria-label="Langkah borang">
             <button type="button" onclick="langkah(1)" aria-current="step"><i>1</i>Program</button>
             <button type="button" onclick="langkah(2)"><i>2</i>Kerangka</button>
@@ -3336,6 +3349,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
      jadi logo yang sama dalam beberapa tempat tidak boleh berkongsi ID. */
   Object.keys(raw).forEach(function (k) { Object.defineProperty(L, k, { enumerable: true, get: function () { n++; return raw[k].replace(/spbm-lg-([a-z0-9-]+)/g, 'spbm-lg-$1-' + n); } }); });
   window.SPBM_LOGOS = L;
+  /* Logo sekolah Subis: pwa/logo/<KOD>.webp, dihos bersama shell PWA (registry pwa.url). Pilihan gambar profil (DS.avatar). */
+  window.SPBM_LOGO_SEKOLAH = {YCC4402:'SJK (C) CHEE MUNG',YCC4403:'SJK (C) CHIN NAM',YCC4401:'SJK (C) CHUNG HUA SIBUTI',YCC4404:'SJK (C) CHUNG HUA SUNGAI LUMUT',YBB4412:'SK BATU NIAH',YBB4408:'SK BATU TELLINGAI',YBA4407:'SK BEKENU',YBA4405:'SK BELIAU AHAD',YBB4401:'SK BELIAU ISA',YBA4403:'SK KAMPUNG ANGUS',YBB4418:'SK KAMPUNG BULAU',YBB4406:'SK KAMPUNG BUNGAI',YBB4403:'SK KAMPUNG IRAN',YBB4416:'SK KAMPUNG KUALA SIBUTI',YBA4404:'SK KAMPUNG MASJID',YBA4411:'SK KAMPUNG SELANYAU',YBB4421:'SK KAMPUNG SUBAK',YBB4411:'SK KAMPUNG TARIKAN',YBB4422:'SK KAMPUNG TEGAGENG',YBB4423:'SK KELAPA SAWIT NO 1',YBB4426:'SK KELAPA SAWIT NO 2',YBB4427:'SK KELAPA SAWIT NO 3',YBA4402:'SK KELAPA SAWIT NO 4',YBB4429:'SK KELAPA SAWIT NO 5',YBA4417:'SK KELURU TENGAH',YBA4406:'SK KITA',YBA4412:'SK RANCANGAN SEPUPOK',YBB4404:'SK RUMAH BARAT',YBB4430:'SK RUMAH ESSAU',YBB4407:'SK RUMAH GOYANG',YBA4415:'SK RUMAH MENTALI',YBB4413:'SK RUMAH RANGGONG',YBB4405:'SK RUMAH TINGGI',YBA4413:'SK RUMAH UNDI',YBA4414:'SK SUAI 1',YBB4419:'SK SUNGAI BAKAS',YBB4415:'SK SUNGAI LAMAUS',YBB4409:'SK SUNGAI MANONG',YBB4414:'SK SUNGAI SAEH',YBB4425:'SK SUNGAI SEBATU',YBB4410:'SK SUNGAI TANGAP',YBA4416:'SK TANJUNG BELIPAT',YBA4408:'SK TAWAKAL SATAP',YBA4410:'SK ULU SATAP',YEE4301:'SMK BAKONG',YEA4402:'SMK BEKENU',YEE4401:'SMK LUAR BANDAR MIRI',YEA4401:'SMK SUAI',YEB4401:'SMK SUBIS'};
 })();
 
 /* ==========================================================================
@@ -4249,7 +4264,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     function online(e) { var t = K.online[String(e || '').toLowerCase()]; return !!t && K.kini - t < K.onMs; }
     function masa(t) { var x = new Date(t), n = new Date(); return x.toDateString() === n.toDateString() ? x.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' }) : DS.fmt.dateTime(t); }
     function lihat(e) { var t = K.online[e]; return online(e) ? 'Online' : t ? 'Dilihat ' + masa(t) : 'Luar talian'; }
-    function av(e) { return '<span class="ds-kg-av" aria-hidden="true">' + DS.esc(DS.inisial(nama(e))) + '<i class="ds-kg-dot' + (online(e) ? ' is-on' : '') + '"></i></span>'; }
+    function av(e) { return '<span class="ds-kg-av" data-ds-av="' + DS.esc(e) + '" aria-hidden="true">' + DS.esc(DS.inisial(nama(e))) + '<i class="ds-kg-dot' + (online(e) ? ' is-on' : '') + '"></i></span>'; }
 
     function bina() {
       var nav = d.querySelector('.ds-side__nav');
@@ -4346,6 +4361,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       list.insertAdjacentHTML('beforeend', h || '<div class="ds-kg__kosong">' + DS.icon('chat') + '<p>Belum ada mesej. Mulakan perbualan — taip <b>@</b> untuk tag pengguna.</p></div>');
       if (skrol === 'akhir' && (bawah || K.mula1)) list.scrollTop = list.scrollHeight;
       if (terbuka()) { K.baca = Math.max(K.baca, K.akhir); DS.store.set(kunciBaca(), K.baca); }
+      DS.avatar.lukis(list);
     }
     function segar() {
       // lencana: mesej belum dibaca daripada orang lain; "@" jika ada tag kepada saya
@@ -4361,7 +4377,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       }).join('') || '<p class="ds-kg__mut" style="padding:8px 12px">Tiada pengguna.</p>';
       var em = d.querySelector('.ds-side__em');
       if (em && K.nama[K.cfg.emel]) { em.innerHTML = '<b>' + DS.esc(K.nama[K.cfg.emel]) + '</b><br>' + DS.esc(K.cfg.emel); em.title = K.cfg.emel; }
-      api.hias();
+      api.hias(); DS.avatar.lukis();
       w.dispatchEvent(new CustomEvent('ds:kongsi'));
     }
 
@@ -4460,6 +4476,86 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     return api;
   })();
 
+  /* ---------- Gambar profil ----------
+     DS.avatar.mula({ emel, panggil:function(gambar){return Promise<{emel:gambar}>} }) selepas log masuk; henti() semasa log keluar.
+     gambar: null = baca, '' = buang, 'logo:<KOD>' = logo sekolah, data:image/… = gambar sendiri. Elemen [data-ds-av="emel"] dihias. */
+  DS.avatar = (function () {
+    var A = { cfg: null, m: {} }, SEGAR = 10 * 60000;
+    function url(g) {   // hanya nilai yang disahkan menjadi URL
+      var l = /^logo:(Y[A-Z]{2}\d{4})$/.exec(g || ''), a = ((w.SPBM_APPS || {}).pwa || {}).url;
+      if (l) return a ? a + '/logo/' + l[1] + '.webp' : '';
+      return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/.test(g || '') ? g : '';
+    }
+    function hias(el, g) {
+      var u = url(g); el.classList.toggle('is-gambar', !!u); el.classList.toggle('is-gambar--logo', !!u && u.charAt(0) === 'h');
+      el.style.backgroundImage = u ? 'url("' + u + '")' : '';
+    }
+    function lukis(root) {
+      if (!A.cfg) return;
+      var s = d.querySelector('.ds-side__me .ds-side__av'); if (s) hias(s, A.m[A.cfg.emel]);
+      (root || d).querySelectorAll('[data-ds-av]').forEach(function (el) { hias(el, A.m[String(el.getAttribute('data-ds-av')).toLowerCase()]); });
+    }
+    function terima(m) { if (!A.cfg) return; A.m = m || {}; DS.store.set('avatar', { t: Date.now(), e: A.cfg.emel, m: A.m }); lukis(); }
+    /** Fail → JPEG 128px segi empat (tengah). Dilukis semula dalam canvas: EXIF dan lokasi terbuang. */
+    function kecil(f) {
+      return new Promise(function (ok, no) {
+        if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(f.type)) return no(new Error('Pilih gambar JPG, PNG atau WebP.'));
+        if (f.size > 15e6) return no(new Error('Gambar melebihi 15 MB.'));
+        var im = new Image(), u = URL.createObjectURL(f);
+        im.onerror = function () { URL.revokeObjectURL(u); no(new Error('Gambar tidak dapat dibaca. Cuba JPG atau PNG.')); };
+        im.onload = function () {
+          var n = Math.min(im.naturalWidth, im.naturalHeight), c = d.createElement('canvas'), x = c.getContext('2d'), q = .85, o; c.width = c.height = 128;
+          x.fillStyle = '#fff'; x.fillRect(0, 0, 128, 128); x.imageSmoothingQuality = 'high';
+          x.drawImage(im, (im.naturalWidth - n) / 2, (im.naturalHeight - n) / 2, n, n, 0, 0, 128, 128); URL.revokeObjectURL(u);
+          do { o = c.toDataURL('image/jpeg', q); q -= .15; } while (o.length > 14000 && q > .2);
+          ok(o);
+        };
+        im.src = u;
+      });
+    }
+    function buka() {
+      var L = w.SPBM_LOGO_SEKOLAH || {}, kini = A.m[A.cfg.emel] || '', av = d.querySelector('.ds-side__me .ds-side__av');
+      var b = d.createElement('div');
+      b.innerHTML = '<div class="ds-av__kini"><span class="ds-side__av" data-k="lihat">' + DS.esc(av ? av.textContent : '') + '</span><div class="ds-av__act">' +
+        '<label class="ds-btn ds-av__fail">' + DS.icon('image') + '<span>Muat naik gambar</span><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Muat naik gambar"></label>' +
+        '<button type="button" class="ds-btn" data-g="">Guna huruf nama</button></div></div>' +
+        '<label class="ds-field"><span class="ds-label">Atau pilih logo sekolah</span><input class="ds-input" type="search" data-k="cari" placeholder="Cari nama sekolah"></label>' +
+        '<div class="ds-av__grid">' + Object.keys(L).map(function (k) { return '<button type="button" class="ds-av__l" data-g="logo:' + k + '"><img alt="" loading="lazy" src="' + DS.esc(url('logo:' + k)) + '"><span>' + DS.esc(L[k]) + '</span></button>'; }).join('') + '</div>' +
+        '<p class="ds-muted" style="font-size:var(--ds-fs-xs);margin:10px 0 0">Gambar dilihat oleh pengguna app SPbM yang telah log masuk sahaja.</p>';
+      function pilih(g) {
+        kini = g; hias(b.querySelector('[data-k=lihat]'), g);
+        b.querySelectorAll('.ds-av__l').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.g === g)); });
+      }
+      b.addEventListener('click', function (e) { var x = e.target.closest('[data-g]'); if (x) pilih(x.dataset.g); });
+      b.querySelector('[data-k=cari]').oninput = function () { var q = this.value.trim().toUpperCase(); b.querySelectorAll('.ds-av__l').forEach(function (x) { x.hidden = x.textContent.toUpperCase().indexOf(q) < 0; x.style.display = x.hidden ? 'none' : ''; }); };
+      b.querySelector('input[type=file]').onchange = function () { var f = this.files[0]; this.value = ''; if (f) kecil(f).then(pilih, function (e) { DS.toast(e.message, 'bad'); }); };
+      pilih(kini);
+      return DS.modal({ title: 'Gambar profil', body: b, actions: [{ label: 'Batal', value: false }, { label: 'Simpan', variant: 'primary', value: true }] }).then(function (y) {
+        if (!y || kini === (A.m[A.cfg.emel] || '')) return;
+        DS.loading.show('Menyimpan…');
+        return A.cfg.panggil(kini).then(function (m) { DS.loading.hide(); terima(m); DS.toast('Gambar profil disimpan.', 'ok'); }, function (e) { DS.loading.hide(); DS.toast(DS.mesej(e), 'bad', 0); });
+      });
+    }
+    return {
+      mula: function (cfg) {
+        A.cfg = { emel: String(cfg.emel || '').toLowerCase(), panggil: cfg.panggil };
+        var mn = d.querySelector('.ds-side__menu'), c = DS.store.get('avatar', null);
+        if (mn && !mn.querySelector('[data-ds-gambar]')) {
+          var b = d.createElement('button'); b.type = 'button'; b.className = 'ds-side__item'; b.setAttribute('role', 'menuitem'); b.setAttribute('data-ds-gambar', ''); b.title = 'Gambar profil';
+          b.innerHTML = DS.icon('image') + '<span class="ds-side__lbl">Gambar profil</span>'; b.onclick = buka; mn.insertBefore(b, mn.firstChild);
+        }
+        var sah = c && c.e === A.cfg.emel; A.m = sah ? c.m || {} : {}; lukis();
+        if (!sah || Date.now() - c.t > SEGAR) A.cfg.panggil(null).then(terima, function (e) { console.warn('avatar:', e); });   // hiasan sahaja: gagal = huruf nama
+      },
+      henti: function () {
+        A.cfg = null; A.m = {}; DS.store.del('avatar');
+        d.querySelectorAll('[data-ds-gambar]').forEach(function (x) { x.remove(); });
+        d.querySelectorAll('.is-gambar').forEach(function (x) { hias(x, ''); });
+      },
+      ada: function (e) { return !!url(A.m[String(e || '').toLowerCase()]); }, terima: terima, lukis: lukis, buka: buka
+    };
+  })();
+
   /* ---------- Mod pembentangan ----------
      DS.present(true|false) · DS.present.on() · Alt+P togol · Esc / butang keluar.
      Sembunyi bar sisi, bar atas & launcher; skrin penuh jika dibenarkan; semua DS.toast & notifikasi chat ditahan. */
@@ -4513,6 +4609,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       P.u = { email: p.e, nama: p.n || '', admin: !!p.admin, kekal: !!p.kekal, sesi: sesi };
       tutupGerbang();
       try { P.cfg.masuk(P.u); } catch (e) { console.error(e); }
+      DS.avatar.mula({ emel: p.e, panggil: function (g) { return P.cfg.panggil('pusatAvatar', P.sesi, g); } });
       tiket(); clearInterval(P.timer); P.timer = setInterval(tiket, 8 * 60000);
     }
     function gagal(e) { var k = kod(e); if (k !== 'ralat') { DS.store.del(kunci()); P.sesi = ''; } gerbang(k, bersih(e)); }
@@ -4547,7 +4644,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       /** Sesi tamat semasa digunakan (dipanggil oleh pengendali ralat app). */
       tamat: function (e) {
         clearInterval(P.timer); var k = kod(e) === 'ralat' ? 'luar' : kod(e);
-        DS.store.del(kunci()); P.sesi = ''; P.u = null; w.SPBM_TIKET = null;
+        DS.store.del(kunci()); P.sesi = ''; P.u = null; w.SPBM_TIKET = null; DS.avatar.henti();
         try { P.cfg.keluar && P.cfg.keluar(); } catch (x) {}
         gerbang(k, bersih(e));
       },
@@ -4904,6 +5001,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   function kelihatan(tr) { return !(tr.hidden || tr.style.display === 'none' || tr.classList.contains('exu-abai')); }
 
   EXU.jadualKeDef = function (tbl, tajuk) {
+    var semua = tbl.exuSemua;   // jadual bermuka surat: app melukis semua baris, panggil ambil(), kemudian pulihkan paparan
+    if (semua) { tbl.exuSemua = null; try { return semua(function () { return EXU.jadualKeDef(tbl, tajuk); }); } finally { tbl.exuSemua = semua; } }
     var all = Array.prototype.filter.call(tbl.rows, kelihatan), head = [];
     if (tbl.tHead) head = Array.prototype.filter.call(tbl.tHead.rows, kelihatan);
     else while (head.length < all.length && Array.prototype.every.call(all[head.length].cells, function (c) { return c.tagName === 'TH'; })) head.push(all[head.length]);
