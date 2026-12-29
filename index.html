@@ -766,6 +766,7 @@ select:not([multiple]):not([size]):disabled{cursor:not-allowed;opacity:.55;backg
 .ds-ilus .a{fill:none;stroke:var(--ds-brand);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ds-ilus .af{fill:var(--ds-brand);stroke:none}
 /* Rangka memuat (DS.skel) */
+.ds-muat{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;font-weight:600;color:var(--ds-ink-2)}
 .ds-skels{display:grid;gap:10px}.ds-skels .ds-skel{display:block}
 .ds-skels[data-jenis="jadual"]{gap:0;border:1px solid var(--ds-line-soft);border-radius:var(--ds-r-lg);overflow:hidden}
 .ds-skels[data-jenis="jadual"]>div{display:grid;grid-template-columns:2fr 3fr 1fr 1fr;gap:16px;padding:12px;border-bottom:1px solid var(--ds-line-soft)}
@@ -3655,7 +3656,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     return DS.empty(el, { ilus: 'ralat', kelas: 'ds-empty--ralat', tajuk: o.tajuk || 'Gagal memuatkan data', teks: 'Semak sambungan internet anda, kemudian cuba lagi.',
       html: m ? '<div class="ds-empty__m">' + DS.esc(m) + '</div>' : '', aksi: o.cuba ? { label: 'Cuba lagi', ikon: 'refresh', fn: o.cuba } : null });
   };
-  /** DS.skel(el, { jenis:'jadual'|'kad'|'stat'|'teks', baris:5 }) — rangka memuat; ganti dengan kandungan sebenar apabila siap */
+  /** DS.skel(el, { jenis:'jadual'|'kad'|'stat'|'teks', baris:5, teks:'Memuatkan data…' }) — spinner + rangka memuat; ganti dengan kandungan sebenar apabila siap */
   DS.skel = function (el, o) {
     el = sasaran(el);
     el.setAttribute('aria-busy', 'true');
@@ -3672,7 +3673,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       else if (j === 'stat') h += '<div><i class="ds-skel w6"></i><i class="ds-skel h"></i></div>';
       else h += '<i class="ds-skel ' + ['w8', '', 'w6'][i % 3] + '"></i>';
     }
-    return '<div class="ds-skels" data-jenis="' + j + '" role="status"><span class="ds-sr">Memuatkan…</span>' + h + '</div>';
+    return '<div class="ds-skels" data-jenis="' + j + '" role="status"><p class="ds-muat"><span class="ds-spin"></span>' + DS.esc(o.teks || 'Memuatkan data…') + '</p>' + h + '</div>';
   };
 
   /* ---------- Memuat (skrin penuh) ---------- */
@@ -5596,6 +5597,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     var T = window.SPBM_TIKET || {}, t = a.sso ? T[a.id] : null;
     return t ? a.url + (a.url.indexOf('?') >= 0 ? '&' : '?') + 'sso=' + encodeURIComponent(t) : a.url;
   }
+  function tabSama(a, e) { return a.target === '_top' && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey); }
   function tiadaAkses(a) { return !!(a.sso && window.SPBM_TIKET && window.SPBM_TIKET[a.id] === false); }
 
   var CSS = [
@@ -5651,6 +5653,15 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     '.ft input{accent-color:var(--brand);width:15px;height:15px}',
     '.pl{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:12px;background:var(--soft);color:var(--ds-brand-text,var(--brand));font-size:15px;font-weight:700;text-decoration:none}',
     '.pl[hidden]{display:none}.pl:hover{box-shadow:inset 0 0 0 1px currentColor}.pl svg{width:24px;height:24px}',
+    /* App ditekan: panel kekal terbuka dan app ditanda sehingga halaman bertukar */
+    '.t a.m:active,.pl:active{transform:scale(.95)}',
+    '.membuka .t:not(.buka){opacity:.4}',
+    '.t.buka a.m{background:var(--soft);box-shadow:inset 0 0 0 2px var(--brand);cursor:progress}.t.buka .nm{color:var(--ds-brand-text,var(--brand))}.t.buka .nm::after{content:none}.t.buka .nt{display:none}',
+    '.buka .ic{position:relative;background:none;box-shadow:none}.buka .ic>svg{opacity:0}.pl.buka svg{display:none}.pl.buka{cursor:progress}',
+    '.buka .ic::after,.pl.buka::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:pusing .8s linear infinite}',
+    '.buka .ic::after{position:absolute;inset:0;margin:auto}',
+    '@keyframes pusing{to{transform:rotate(360deg)}}',
+    '.lv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}',
     '.kbd{color:var(--mut);font-size:10.5px}',
     '@media (max-width:560px){',
     ' .pn{position:fixed;left:0;right:0;top:auto;bottom:0;width:100%;max-height:85dvh;border-radius:18px 18px 0 0;transform-origin:bottom center}',
@@ -5659,7 +5670,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     '}',
     '.scrim[hidden]{display:none}',
     '@media (min-width:561px){.scrim{display:none}}',
-    '@media (prefers-reduced-motion:reduce){.pn{animation:none}}'
+    '@media (prefers-reduced-motion:reduce){.pn,.buka .ic::after,.pl.buka::before{animation:none}}'
   ].join('');
 
   class SpbmLauncher extends HTMLElement {
@@ -5671,10 +5682,10 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         '<div class="scrim" hidden></div>' +
         '<div class="pn" role="dialog" aria-label="Aplikasi SPbM" hidden>' +
         '<div class="hd"><div class="ttl"><b></b><small class="kbd">Alt+A · Ctrl+K cari</small><button class="x" aria-label="Tutup">' + svg('x') + '</button></div>' +
-        '<a class="pl" target="_top">' + svg('home', '') + 'Kembali ke Gerbang</a>' +
+        '<a class="pl" target="_top">' + svg('home', '') + '<span>Kembali ke Gerbang</span></a>' +
         '<div class="sr">' + svg('search') + '<input type="search" placeholder="Cari aplikasi…" aria-label="Cari aplikasi"></div></div>' +
         '<div class="bd"></div>' +
-        '<div class="ft"><label><input type="checkbox" class="nt-pref"> Sentiasa buka di tab baharu</label></div>' +
+        '<div class="ft"><label><input type="checkbox" class="nt-pref"> Sentiasa buka di tab baharu</label></div><span class="lv" role="status"></span>' +
         '</div>';
       this.$btn = r.querySelector('.btn'); this.$pn = r.querySelector('.pn'); this.$bd = r.querySelector('.bd');
       this.$q = r.querySelector('input[type=search]'); this.$pref = r.querySelector('.nt-pref'); this.$scrim = r.querySelector('.scrim');
@@ -5692,12 +5703,19 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         var t = a.closest('.t');
         if (t && t.classList.contains('off')) { e.preventDefault(); return; }
         if (t && t.classList.contains('cur') && a.classList.contains('m') && a.target !== '_blank') { e.preventDefault(); self.close(true); return; }
+        var sama = a.classList.contains('m') && tabSama(a, e);
+        if (sama && self.buka === a.dataset.app) { e.preventDefault(); return; }   // tekan dua kali: tiket SSO sekali guna sudah dihantar
         if (a.dataset.app && window.SPBM_TIKET && window.SPBM_TIKET[a.dataset.app]) {
           var id = a.dataset.app;
           setTimeout(function () { delete window.SPBM_TIKET[id]; document.dispatchEvent(new CustomEvent('spbm:tiket-guna', { detail: { app: id } })); self.render(); }, 50);
         }
-        setTimeout(function () { self.close(); }, 0);
+        if (sama) self.mulaBuka(a.dataset.app); else setTimeout(function () { self.close(); }, 0);
       });
+      r.querySelector('.pl').addEventListener('click', function (e) {
+        if (!tabSama(this, e)) return;
+        if (self.buka === 'portal') e.preventDefault(); else self.mulaBuka('portal');
+      });
+      window.addEventListener('pageshow', this._ps = function (e) { if (e.persisted) self.close(); });   // kembali dengan butang Back
       this.$pn.addEventListener('keydown', function (e) { self.keys(e); });
       this._doc = function (e) { if (!self.isOpen()) return; if (e.composedPath().indexOf(self) < 0) self.close(); };
       this._key = function (e) {
@@ -5710,7 +5728,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       document.addEventListener('spbm:tiket', this._tk);
       this.load();
     }
-    disconnectedCallback() { document.removeEventListener('spbm:tiket', this._tk); document.removeEventListener('pointerdown', this._doc, true); document.removeEventListener('keydown', this._key); }
+    disconnectedCallback() { clearTimeout(this._jam); window.removeEventListener('pageshow', this._ps); document.removeEventListener('spbm:tiket', this._tk); document.removeEventListener('pointerdown', this._doc, true); document.removeEventListener('keydown', this._key); }
 
     /* ----- data ----- */
     load() {
@@ -5734,6 +5752,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       var pl = this._r.querySelector('.pl');
       if (cur !== 'portal' && reg.portal && ready(reg.portal.url)) { pl.href = reg.portal.url; pl.hidden = false; } else pl.hidden = true;
       this._r.querySelector('.sr').hidden = (reg.apps || []).length < 7;
+      this.tanda();
 
       var apps = (reg.apps || []).filter(function (a) {
         if (a.hidden) return false;
@@ -5759,6 +5778,20 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
         }).join('') + '</div>';
       }).join('');
       this.$bd.innerHTML = html;
+      this.tanda();
+    }
+    /** Tanda app yang sedang dibuka; dipanggil semula oleh render() kerana tiket baharu melukis semula senarai. */
+    tanda() {
+      var id = this.buka || '', pl = this._r.querySelector('.pl'), rumah = id === 'portal';
+      this.$pn.classList.toggle('membuka', !!id);
+      pl.classList.toggle('buka', rumah); pl.querySelector('span').textContent = rumah ? 'Membuka Gerbang…' : 'Kembali ke Gerbang';
+      if (id) this.tiles().forEach(function (a) { var y = a.dataset.app === id; a.parentNode.classList.toggle('buka', y); if (y) a.querySelector('.nm').textContent = 'Membuka…'; });
+    }
+    mulaBuka(id) {
+      var self = this, tukar = this.buka && this.buka !== id; this.buka = id;
+      if (tukar) setTimeout(function () { self.render(); }, 0); else this.tanda();
+      this._r.querySelector('.lv').textContent = 'Membuka aplikasi, sila tunggu';
+      clearTimeout(this._jam); this._jam = setTimeout(function () { self.close(); }, 25000);   // navigasi gagal
     }
 
     /* ----- buka / tutup ----- */
@@ -5773,6 +5806,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     close(refocus) {
       if (!this.isOpen()) return;
       this.$pn.hidden = true; this.$scrim.hidden = true; this.$btn.setAttribute('aria-expanded', 'false');
+      clearTimeout(this._jam); this.buka = ''; this._r.querySelector('.lv').textContent = '';
       this.$q.value = ''; this.render();
       if (refocus) this.$btn.focus();
     }
