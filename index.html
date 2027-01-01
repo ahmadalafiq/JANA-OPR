@@ -1022,7 +1022,7 @@ html.ds-gated body{overflow:hidden}
   .ds-btn.ds-btn--icon,.ds-btn.ds-btn--icon.ds-btn--sm{width:44px}
   :root .ds-side__item,:root[data-gaya] .ds-side__item{min-height:44px}
   /* iOS zum automatik jika fon medan < 16px semasa fokus */
-  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:max(16px,1em)}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:max(16px,1em)!important}
   .ds-input,.ds-select{min-height:44px}
   a,button,label,summary,[role=button]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 }
@@ -3243,7 +3243,7 @@ html.ds-present .ds-pnf{display:none}
             a.href = URL.createObjectURL(blob);
             a.download = buildPrintFileName() + '.opr.json';
             document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            setTimeout(() => URL.revokeObjectURL(a.href), 60000);
         }
 
         function importDraft(ev) {
@@ -5233,7 +5233,7 @@ document.addEventListener('input', function(e){
     var a = d.createElement('a'), u = URL.createObjectURL(blob);
     a.href = u; a.download = nama; a.style.display = 'none'; a.rel = 'noopener';
     d.body.appendChild(a); a.click();
-    setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 1500);
+    setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 60000);   // iPhone bertanya sebelum memuat turun
   }
   EXU._simpan = simpan;
 
