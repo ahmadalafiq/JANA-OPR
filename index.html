@@ -346,6 +346,8 @@ body.ds{margin:0;background:var(--ds-bg);color:var(--ds-ink);font:var(--ds-fs-md
 .ds :where(button,input,select,textarea){font:inherit;color:inherit}
 /* Global (bukan hanya body.ds): kebanyakan app tiada kelas .ds pada <body>. :where() = kekhususan 0, gaya app menang */
 :where(:focus-visible){outline:2px solid var(--ds-focus);outline-offset:2px}
+/* Butang dan medan tidak mewarisi fon halaman secara lalai (telefon memaparkan Roboto/Arial) */
+:where(.ds-seragam) :where(button,input,select,textarea,optgroup){font-family:inherit}
 [hidden]{display:none!important}
 .ds a:not(.ds-btn){color:var(--ds-info);font-weight:600;text-decoration:none}.ds a:not(.ds-btn):hover{text-decoration:underline}
 .ds-ic{width:18px;height:18px;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1086,7 +1088,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* ---------- Gerak isyarat telefon: leret tutup, tarik untuk segar ---------- */
 .ds-tarik{display:none}
 @media screen and (max-width:900px){
-  .ds-ada-bar dialog>:is(.ds-modal__hd,[data-ds-leret]){touch-action:none}
+  .ds-ada-bar :is(dialog>.ds-modal__hd,dialog>[data-ds-leret],[data-ds-lapis]>*>[data-ds-leret]){touch-action:none}
   .ds-ada-bar .ds-side,.ds-ada-bar .ds-side *{touch-action:pan-y}
   html.ds-segar,.ds-segar body{overscroll-behavior-y:none}   /* tarik-segar asli memuat semula halaman GAS luar */
   .ds-tarik{position:fixed;top:0;left:50%;z-index:calc(var(--ds-z-header) + 1);width:36px;height:36px;margin-left:-18px;display:grid;place-items:center;border-radius:50%;
@@ -1103,7 +1105,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Penafian (shared/penafian.js) */
 .ds-pnf{margin:auto auto 0;padding:20px var(--ds-gut) 16px;max-width:75ch;text-align:center;font-size:var(--ds-fs-xs);line-height:1.6;color:var(--ds-muted)}
-.ds-pnf__b{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ds-brand-text);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.ds-pnf__b{display:inline-block;margin:-15px 0;padding:15px 0;border:0;background:none;color:var(--ds-brand-text);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .ds-pnf__isi{font-size:var(--ds-fs-sm);line-height:1.6}
 .ds-pnf__isi ol{margin:12px 0;padding-left:1.6em;display:grid;gap:10px}
 .ds-pnf__isi p{margin:0}
@@ -1114,9 +1116,83 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media print{.ds-pnf{display:none!important}}
 html.ds-present .ds-pnf{display:none}
 
+/* ---------- Seragam telefon (html.ds-seragam, ditetapkan oleh DS.shell) ----------
+   Satu ukuran bagi semua app Gerbang, sama dengan UPBM: badan dan butang 14px, label 13px, medan 16px, tajuk kad 16px, tajuk halaman 19px.
+   Gaya app dimuat sebelum fail ini, jadi peraturan di sini menang pada kekhususan sama. */
+.ds-side__em[data-peranan]:not([data-peranan=""])::after{content:attr(data-peranan);display:block;color:var(--ds-muted)}
+/* Butang tutup helaian/dialog: ikon X sahaja */
+.ds-x{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0 0 0 auto;padding:0;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-ink-2);cursor:pointer}
+.ds-x:hover{background:var(--ds-hover);color:var(--ds-ink)}
+.ds-x .ds-ic{width:20px;height:20px}
+/* Modal skrin penuh pada telefon: butang yang sama menjadi Kembali di kiri kepala */
+.ds-x--balik>.ds-ic+.ds-ic{display:none}
+.ds-x--balik>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media screen and (max-width:900px){
+  .ds-x--balik{display:inline-flex;align-items:center;order:-1;gap:6px;width:auto;margin:0;padding:0 8px 0 0;color:var(--ds-brand-text);font:600 var(--ds-fs-md)/1.2 var(--ds-font)}
+  .ds-x--balik>.ds-ic{display:none}.ds-x--balik>.ds-ic+.ds-ic{display:block}
+  .ds-x--balik>span{position:static;width:auto;height:auto;clip-path:none}
+}
+/* Kembali: anak panah dan teks, tanpa bingkai */
+:where(.ds-seragam) :is(.ds-btn,.ds-chip,.ds-tab){gap:6px}   /* ikon ke teks: sama dengan UPBM */
+.ds-kembali{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 0;border:0;background:none;color:var(--ds-brand-text);font:600 var(--ds-fs-md)/1.2 var(--ds-font);cursor:pointer}
+.ds-kembali .ds-ic{width:20px;height:20px}
+:where(.ds-seragam) dialog.ds-modal{margin:auto}   /* app dengan *{margin:0} atau dialog{margin:…}: dialog kecil terlekat di tepi skrin */
+.ds-seragam .ds-gate{grid-template-columns:minmax(0,1fr)}
+.ds-seragam .ds-gate h2{display:block}
+.ds-seragam .ds-gate .ds-btn{white-space:normal;padding-inline:8px}
+@media (max-width:480px){.ds-seragam .ds-gate__card{padding:28px 16px 16px}}
+.ds-seragam{--ln-btn:44px;--ln-r:var(--ds-r)}
+.ds-seragam .ds-top__act .ds-rumah{border-radius:var(--ds-r)}
+.ds-seragam .ds-side__t :is(b,small){white-space:normal;overflow:visible}
+.ds-seragam .ds-pnf__b{display:inline-block;min-height:0;margin:-15px 0;padding:15px 0}   /* sasaran 44px tanpa merenggangkan baris */
+@media screen and (max-width:900px){
+  .ds-seragam .ds-top{height:64px;min-height:64px;padding:0 14px;box-shadow:0 1px 0 var(--ds-line)}
+  .ds-seragam .ds-top__t h1{font-size:var(--ds-fs-xl);font-weight:700;line-height:1.2;white-space:normal;overflow:visible}
+  .ds-seragam .ds-top__act{gap:4px}
+  .ds-seragam .ds-top__act .ds-btn{min-width:44px;padding:0 10px}
+  .ds-seragam .ds-shell .ds-shell__main>main{padding-inline:14px}
+  .ds-seragam .ds-side__x{width:44px;height:44px}
+  .ds-seragam .ds-btn,.ds-seragam .ds-btn.ds-btn--sm{min-height:44px;border-radius:var(--ds-r);font-size:var(--ds-fs-md);font-weight:600}
+  .ds-seragam .ds-seg>button,.ds-seragam button.ds-chip{min-height:44px;font-size:var(--ds-fs-md);font-weight:600}
+  .ds-seragam :is(.ds-chip[aria-pressed="true"],.ds-chip.is-on){background:var(--ds-brand);border-color:var(--ds-brand);color:var(--ds-on-brand)}
+  .ds-seragam :is(.ds-input,.ds-select):not(.ds-textarea,textarea){min-height:46px;border-width:1px;border-radius:var(--ds-r)}
+  .ds-seragam .ds-tapis :is(.ds-input,.ds-select){min-height:46px!important}
+  .ds-seragam .ds-top .ds-select{min-height:44px;height:44px}
+  .ds-seragam :is(.ds-label,.ds-field>span:first-child){font-size:var(--ds-fs-sm)}
+  .ds-seragam :is(.ds-input,.ds-select,.ds-textarea,.ds-otp input):focus{box-shadow:0 0 0 1px var(--ds-focus)}
+  :root.ds-seragam.ds-ada-bar :is(.ds-card,.ds-stat){border:1px solid var(--ds-line);border-radius:var(--ds-r-lg);box-shadow:var(--ds-rim),var(--ds-sh-1);padding:16px}
+  .ds-seragam .ds-stat__v{font-size:var(--ds-fs-2xl);font-weight:700}
+  .ds-seragam .ds-card__hd h2{font-size:var(--ds-fs-lg);font-weight:700}
+  .ds-seragam{--ds-dur-3:200ms}
+  .ds-seragam .ds-toast{animation-duration:200ms}
+  .ds-seragam .ds-bar span{font-size:12px;white-space:nowrap}
+  /* Helaian bawah: pemegang, tajuk 16px, had 85dvh */
+  .ds-seragam dialog.ds-modal:not(.ds-modal--sm,.ds-modal--full,.ds-cmd){height:fit-content;max-height:85dvh}
+  .ds-seragam dialog.ds-modal:not(.ds-modal--sm,.ds-modal--full,.ds-cmd)>.ds-modal__hd,.ds-seragam [data-ds-leret]{position:relative;padding:20px 8px 8px 16px}
+  .ds-seragam :is(dialog.ds-modal:not(.ds-modal--sm,.ds-modal--full,.ds-cmd)>.ds-modal__hd,[data-ds-leret])::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:var(--ds-r-pill);background:var(--ds-line-strong)}
+  .ds-seragam :is(.ds-modal__hd,[data-ds-leret]) :is(h2,h3){font-size:var(--ds-fs-lg);font-weight:700;line-height:1.3}
+  .ds-seragam [data-ds-leret]{border-top:0;background:var(--ds-surface)}
+  .ds-seragam .ds-modal__ic:not(.ds-modal__ic--bad,.ds-modal__ic--warn,.ds-modal__ic--info,.ds-modal__ic--ok){display:none}
+  /* Kaki dialog: tindakan kedua berkongsi baris sama lebar, tindakan utama selebar penuh di bawah; Tutup/Batal yang sama dengan X (.ds-ulang) disorok. .ds-kaki = kaki dialog buatan app */
+  .ds-seragam :is(.ds-modal__ft,.ds-kaki:not([hidden])){display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+  .ds-seragam :is(.ds-modal__ft,.ds-kaki)>.ds-btn:not([hidden]){flex:1 1 0;min-width:0;margin:0!important;padding-inline:8px;justify-content:center;white-space:normal}
+  .ds-seragam :is(dialog:not(.ds-modal--sm)>.ds-modal__ft,.ds-kaki)>.ds-btn--primary{flex-basis:100%}
+  .ds-seragam :is(dialog:not(.ds-modal--sm)>.ds-modal__ft,.ds-kaki)>.ds-btn--danger{background:var(--ds-surface);border-color:currentColor;color:var(--ds-bad)}   /* padam tidak menyaingi tindakan utama */
+  .ds-seragam :is(.ds-modal__ft,.ds-kaki)>.ds-ulang{display:none}
+  .ds-seragam .ds-modal__ft:not(:has(>.ds-btn:not(.ds-ulang))){display:none}
+  .ds-seragam .ds-modal__bd{padding:16px}
+  .ds-seragam .exu-bar{margin:0 0 8px}
+  .ds-seragam .exu__btn{min-width:44px}
+  .ds-seragam .exu-bar .exu__lbl{display:inline}
+  .ds-seragam .exu-menu button{min-height:44px}
+}
+
 </style>
     <!-- Susunan telefon: selepas ds.css dan styles.css supaya menang tanpa !important -->
     <style>
+        .opr-baris{field-sizing:content;resize:none;min-height:var(--ds-h,40px);height:auto;padding-block:9px;line-height:1.4;overflow-wrap:anywhere}
+        .opr-fail{position:relative;overflow:hidden;cursor:pointer;margin-bottom:6px}.opr-fail input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.opr-fail:focus-within{outline:3px solid var(--ds-focus);outline-offset:2px}
+        #reports-list .truncate{white-space:normal;overflow-wrap:anywhere}
         .opr-langkah,.opr-nav,.opr-ai>svg{display:none}
         @media screen and (max-width:900px){
             .print-container{padding:12px;gap:12px}
@@ -1239,7 +1315,7 @@ html.ds-present .ds-pnf{display:none}
                 <div class="space-y-3">
                     <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
                         <label class="block text-xs font-semibold text-gray-700 mb-1">Muat Naik Logo Organisasi</label>
-                        <input aria-label="Muat Naik Logo Organisasi" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="w-full text-xs text-gray-500">
+                        <label class="ds-btn ds-btn--sm opr-fail"><i class="fa-solid fa-image" aria-hidden="true"></i> Pilih logo<input aria-label="Muat Naik Logo Organisasi" type="file" accept="image/*" onchange="handleLogoUpload(event)"></label>
                     </div>
                     <div>
                         <label for="inp-org" class="block text-xs font-semibold text-gray-700 mb-1">Nama Organisasi / Jabatan (Baris 1 & 2)</label>
@@ -1468,7 +1544,7 @@ html.ds-present .ds-pnf{display:none}
                 <div id="img-slots-grid" class="grid grid-cols-2 gap-3 opr-2kol">
                     <div id="img-slot-1" class="bg-slate-50 p-2 rounded border border-gray-200">
                         <label for="file-img-1" class="block text-xs font-bold mb-1">Gambar 1 (Utama)</label>
-                        <input type="file" id="file-img-1" accept="image/*" onchange="handleImageUpload(event, 1)" class="w-full text-xs text-gray-500 mb-1">
+                        <label class="ds-btn ds-btn--sm opr-fail"><i class="fa-solid fa-image" aria-hidden="true"></i> Pilih gambar<input type="file" id="file-img-1" accept="image/*" aria-label="Muat naik gambar 1" onchange="handleImageUpload(event, 1)"></label>
                         <input type="text" id="inp-cap-1" aria-label="Keterangan gambar 1" oninput="updatePreview()" placeholder="Keterangan Gambar 1" class="ds-input text-xs">
                         <div class="flex justify-between items-center mt-1">
                             <span id="img-status-1" class="text-xs text-slate-500"></span>
@@ -1477,7 +1553,7 @@ html.ds-present .ds-pnf{display:none}
                     </div>
                     <div id="img-slot-2" class="bg-slate-50 p-2 rounded border border-gray-200">
                         <label for="file-img-2" class="block text-xs font-bold mb-1">Gambar 2</label>
-                        <input type="file" id="file-img-2" accept="image/*" onchange="handleImageUpload(event, 2)" class="w-full text-xs text-gray-500 mb-1">
+                        <label class="ds-btn ds-btn--sm opr-fail"><i class="fa-solid fa-image" aria-hidden="true"></i> Pilih gambar<input type="file" id="file-img-2" accept="image/*" aria-label="Muat naik gambar 2" onchange="handleImageUpload(event, 2)"></label>
                         <input type="text" id="inp-cap-2" aria-label="Keterangan gambar 2" oninput="updatePreview()" placeholder="Keterangan Gambar 2" class="ds-input text-xs">
                         <div class="flex justify-between items-center mt-1">
                             <span id="img-status-2" class="text-xs text-slate-500"></span>
@@ -1486,7 +1562,7 @@ html.ds-present .ds-pnf{display:none}
                     </div>
                     <div id="img-slot-3" class="bg-slate-50 p-2 rounded border border-gray-200">
                         <label for="file-img-3" class="block text-xs font-bold mb-1">Gambar 3</label>
-                        <input type="file" id="file-img-3" accept="image/*" onchange="handleImageUpload(event, 3)" class="w-full text-xs text-gray-500 mb-1">
+                        <label class="ds-btn ds-btn--sm opr-fail"><i class="fa-solid fa-image" aria-hidden="true"></i> Pilih gambar<input type="file" id="file-img-3" accept="image/*" aria-label="Muat naik gambar 3" onchange="handleImageUpload(event, 3)"></label>
                         <input type="text" id="inp-cap-3" aria-label="Keterangan gambar 3" oninput="updatePreview()" placeholder="Keterangan Gambar 3" class="ds-input text-xs">
                         <div class="flex justify-between items-center mt-1">
                             <span id="img-status-3" class="text-xs text-slate-500"></span>
@@ -1576,7 +1652,7 @@ html.ds-present .ds-pnf{display:none}
                                     <i class="fa-solid fa-location-dot text-integra-600 theme-icon mr-1.5"></i>TEMPAT
                                 </span>
                                 <span class="text-slate-400 font-bold text-[length:var(--opr-fs-fixed-2)] shrink-0">:</span>
-                                <span id="out-tempat" class="font-bold text-slate-900 text-[length:var(--opr-fs-fixed-3)] text-left truncate flex-1 ml-0.5">-</span>
+                                <span id="out-tempat" class="font-bold text-slate-900 text-[length:var(--opr-fs-fixed-3)] text-left line-clamp-2 flex-1 ml-0.5">-</span>
                             </div>
 
                             <!-- Anjuran -->
@@ -1585,7 +1661,7 @@ html.ds-present .ds-pnf{display:none}
                                     <i class="fa-solid fa-building text-integra-600 theme-icon mr-1.5"></i>ANJURAN
                                 </span>
                                 <span class="text-slate-400 font-bold text-[length:var(--opr-fs-fixed-2)] shrink-0">:</span>
-                                <span id="out-anjuran" class="font-bold text-slate-900 text-[length:var(--opr-fs-fixed-3)] text-left truncate flex-1 ml-0.5">-</span>
+                                <span id="out-anjuran" class="font-bold text-slate-900 text-[length:var(--opr-fs-fixed-3)] text-left line-clamp-2 flex-1 ml-0.5">-</span>
                             </div>
 
                             <!-- Sasaran & Kehadiran — digabung 1 baris lebar penuh (col-span-2) supaya
@@ -1746,7 +1822,7 @@ html.ds-present .ds-pnf{display:none}
             <div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between shrink-0">
                 <div>
                     <h3 id="reports-title" class="text-base font-bold flex items-center gap-2"><i class="fa-solid fa-folder-tree text-sky-400"></i> OPR Saya</h3>
-                    <p class="text-[11px] text-slate-400">Disimpan dalam pelayar ini sahaja. Guna butang Simpan untuk sandaran fail.</p>
+                    <p class="text-xs text-slate-400">Disimpan dalam pelayar ini sahaja. Guna butang Simpan untuk sandaran fail.</p>
                 </div>
                 <button type="button" id="btnTutupLaporan" onclick="closeReportsModal()" class="p-2 text-slate-300 hover:text-white" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
             </div>
@@ -1790,9 +1866,8 @@ html.ds-present .ds-pnf{display:none}
                 <div class="w-full max-w-2xl bg-indigo-50 border border-indigo-200 text-indigo-900 px-4 py-2 rounded-lg text-xs font-medium mb-3 flex items-center justify-between shrink-0">
                     <span class="flex items-center gap-2">
                         <i class="fa-solid fa-circle-check text-indigo-600"></i>
-                        Format Standard A4 Portrait (210mm x 297mm) - 100% Fit Sehelai Halaman
+                        A4 menegak (210 mm x 297 mm), muat satu halaman
                     </span>
-                    <span class="text-[11px] bg-indigo-200/60 px-2 py-0.5 rounded text-indigo-900 font-bold">100% Presisi A4</span>
                 </div>
 
                 <!-- Visual Mockup Holder -->
@@ -2139,12 +2214,12 @@ html.ds-present .ds-pnf{display:none}
             const div = document.createElement('div');
             div.className = 'flex items-center gap-1.5 obj-item';
             div.innerHTML = `
-                <input type="text" oninput="updatePreview()" maxlength="160" aria-label="Objektif" placeholder="Masukkan Objektif..." class="ds-input inp-obj-item text-xs">
+                <textarea rows="1" onkeydown="if(event.key==='Enter')event.preventDefault()" oninput="updatePreview()" maxlength="160" aria-label="Objektif" placeholder="Masukkan Objektif..." class="ds-input opr-baris inp-obj-item text-xs"></textarea>
                 <button type="button" onclick="removeField(this)" class="p-2 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-md transition" title="Padam" aria-label="Padam">
                     <i class="fa-solid fa-trash-can text-xs"></i>
                 </button>
             `;
-            div.querySelector('input').value = val;
+            div.querySelector('textarea').value = val;
             container.appendChild(div);
             updatePreview();
         }
@@ -2155,12 +2230,12 @@ html.ds-present .ds-pnf{display:none}
             const div = document.createElement('div');
             div.className = 'flex items-center gap-1.5 imp-item';
             div.innerHTML = `
-                <input type="text" oninput="updatePreview()" maxlength="160" aria-label="Ringkasan aktiviti" placeholder="Masukkan Ringkasan Aktiviti..." class="ds-input inp-imp-item text-xs">
+                <textarea rows="1" onkeydown="if(event.key==='Enter')event.preventDefault()" oninput="updatePreview()" maxlength="160" aria-label="Ringkasan aktiviti" placeholder="Masukkan Ringkasan Aktiviti..." class="ds-input opr-baris inp-imp-item text-xs"></textarea>
                 <button type="button" onclick="removeField(this)" class="p-2 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-md transition" title="Padam" aria-label="Padam">
                     <i class="fa-solid fa-trash-can text-xs"></i>
                 </button>
             `;
-            div.querySelector('input').value = val;
+            div.querySelector('textarea').value = val;
             container.appendChild(div);
             updatePreview();
         }
@@ -2171,12 +2246,12 @@ html.ds-present .ds-pnf{display:none}
             const div = document.createElement('div');
             div.className = `flex items-center gap-1.5 swoc-${type}-item`;
             div.innerHTML = `
-                <input type="text" oninput="updatePreview()" maxlength="100" aria-label="Butiran SWOT" placeholder="Tambah butiran SWOT..." class="ds-input inp-swoc-${type}-item text-xs">
+                <textarea rows="1" onkeydown="if(event.key==='Enter')event.preventDefault()" oninput="updatePreview()" maxlength="100" aria-label="Butiran SWOT" placeholder="Tambah butiran SWOT..." class="ds-input opr-baris inp-swoc-${type}-item text-xs"></textarea>
                 <button type="button" onclick="removeField(this)" class="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-md transition" title="Padam" aria-label="Padam">
                     <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
             `;
-            div.querySelector('input').value = val;
+            div.querySelector('textarea').value = val;
             container.appendChild(div);
             updatePreview();
         }
@@ -3093,7 +3168,7 @@ html.ds-present .ds-pnf{display:none}
                 <div class="flex items-center gap-2 p-2.5 border-b border-slate-100 ${r.id === _currentReportId ? 'bg-indigo-50' : ''}">
                     <div class="flex-1 min-w-0">
                         <p class="text-xs font-bold text-slate-800 truncate">${escHtml(r.nama)}</p>
-                        <p class="text-[10px] text-slate-500">${r.tarikh ? escHtml(formatTarikhMalay(r.tarikh)) + ' · ' : ''}Dikemas kini ${escHtml(fmtMasaSimpan(r.dikemaskini))}</p>
+                        <p class="text-xs text-slate-600">${r.tarikh ? escHtml(formatTarikhMalay(r.tarikh)) + ' · ' : ''}Dikemas kini ${escHtml(fmtMasaSimpan(r.dikemaskini))}</p>
                     </div>
                     <button type="button" data-act="open" data-id="${escHtml(r.id)}" class="ds-btn ds-btn--sm ds-btn--primary">Buka</button>
                     <button type="button" data-act="tpl" data-id="${escHtml(r.id)}" class="ds-btn ds-btn--sm" title="Salin sebagai templat untuk program baharu">Templat</button>
@@ -3344,7 +3419,7 @@ html.ds-present .ds-pnf{display:none}
         window.addEventListener('resize', scheduleFit);
     </script>
 <script id="spbm-ds-js">
-window.SPBM_APPS={"$schema":"./apps.schema.json","version":1,"updated":"2026-12-11","org":{"name":"Gerbang INTEGRA","sub":"Sektor Pembangunan Murid · PPD Subis"},"portal":{"url":"https://script.google.com/macros/s/AKfycbykes9tColz2ewxmCQhmRRrm1FcQPefyWtr-0fUfLQbldLnu163kMDLPzXVfYjmxZlY/exec"},"pwa":{"url":"https://portal-spbm.vercel.app"},"groups":[{"id":"data","label":"Data & Analisis"},{"id":"urus","label":"Pengurusan"},{"id":"penjana","label":"Penjana Dokumen"},{"id":"pautan","label":"Pautan Pantas"}],"apps":[{"id":"pajsk","group":"data","name":"Analisis PAJSK","desc":"Analisis PAJSK sekolah, laporan murid & imbasan Drive","url":"https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyQj22jXmu2dEGVCZNsi9_59u2MuRzZ1WEeQ-M39Fg9MvVER7ccpr4fTeS58uy_vR0U/exec","icon":"chart","color":"#12588f","status":"aktif","sso":true},{"id":"hem","group":"data","name":"Kehadiran & Salah Laku","desc":"Dashboard kehadiran bulanan & salah laku murid (HEM)","url":"https://script.google.com/macros/s/AKfycbyyIyqQt_Jhhv8YVFPmmXc8GTSZ4hetOKbqAvcRybjiQ6wW5EBw8heT5R0gHRMNLCwA3A/exec","icon":"users","color":"#0b3f6b","status":"aktif","sso":true},{"id":"takwim","group":"urus","name":"Takwim SPbM","desc":"Takwim program unit HEM, Sukan & Kokurikulum","url":"https://script.google.com/macros/s/AKfycby7Of0VOoTjR-e7v_p7uaK1ncOeaY8eH86V2ZT1WwDqFEyuAoIt-K8kfm_qpmXK6RdQEQ/exec","icon":"calendar","color":"#0a7470","status":"aktif","sso":true},{"id":"logsurat","group":"urus","name":"Log Surat","desc":"Daftar surat masuk & keluar SPbM","url":"https://script.google.com/macros/s/AKfycbwYMfhODjBmWIAjyWtU9ldGMlksLAOZcLGIbNpyUwC_szQEVhO5BvCHwhAF1ERy1ic_/exec","icon":"mail","color":"#0067a8","status":"aktif","sso":true},{"id":"dokumentasi","group":"urus","name":"Dokumentasi","desc":"Galeri dokumentasi & gambar program sektor","url":"https://script.google.com/macros/s/AKfycbwZbSrnrTCP57GgaD4CWu1xHMOus38Lz7WO9oV-LaNMJJJGdcyIDc8xxmIrdXvk4XHm/exec","icon":"image","color":"#0b7f8f","status":"aktif","sso":true},{"id":"sijil","group":"penjana","name":"Jana Sijil","desc":"Sijil untuk program di luar UPBM","url":"https://sistem-jana-sijil.vercel.app/","icon":"award","color":"#0a5a63","status":"aktif"},{"id":"opr","group":"penjana","name":"Jana OPR","desc":"One Page Report A4 dengan bantuan AI","url":"https://jana-opr.vercel.app/","icon":"file","color":"#2f5577","status":"aktif"},{"id":"upbm-subis","group":"pautan","name":"UPBM Subis","desc":"Laman web UPBM Subis","url":"https://upbmsubis.vercel.app/","icon":"home","color":"#072b4f","status":"aktif"},{"id":"laman-3k","group":"pautan","name":"Kebajikan & Kesihatan 3K","desc":"Laman Google Sites Kebajikan & Kesihatan 3K, PPD Subis","url":"https://sites.google.com/moe-dl.edu.my/kebajikankesihatan3kppdsubis?usp=sharing","icon":"home","color":"#0f766e","status":"aktif"},{"id":"laman-pajsk","group":"pautan","name":"PAJSK KPM","desc":"Laman rujukan PAJSK KPM (Google Sites)","url":"https://sites.google.com/moe-dl.edu.my/pajskkpm/utama","icon":"book","color":"#b3261e","status":"aktif"},{"id":"sekolah-selamat","group":"pautan","name":"Garis Panduan Sekolah Selamat","desc":"Panduan Garis Panduan Sekolah Selamat KPM (Google Sites)","url":"https://sites.google.com/moe.gov.my/sekolahselamat/full-page-embed","icon":"book","color":"#b45309","status":"aktif"},{"id":"epenyata-gaji","group":"pautan","name":"ePenyata Gaji","desc":"Penyata gaji & laporan (ANM)","url":"https://epenyatagaji-laporan.anm.gov.my/Layouts/Login/Login.aspx","icon":"file","color":"#1e3a8a","status":"aktif"},{"id":"hrmis","group":"pautan","name":"HRMIS","desc":"Sistem Pengurusan Maklumat Sumber Manusia","url":"https://hrmis2.eghrmis.gov.my/HRMISNET/Common/Main/Login.aspx","icon":"users","color":"#374151","status":"aktif"},{"id":"idme","group":"pautan","name":"IDME KPM","desc":"Log masuk ID MOE (IDME)","url":"https://idme.moe.gov.my/login","icon":"grid","color":"#2563eb","status":"aktif"}]};
+window.SPBM_APPS={"$schema":"./apps.schema.json","version":1,"updated":"2026-12-11","org":{"name":"Gerbang INTEGRA","sub":"Sektor Pembangunan Murid · PPD Subis"},"portal":{"url":"https://script.google.com/macros/s/AKfycbykes9tColz2ewxmCQhmRRrm1FcQPefyWtr-0fUfLQbldLnu163kMDLPzXVfYjmxZlY/exec"},"pwa":{"url":"https://portal-spbm.vercel.app"},"groups":[{"id":"data","label":"Data & Analisis"},{"id":"urus","label":"Pengurusan"},{"id":"penjana","label":"Penjana Dokumen"},{"id":"pautan","label":"Pautan Pantas"}],"apps":[{"id":"pajsk","group":"data","name":"Analisis PAJSK","desc":"Analisis PAJSK sekolah, laporan murid & imbasan Drive","url":"https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyQj22jXmu2dEGVCZNsi9_59u2MuRzZ1WEeQ-M39Fg9MvVER7ccpr4fTeS58uy_vR0U/exec","icon":"chart","color":"#12588f","status":"aktif","sso":true},{"id":"hem","group":"data","name":"Kehadiran & Salah Laku","desc":"Papan pemuka kehadiran bulanan & salah laku murid (HEM)","url":"https://script.google.com/macros/s/AKfycbyyIyqQt_Jhhv8YVFPmmXc8GTSZ4hetOKbqAvcRybjiQ6wW5EBw8heT5R0gHRMNLCwA3A/exec","icon":"users","color":"#0b3f6b","status":"aktif","sso":true},{"id":"takwim","group":"urus","name":"Takwim SPbM","desc":"Takwim program unit HEM, Sukan & Kokurikulum","url":"https://script.google.com/macros/s/AKfycby7Of0VOoTjR-e7v_p7uaK1ncOeaY8eH86V2ZT1WwDqFEyuAoIt-K8kfm_qpmXK6RdQEQ/exec","icon":"calendar","color":"#0a7470","status":"aktif","sso":true},{"id":"logsurat","group":"urus","name":"Log Surat","desc":"Daftar surat masuk & keluar SPbM","url":"https://script.google.com/macros/s/AKfycbwYMfhODjBmWIAjyWtU9ldGMlksLAOZcLGIbNpyUwC_szQEVhO5BvCHwhAF1ERy1ic_/exec","icon":"mail","color":"#0067a8","status":"aktif","sso":true},{"id":"dokumentasi","group":"urus","name":"Dokumentasi","desc":"Galeri dokumentasi & gambar program sektor","url":"https://script.google.com/macros/s/AKfycbwZbSrnrTCP57GgaD4CWu1xHMOus38Lz7WO9oV-LaNMJJJGdcyIDc8xxmIrdXvk4XHm/exec","icon":"image","color":"#0b7f8f","status":"aktif","sso":true},{"id":"sijil","group":"penjana","name":"Jana Sijil","desc":"Sijil untuk program di luar UPBM","url":"https://sistem-jana-sijil.vercel.app/","icon":"award","color":"#0a5a63","status":"aktif"},{"id":"opr","group":"penjana","name":"Jana OPR","desc":"One Page Report A4 dengan bantuan AI","url":"https://jana-opr.vercel.app/","icon":"file","color":"#2f5577","status":"aktif"},{"id":"upbm-subis","group":"pautan","name":"INTEGRA Bakat","desc":"Program, penyertaan dan pencapaian murid","url":"https://upbmsubis.vercel.app/","icon":"home","color":"#072b4f","status":"aktif"},{"id":"laman-3k","group":"pautan","name":"Kebajikan & Kesihatan 3K","desc":"Laman Google Sites Kebajikan & Kesihatan 3K, PPD Subis","url":"https://sites.google.com/moe-dl.edu.my/kebajikankesihatan3kppdsubis?usp=sharing","icon":"home","color":"#0f766e","status":"aktif"},{"id":"laman-pajsk","group":"pautan","name":"PAJSK KPM","desc":"Laman rujukan PAJSK KPM (Google Sites)","url":"https://sites.google.com/moe-dl.edu.my/pajskkpm/utama","icon":"book","color":"#b3261e","status":"aktif"},{"id":"sekolah-selamat","group":"pautan","name":"Garis Panduan Sekolah Selamat","desc":"Panduan Garis Panduan Sekolah Selamat KPM (Google Sites)","url":"https://sites.google.com/moe.gov.my/sekolahselamat/full-page-embed","icon":"book","color":"#b45309","status":"aktif"},{"id":"epenyata-gaji","group":"pautan","name":"ePenyata Gaji","desc":"Penyata gaji & laporan (ANM)","url":"https://epenyatagaji-laporan.anm.gov.my/Layouts/Login/Login.aspx","icon":"file","color":"#1e3a8a","status":"aktif"},{"id":"hrmis","group":"pautan","name":"HRMIS","desc":"Sistem Pengurusan Maklumat Sumber Manusia","url":"https://hrmis2.eghrmis.gov.my/HRMISNET/Common/Main/Login.aspx","icon":"users","color":"#374151","status":"aktif"},{"id":"idme","group":"pautan","name":"IDME KPM","desc":"Log masuk ID MOE (IDME)","url":"https://idme.moe.gov.my/login","icon":"grid","color":"#2563eb","status":"aktif"}]};
 window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ewxmCQhmRRrm1FcQPefyWtr-0fUfLQbldLnu163kMDLPzXVfYjmxZlY/exec?format=json";
 /* Logo rasmi setiap app Portal SPBM (SVG, 48×48). Dijana oleh tools/logo.py — jangan ubah terus.
    Guna: <div class="ds-side__logo" data-ds-logo="takwim"></div>  ·  launcher & portal memaparkan logo yang sama. */
@@ -3415,6 +3490,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     auto: 'M2 4h20v12H2zM8 20h8M12 16v4',
     menu: 'M3 6h18M3 12h18M3 18h18',
     chevL: 'M15 18l-6-6 6-6',
+    balik: 'M19 12H5M12 19l-7-7 7-7',
     present: 'M3 4h18v12H3zM12 16v4M8 20h8M10 8.5v4l3.5-2z',
     lapang: 'M3 5h18M3 12h18M3 19h18',
     padat: 'M3 4h18M3 8h18M3 12h18M3 16h18M3 20h18',
@@ -3524,7 +3600,8 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       dlg.className = 'ds-modal' + (o.size ? ' ds-modal--' + o.size : '');
       dlg.setAttribute('aria-labelledby', 'dsm-t-' + stack.length);
       var acts = (o.actions || [{ label: 'Tutup', value: null }]).map(function (a, i) {
-        return '<button type="button" class="ds-btn' + (a.variant ? ' ds-btn--' + a.variant : '') + '" data-i="' + i + '"' + (a.autofocus ? ' autofocus' : '') + '>' + DS.esc(a.label) + '</button>';
+        var ulang = o.dismissible !== false && !a.variant && !a.onClick && !a.value && (a.label === 'Tutup' || a.label === 'Batal' && o.size !== 'sm');   // sama dengan X: disorok pada telefon
+        return '<button type="button" class="ds-btn' + (a.variant ? ' ds-btn--' + a.variant : '') + (ulang ? ' ds-ulang' : '') + '" data-i="' + i + '"' + (a.autofocus ? ' autofocus' : '') + '>' + DS.esc(a.label) + '</button>';
       }).join('');
       var ic = o.icon ? '<span class="ds-modal__ic ds-modal__ic--' + o.icon + '">' + DS.icon(o.icon) + '</span>' : '';
       dlg.innerHTML =
@@ -3944,13 +4021,14 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
   /* ---------- Gerak isyarat telefon (hanya shell dengan data-ds-bar, ≤900px) ----------
      Leret tutup (automatik): seret kepala helaian ke bawah, atau laci ke kiri. Helaian = dialog yang melekat di bawah skrin.
        Kepala .ds-modal__hd dikenali sendiri; <dialog> buatan app: tanda kepalanya dengan data-ds-leret.
+       Tindihan <div data-ds-lapis> juga boleh: leretan menekan butang tutupnya.
      Tarik untuk segar (pilihan): <div class="ds-shell" data-ds-bar="…" data-ds-segar="#ref"> → klik butang #ref. */
   function gerak(root) {
     var mq = w.matchMedia('screen and (max-width:900px)'), g = null;
     function helaian(x) { var r = x.getBoundingClientRect(); return r.top > 0 && Math.abs(r.bottom - w.innerHeight) < 2; }
     d.addEventListener('pointerdown', function (e) {
       if (!e.isPrimary || e.pointerType === 'mouse' || !mq.matches) return;
-      var t = e.target, hd = t.closest('dialog[open]>.ds-modal__hd,dialog[open]>[data-ds-leret]'), el = hd && hd.parentNode;
+      var t = e.target, hd = t.closest('dialog[open]>.ds-modal__hd,dialog[open]>[data-ds-leret],[data-ds-lapis]>*>[data-ds-leret]'), el = hd && hd.parentNode;
       if (el ? !helaian(el) || t.closest('button,a,input,select,textarea') : !(el = t.closest('.ds-shell.is-open>.ds-side'))) return;
       g = { el: el, turun: !!hd, id: e.pointerId, x: e.clientX, y: e.clientY, n: 0 };
     });
@@ -3963,7 +4041,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     function lepas(e) {
       if (!g || e.pointerId !== g.id) return;
       var x = g; g = null; if (!x.aktif) return;
-      if (e.type === 'pointerup' && x.n > 80) { if (x.turun) batal(x.el); else DS.shell.close(); }
+      if (e.type === 'pointerup' && x.n > 80) { if (!x.turun) DS.shell.close(); else if (x.el.tagName === 'DIALOG') batal(x.el); else d.querySelector(x.el.parentNode.getAttribute('data-ds-lapis').split(':')[1]).click(); }
       x.el.style.transition = x.turun ? 'transform .2s' : ''; x.el.style.transform = '';   // patah balik jika masih terbuka
     }
     d.addEventListener('pointerup', lepas); d.addEventListener('pointercancel', lepas);
@@ -4073,7 +4151,13 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     function isMobile() { return mq.matches; }
     /* jalan selepas semua skrip app & pengendali DOMContentLoaded, supaya app sempat dengar 'ds:view' */
     function later(fn) { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); }); else setTimeout(fn, 0); }
+    /* Telefon: Log keluar terus dalam laci Lagi, di bawah sekali. Desktop: item terakhir menu pengguna. */
+    function letakKeluar() {
+      var k = $('.ds-side__item--out'), mn = $('.ds-side__menu'); if (!k || !mn) return;
+      (isMobile() ? $('.ds-side__ft') : mn).appendChild(k); if (isMobile()) k.removeAttribute('role'); else k.setAttribute('role', 'menuitem');
+    }
     function placeLauncher() {
+      letakKeluar();
       var l = d.querySelector('spbm-launcher'); if (!l || !root) return;
       var tgt = isMobile() ? $('.ds-top__act') : $('.ds-side__ln');
       if (tgt && l.parentNode !== tgt) tgt.appendChild(l);
@@ -4163,12 +4247,12 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
     };
     // "Nama · emel" → nama (baris 1) + emel (baris 2), tidak dipotong
     function userHtml_(s) { var p = String(s || '').split(' · '); return p.length > 1 ? '<b>' + DS.esc(p[0]) + '</b><br>' + DS.esc(p.slice(1).join(' · ')) : DS.esc(p[0]); }
-    api.user = function (email) {
+    api.user = function (email, peranan) {   // peranan: lalai daripada log masuk pusat (Admin / Pengguna)
       var u = $('.ds-side__user'); if (!u) return;
       u.hidden = !email;
       var a = u.querySelector('.ds-side__av'), t = u.querySelector('.ds-side__em');
       if (a) a.textContent = DS.inisial(String(email || '').split(' · ')[0]);
-      if (t) { t.innerHTML = userHtml_(email); t.title = email || ''; }
+      if (t) { t.innerHTML = userHtml_(email); t.title = email || ''; var p = DS.pusat && DS.pusat.pengguna(); t.dataset.peranan = email ? peranan || (p ? p.admin ? 'Admin' : 'Pengguna' : '') : ''; }
     };
     function themeBtn() {
       var b = $('[data-ds-theme]'); if (!b) return;
@@ -4194,6 +4278,7 @@ window.SPBM_REGISTRY_URL="https://script.google.com/macros/s/AKfycbykes9tColz2ew
       });
       nav.insertAdjacentHTML('beforeend', '<button type="button" data-ds-menu>' + DS.icon('menu') + '<span>Lagi</span></button>');
       root.appendChild(nav); d.documentElement.classList.add('ds-ada-bar');
+      if (!/^(sijil|opr)$/.test(root.dataset.app)) d.documentElement.classList.add('ds-seragam');   // Sijil dan OPR: ditangguhkan, rupa kekal
       kembali.mula(root, utama); gerak(root);
     }
     api.init = function (el) {
@@ -4925,7 +5010,7 @@ window.PENAFIAN = {
 (function (w, d) {
   'use strict';
   var DS = w.DS, T = w.PENAFIAN, minta = 0;
-  function baris() { return T.ringkas + ' <button type="button" class="ds-pnf__b" data-penafian>' + T.tajuk + '</button>.'; }
+  function baris() { return T.ringkas + ' <button type="button" class="ds-pnf__b" data-penafian>' + T.tajuk + '</button>'; }
   function buka() { return DS.modal({ title: T.tajuk, icon: 'shield', body: '<div class="ds-pnf__isi">' + T.html() + '</div>' }); }
   d.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-penafian]')) { e.preventDefault(); buka(); } });
   function kaki() {
@@ -4957,6 +5042,101 @@ window.PENAFIAN = {
   }
   DS.penafian = { baris: baris, buka: buka, semak: semak, henti: function () { minta++; } };
 })(window, document);
+
+// == PILIHAN BERGAYA ===========================================================
+// Dropdown <select> dibuka dengan panel app: helaian bawah pada telefon, panel di bawah medan pada desktop.
+// Senarai asal telefon atau Windows mengikut fon dan warna peranti, jadi tidak seragam.
+// <select> asal kekal: nilai, borang dan acara change tidak berubah. Pembaca skrin telefon masih membuka senarai asal.
+// Fail yang sama dalam spbm-portal: shared/pilihan.js (disemak oleh tools/semak-kongsi.mjs).
+(function(){
+  var mula = null, d = null;
+  var GAYA = '.pt{--pl:#fff;--pt:#0f2237;--pr:#51647a;--pg:#e3eaf0;--pp:#e9f3f8;--pa:#0b3f6b;position:fixed;inset:auto 0 0 0;width:100%;max-width:640px;max-height:78dvh;margin:0 auto;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--pl);color:var(--pt);font:500 16px/1.35 Inter,"Public Sans",system-ui,sans-serif;flex-direction:column;overflow:hidden;}'
+    + '.pt[open]{display:flex;animation:pt-naik .18s ease-out;}.pt::backdrop{background:rgba(7,20,35,.5);}'
+    + '.pt.gelap{--pl:#16222f;--pt:#eef4f9;--pr:#a5b6c6;--pg:#2a3a4a;--pp:#12365c;--pa:#8fd0f5;}'
+    + '.pt-k{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;border-bottom:1px solid var(--pg);flex:none;}.pt-k b{flex:1;font-size:17px;font-weight:700;}'
+    + '.pt-k button{width:44px;height:44px;border:0;background:none;color:var(--pr);font-size:22px;line-height:1;border-radius:50%;}'
+    + '.pt-c{margin:12px 16px 4px;height:46px;padding:0 14px;border:1px solid var(--pg);border-radius:12px;background:var(--pl);color:inherit;font:inherit;flex:none;}'
+    + '.pt-s{overflow-y:auto;overscroll-behavior:contain;padding:8px 8px calc(12px + env(safe-area-inset-bottom,0px));}'
+    + '.pt-g{padding:14px 12px 6px;color:var(--pr);font-size:13px;font-weight:600;}'
+    + '.pt-o{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;overflow-wrap:anywhere;}.pt-o span{flex:1;min-width:0;}'
+    + '.pt-o[aria-selected=true]{background:var(--pp);color:var(--pa);font-weight:600;}.pt-o[aria-selected=true]::after{content:"✓";font-weight:700;}.pt-o:disabled{opacity:.45;}'
+    + '.pt.meja{inset:auto;margin:0;max-width:min(560px,calc(100vw - 16px));border:1px solid var(--pg);border-radius:12px;box-shadow:0 12px 32px rgba(7,20,35,.2);font-size:14px;}.pt.meja[open]{animation-duration:.1s;}.pt.meja::backdrop{background:none;}'
+    + '.pt.meja .pt-k{display:none;}.pt.meja .pt-c{height:38px;margin:8px 8px 0;}.pt.meja .pt-s{padding:6px;}.pt.meja .pt-o{min-height:36px;padding:7px 10px;border-radius:8px;}.pt.meja .pt-o:not(:disabled):hover{background:var(--pp);}.pt.meja .pt-g{padding:10px 10px 4px;font-size:12px;}'
+    + '.pt :focus-visible{outline:2px solid var(--pa);outline-offset:-2px;}@keyframes pt-naik{from{transform:translateY(24px);opacity:.4}}@media(prefers-reduced-motion:reduce){.pt[open]{animation:none}}';
+  function el(t, k, teks){ var e = document.createElement(t); if(k) e.className = k; if(teks != null) e.textContent = teks; return e; }
+  function gelap(){ var r = document.documentElement, t = r.dataset.tema || r.dataset.theme; return t ? t === 'gelap' || t === 'dark' : ('theme' in r.dataset || window.DS) && matchMedia('(prefers-color-scheme:dark)').matches; }
+  function tajuk(s){
+    var l = s.labels && s.labels[0], t = s.getAttribute('aria-label');
+    if(!t && l){ l = l.cloneNode(true); l.querySelectorAll('select,input,button,small,.hint').forEach(function(x){ x.remove(); }); t = l.textContent; }
+    if(!t){ var f = s.closest('.fi,.ds-field,.lg-fi'), q = f && f.querySelector('label'); if(q && !q.contains(s)) t = q.textContent; }
+    return String(t || '').replace(/[*:]/g, '').replace(/\s+/g, ' ').trim() || 'Pilih';
+  }
+  function buka(s, meja){
+    if(!document.getElementById('pt-gaya')){ var g = el('style'); g.id = 'pt-gaya'; g.textContent = GAYA; document.head.appendChild(g); }
+    if(d) d.remove();
+    d = el('dialog', 'pt' + (gelap() ? ' gelap' : '') + (meja ? ' meja' : '')); var nama = tajuk(s); d.setAttribute('aria-label', nama);
+    var k = el('div', 'pt-k'), x = el('button', '', '×'), senarai = el('div', 'pt-s'), ini = d;
+    x.type = 'button'; x.setAttribute('aria-label', 'Tutup'); x.onclick = function(){ ini.close(); };
+    k.appendChild(el('b', '', nama)); k.appendChild(x); d.appendChild(k);
+    senarai.setAttribute('role', 'listbox'); senarai.setAttribute('aria-label', nama);
+    var kump = null, butang = [];
+    [].forEach.call(s.options, function(o){
+      if(o.hidden) return;
+      var p = o.parentNode.tagName === 'OPTGROUP' ? o.parentNode : null;
+      if(p !== kump){ kump = p; if(p) senarai.appendChild(el('div', 'pt-g', p.label)); }
+      var b = el('button', 'pt-o'); b.type = 'button'; b.appendChild(el('span', '', o.text)); b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(o.selected)); b.disabled = o.disabled || !!(p && p.disabled);
+      b.onclick = function(){ ini.close(); if(s.selectedIndex === o.index) return; s.selectedIndex = o.index; s.dispatchEvent(new Event('input', {bubbles:true})); s.dispatchEvent(new Event('change', {bubbles:true})); };
+      senarai.appendChild(b); butang.push(b);
+    });
+    if(butang.length > 12){
+      var c = el('input', 'pt-c'); c.type = 'search'; c.placeholder = 'Cari…'; c.setAttribute('aria-label', 'Cari pilihan');
+      c.oninput = function(){ var q = c.value.toLowerCase().trim(); butang.forEach(function(b){ b.style.display = b.textContent.toLowerCase().indexOf(q) < 0 ? 'none' : ''; }); senarai.querySelectorAll('.pt-g').forEach(function(g){ g.style.display = q ? 'none' : ''; }); };
+      d.appendChild(c);
+    }
+    d.appendChild(senarai);
+    d.onclick = function(e){ if(e.target === ini) ini.close(); };
+    d.addEventListener('close', function(){ ini.remove(); if(d === ini) d = null; removeEventListener('resize', tutup); if(meja) s.focus({preventScroll:true}); });
+    d.addEventListener('keydown', kekunci);
+    function tutup(){ ini.close(); }
+    document.body.appendChild(d); d.showModal(); if(meja){ letak(s); addEventListener('resize', tutup); }
+    var on = senarai.querySelector('[aria-selected=true]') || butang[0];
+    if(on){ on.focus({preventScroll:true}); senarai.scrollTop = Math.max(0, on.offsetTop - senarai.offsetTop - 96); }
+  }
+  // Desktop: di bawah medan; di atasnya jika ruang bawah lebih sempit
+  function letak(s){
+    var r = s.getBoundingClientRect(), bawah = innerHeight - r.bottom - 12, atas = r.top - 12, naik = bawah < Math.min(d.scrollHeight, 280) && atas > bawah;
+    d.style.minWidth = Math.min(r.width, innerWidth - 16) + 'px'; d.style.width = 'max-content'; d.style.maxHeight = Math.min(380, naik ? atas : bawah) + 'px';
+    d.style.left = Math.max(8, Math.min(r.left, innerWidth - d.offsetWidth - 8)) + 'px';
+    if(naik) d.style.bottom = (innerHeight - r.top + 4) + 'px'; else d.style.top = (r.bottom + 4) + 'px';
+  }
+  var taip = '', masa = 0;
+  function kekunci(e){
+    var l = [].filter.call(d.querySelectorAll('.pt-o:not(:disabled)'), function(b){ return b.style.display !== 'none'; }), i = l.indexOf(document.activeElement), n = -1, cari = e.target.matches('.pt-c');
+    if(e.key === 'ArrowDown') n = Math.min(i + 1, l.length - 1); else if(e.key === 'ArrowUp') n = Math.max(i - 1, 0); else if(!cari && e.key === 'Home') n = 0; else if(!cari && e.key === 'End') n = l.length - 1;
+    else if(cari && e.key === 'Enter'){ e.preventDefault(); if(l[0]) l[0].click(); return; }
+    else if(!cari && e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey){ taip = (Date.now() - masa > 800 ? '' : taip) + e.key.toLowerCase(); masa = Date.now(); n = l.findIndex(function(b){ return b.textContent.toLowerCase().indexOf(taip) === 0; }); }
+    if(n >= 0 && l[n]){ e.preventDefault(); l[n].focus(); }
+  }
+  function sasaran(e){ var s = e.target && e.target.closest && e.target.closest('select'); return s && !s.multiple && s.size < 2 && !s.disabled && typeof HTMLDialogElement === 'function' ? s : null; }
+  document.addEventListener('touchstart', function(e){ var t = e.touches[0]; mula = sasaran(e) && e.touches.length === 1 ? {x:t.clientX, y:t.clientY} : null; }, {passive:true, capture:true});
+  document.addEventListener('touchend', function(e){
+    var s = mula && sasaran(e), t = e.changedTouches[0]; if(!s || Math.abs(t.clientX - mula.x) > 10 || Math.abs(t.clientY - mula.y) > 10) return;
+    e.preventDefault(); mula = null; buka(s);
+  }, {passive:false, capture:true});
+  document.addEventListener('mousedown', function(e){ var s = !e.button && sasaran(e); if(!s) return; e.preventDefault(); s.focus({preventScroll:true}); buka(s, true); }, true);
+  document.addEventListener('keydown', function(e){ var s = (e.key === 'Enter' || e.key === ' ' || e.key === 'F4' || (e.altKey && e.key === 'ArrowDown')) && sasaran(e); if(s){ e.preventDefault(); buka(s, true); } }, true);
+})();
+
+// == KOTAK CARIAN ==============================================================
+// Carian bermula pada 3 aksara. Memadam daripada 3 kepada 2 memaparkan semula senarai penuh.
+document.addEventListener('input', function(e){
+  var el = (e.composedPath && e.composedPath()[0]) || e.target; if(!el.matches || !el.matches('input[type=search],.mo-srch-inp')) return;
+  var n = el.value.trim().length, dulu = el._cariAktif; el._cariAktif = n > 2;
+  if(n === 0 || n > 2) return;
+  if(!dulu){ e.stopImmediatePropagation(); return; }
+  var v = el.value, s = el.selectionStart; el.value = '';
+  e.stopImmediatePropagation(); el.dispatchEvent(new Event('input', {bubbles:true, composed:true})); el.value = v; try{ el.setSelectionRange(s, s); }catch(x){}
+}, true);
 
 /* ==========================================================================
    EXU — Enjin Muat Turun Universal Portal SPBM
@@ -5512,7 +5692,7 @@ window.PENAFIAN = {
     var b = d.createElement('button'); b.type = 'button'; b.className = 'ds-btn ds-btn--sm exu__btn';
     b.id = id || ('exu-' + (++seq)); b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', b.id + '-m');
     b.title = 'Muat turun ' + (ctx.tajuk || '');
-    b.innerHTML = (w.DS && DS.icon ? DS.icon('dl') : '⬇') + '<span class="exu__lbl">Muat Turun</span><span aria-hidden="true">▾</span>';
+    b.innerHTML = (w.DS && DS.icon ? DS.icon('dl') : '⬇') + '<span class="exu__lbl">Muat turun</span>';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); menuBuka && menuBuka.btn === b ? tutupMenu() : bukaMenu(b, s._ctx); });
     b.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); bukaMenu(b, s._ctx, e.key === 'ArrowUp' ? -1 : 0); }
@@ -5595,10 +5775,12 @@ window.PENAFIAN = {
     var act = d.querySelector('.ds-top__act'), b = d.getElementById('exu-pukal'), n = EXU.senaraiJadual().length;
     if (b) { b.hidden = n < 2; return; }
     if (!act || n < 2) return;
-    b = d.createElement('button'); b.type = 'button'; b.id = 'exu-pukal'; b.className = 'ds-btn ds-btn--sm exu-abai';
-    b.innerHTML = '<span aria-hidden="true">☑</span> <span class="exu__lbl">Pilih jadual…</span>'; b.title = 'Muat turun beberapa jadual dalam satu fail Excel';
+    var laci = d.querySelector('.ds-seragam .ds-side__nav'), sek = laci && laci.querySelectorAll('.ds-side__sec');
+    laci = laci && w.matchMedia('(max-width:900px)').matches ? laci : null;   // telefon: dalam laci Lagi, bar atas untuk tajuk dan sesi
+    b = d.createElement('button'); b.type = 'button'; b.id = 'exu-pukal'; b.className = (laci ? 'ds-side__item' : 'ds-btn') + ' exu-abai';
+    b.innerHTML = (w.DS && DS.icon ? DS.icon('list') : '') + (laci ? '<span class="ds-side__lbl">Muat turun beberapa jadual</span>' : '<span class="exu__lbl">Pilih jadual…</span>'); b.title = 'Muat turun beberapa jadual dalam satu fail Excel';
     b.addEventListener('click', function () { EXU.pilihJadual(); });
-    act.insertBefore(b, act.firstChild);
+    if (laci) laci.insertBefore(b, sek[sek.length - 1] || null); else act.insertBefore(b, act.firstChild);
   }
   EXU.pilihJadual = function () {
     var ts = EXU.senaraiJadual();
@@ -5699,10 +5881,10 @@ window.PENAFIAN = {
     '--hov:var(--ds-hover,#eceef1);--brand:var(--ds-brand,#0b3f6b);--soft:var(--ds-brand-soft,#e9f3f8);--ring:var(--ds-ring,#7fc9c6)}',
     '*{box-sizing:border-box}',
     'svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
-    '.btn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}',
+    '.btn{width:var(--ln-btn,40px);height:var(--ln-btn,40px);border-radius:var(--ln-r,50%);border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}',
     '.btn:hover,.btn[aria-expanded="true"]{background:color-mix(in srgb,currentColor 12%,transparent)}',
     '.btn svg{width:20px;height:20px;fill:currentColor;stroke:none}',
-    ':focus-visible{outline:3px solid var(--ring);outline-offset:2px}',
+    ':focus-visible{outline:2px solid var(--ds-focus,#0a7a7d);outline-offset:2px}',
     '.pn{text-align:left;position:absolute;right:0;top:calc(100% + 8px);z-index:900;width:360px;max-height:min(620px,calc(100dvh - 90px));display:flex;flex-direction:column;',
     'background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 48px rgba(16,24,40,.22);overflow:hidden;',
     'transform-origin:top right;animation:pop .14s cubic-bezier(.4,0,.2,1)}',
@@ -5711,13 +5893,13 @@ window.PENAFIAN = {
     ':host([align="side"]) .pn{right:auto;left:calc(100% + 10px);top:-6px;transform-origin:top left}',
     '@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-4px)}}',
     '.hd{padding:12px 14px 8px;display:grid;gap:8px}',
-    '.ttl{display:flex;align-items:center;gap:8px}.ttl b{font-size:14px;flex:1}.ttl small{color:var(--mut);font-size:11px}',
+    '.ttl{display:flex;align-items:center;gap:8px}.ttl b{font-size:14px;flex:1}.ttl small{color:var(--mut);font-size:12px}',
     '.x{display:none;border:0;background:none;color:var(--mut);cursor:pointer;padding:4px;border-radius:6px}.x svg{width:18px;height:18px}',
     '.sr{position:relative}.sr svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--mut)}',
     '.sr input{width:100%;font:inherit;font-size:var(--ds-fs-medan,13px);padding:7px 10px 7px 32px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}',
     '.sr input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--ring)}',
     '.bd{overflow:auto;padding:2px 10px 10px}',
-    '.g{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:10px 6px 4px}',
+    '.g{font-size:12px;font-weight:600;color:var(--mut);margin:10px 6px 4px}',
     '.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}',
     '.t{position:relative;border-radius:12px}',
     /* Pautan Pantas (pautan luar): senarai baris dengan ↗ tetap, bukan jubin app */
@@ -5732,9 +5914,9 @@ window.PENAFIAN = {
     '.ic.lg{background:none;box-shadow:0 1px 3px rgba(16,24,40,.2)}.ic.lg svg{width:100%;height:100%;display:block}',
     '.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
     '.nm{font-size:12px;font-weight:600;line-height:1.25}',
-    '.t.cur a.m{background:var(--soft)}.t.cur .nm::after{content:"Sedang dibuka";display:block;font-size:10px;font-weight:600;color:var(--brand)}',
+    '.t.cur a.m{background:var(--soft)}.t.cur .nm::after{content:"Sedang dibuka";display:block;font-size:12px;font-weight:600;color:var(--ds-brand-text,var(--brand))}',
     '.t.off a.m{opacity:.45;cursor:not-allowed}',
-    '.bdg{position:absolute;top:6px;left:6px;font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px;background:#fff4e0;color:#8a5200}',
+    '.t:has(.bdg) a.m{padding-bottom:28px}.bdg{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;padding:1px 6px;border-radius:99px;background:#fff4e0;color:#8a5200}',
     '.nt{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--mut);background:var(--bg);',
     'border:1px solid var(--line);opacity:0;transition:opacity .12s}',
     '.nt svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
@@ -5755,10 +5937,10 @@ window.PENAFIAN = {
     '.buka .ic::after{position:absolute;inset:0;margin:auto}',
     '@keyframes pusing{to{transform:rotate(360deg)}}',
     '.lv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}',
-    '.kbd{color:var(--mut);font-size:10.5px}',
+    '.kbd{color:var(--mut);font-size:12px}',
     '@media (max-width:560px){',
-    ' .pn{position:fixed;left:0;right:0;top:auto;bottom:0;width:100%;max-height:85dvh;border-radius:18px 18px 0 0;transform-origin:bottom center}',
-    ' .x{display:block}.kbd{display:none}',
+    ' .pn{position:fixed;left:0;right:0;top:auto;bottom:0;width:100%;max-height:85dvh;border-radius:16px 16px 0 0;transform-origin:bottom center}',
+    ' .x{display:grid;place-items:center;width:44px;height:44px;margin:-6px -8px -6px 0}.kbd{display:none}.ttl b{font-size:16px}.sr input{min-height:46px}.ft label{min-height:44px}.nt::after{content:"";position:absolute;inset:-9px}',
     ' .scrim{position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:899}',
     '}',
     '.scrim[hidden]{display:none}',
