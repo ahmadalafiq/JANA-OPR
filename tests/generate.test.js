@@ -125,3 +125,15 @@ test('had harian semua pengguna; borang tidak lengkap tidak dikira; stor rosak t
     assert.strictEqual((await call()).code, 200);
   } finally { delete process.env.HAD_HARIAN; guna(storPalsu()); }
 });
+
+test('model utama tamat masa: terus ke model sandaran tanpa mengulang model yang sama', async () => {
+  const dipanggil = [];
+  fetchImpl = async (url, o) => {
+    dipanggil.push(url.match(/models\/([^:]+)/)[1]);
+    if (dipanggil.length === 1) throw new DOMException('tamat masa', 'TimeoutError');
+    return geminiOk(GOOD)(url, o);
+  };
+  assert.strictEqual((await call()).code, 200);
+  assert.strictEqual(dipanggil.length, 2);
+  assert.notStrictEqual(dipanggil[0], dipanggil[1]);
+});
