@@ -13,6 +13,8 @@
 //   UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN (pilihan) — jika ditetapkan, had kadar
 //                    dikongsi antara semua instans (Vercel KV / Upstash). Tanpa ini, had kadar
 //                    hanya dalam memori setiap instans.
+//   HAD_HARIAN (lalai 300) dan HAD_HARIAN_IP (lalai 60) (pilihan) — bilangan janaan AI sehari bagi
+//                    semua pengguna / setiap rangkaian. Had rangkaian longgar kerana satu sekolah berkongsi satu IP.
 //
 // Cadangan vercel.json (supaya cubaan semula tidak dipotong had masa fungsi):
 //   { "functions": { "api/generate.js": { "maxDuration": 30 } } }
@@ -329,6 +331,51 @@ async function rateLimited(ip) {
   }
 }
 
+// Had harian. Kiraan dikongsi melalui Redis jika ada, jika tidak Vercel Runtime Cache.
+// shortcut: Runtime Cache tidak atomik dan berasingan setiap rantau; tetapkan Redis jika had mesti tepat.
+const hadNombor = (v, lalai) => { const n = Number(v); return Number.isInteger(n) && n > 0 ? n : lalai; };
+const hariIni = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // waktu Malaysia
+let stor;
+function storLalai() {
+  if (!stor) stor = require('@vercel/functions').getCache({ namespace: 'opr-had' });
+  return stor;
+}
+
+async function tambahKiraan(key) {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (url && token) {
+    const r = await fetch(`${url.replace(/\/$/, '')}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify([['INCR', key], ['EXPIRE', key, '172800']]),
+      signal: AbortSignal.timeout(1500),
+    });
+    if (!r.ok) throw new Error(`Redis ${r.status}`);
+    return Number((await r.json())?.[0]?.result);
+  }
+  const s = storLalai();
+  const n = (Number(await s.get(key)) || 0) + 1;
+  await s.set(key, n, { ttl: 172800 });
+  return n;
+}
+
+// Pulangkan mesej jika had dicapai. IP dahulu, supaya satu rangkaian yang disekat tidak menghabiskan had bersama.
+async function hadHarian(ip) {
+  const h = hariIni();
+  try {
+    if (await tambahKiraan(`opr:hari:${h}:ip:${ip}`) > hadNombor(process.env.HAD_HARIAN_IP, 60)) {
+      return 'Had harian janaan AI bagi rangkaian ini telah dicapai. Sila cuba esok. Borang masih boleh diisi sendiri.';
+    }
+    if (await tambahKiraan(`opr:hari:${h}:semua`) > hadNombor(process.env.HAD_HARIAN, 300)) {
+      return 'Had harian janaan AI telah dicapai. Sila cuba esok. Borang masih boleh diisi sendiri.';
+    }
+  } catch (e) {
+    console.warn('Had harian gagal dikira:', e.message); // kiraan rosak tidak menutup aplikasi; had seminit masih berjalan
+  }
+  return null;
+}
+
 function clientIp(req) {
   const h = req.headers;
   return String(h['x-real-ip'] || h['x-vercel-forwarded-for'] || h['x-forwarded-for'] || req.socket?.remoteAddress || 'x')
@@ -378,6 +425,9 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Medan "namaProgram" diperlukan.' });
   }
 
+  const penuh = await hadHarian(clientIp(req));
+  if (penuh) return res.status(429).json({ error: penuh });
+
   try {
     const inputText = Object.values(ctx).filter((x) => typeof x === 'string').join(' ') + ' ' + Object.values(ctx.dataImpak).join(' ');
 
@@ -408,4 +458,4 @@ module.exports = async function handler(req, res) {
 };
 
 // Fungsi dalaman untuk ujian unit (tests/generate.test.js).
-module.exports._test = { tidy, findForeign, sanitizeContext, shape, LIMITS };
+module.exports._test = { tidy, findForeign, sanitizeContext, shape, LIMITS, guna: (s) => { stor = s; } };
