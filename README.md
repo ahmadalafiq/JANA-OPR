@@ -27,6 +27,8 @@ Sunting `config.js` sahaja (nama pejabat, baris pengepala, teks logo), kemudian 
 |---|---|---|
 | `GEMINI_API_KEY` | Ya | Kunci API Gemini |
 | `GEMINI_MODEL` | Tidak | Model utama (lalai: `gemini-3.6-flash`) |
+| `HAD_HARIAN` | Tidak | Bilangan janaan AI sehari bagi semua pengguna (lalai: `300`) |
+| `HAD_HARIAN_IP` | Tidak | Bilangan janaan AI sehari bagi setiap rangkaian (lalai: `60`) |
 | `GEMINI_FALLBACKS` | Tidak | Model sandaran, dipisah koma |
 | `ALLOWED_ORIGIN` | Tidak | Domain tambahan yang boleh memanggil API, dipisah koma. Domain app sendiri sentiasa dibenarkan. |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Tidak | Had kadar dikongsi antara semua instans (atau `KV_REST_API_URL` / `KV_REST_API_TOKEN` daripada Vercel KV). Tanpa ini, had kadar hanya dalam memori. |

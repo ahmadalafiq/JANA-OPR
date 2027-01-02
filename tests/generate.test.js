@@ -4,7 +4,9 @@ const assert = require('node:assert');
 
 process.env.GEMINI_API_KEY = 'kunci-ujian';
 const handler = require('../api/generate.js');
-const { tidy, findForeign, sanitizeContext, LIMITS } = handler._test;
+const { tidy, findForeign, sanitizeContext, LIMITS, guna } = handler._test;
+const storPalsu = () => { const m = new Map(); return { m, get: async (k) => m.get(k), set: async (k, v) => { m.set(k, v); } }; };
+guna(storPalsu());
 
 const GOOD = {
   isu: 'Isu program', objektif: ['Objektif satu'], implementasi: ['Langkah satu'],
@@ -95,4 +97,31 @@ test('sanitizeContext buang < > dan potong panjang', () => {
   const c = sanitizeContext({ namaProgram: '<b>Prog</b>' + 'x'.repeat(300) });
   assert.ok(!/[<>]/.test(c.namaProgram));
   assert.ok(c.namaProgram.length <= 140);
+});
+
+test('had harian setiap rangkaian: disekat tanpa memanggil Gemini, rangkaian lain masih boleh, set semula esok', async () => {
+  let n = 0; const realNow = Date.now;
+  fetchImpl = (...a) => { n++; return geminiOk(GOOD)(...a); };
+  process.env.HAD_HARIAN_IP = '2'; const s = storPalsu(); guna(s);
+  try {
+    const ip = { 'x-real-ip': '8.8.8.8' };
+    assert.deepStrictEqual([(await call(ip)).code, (await call(ip)).code], [200, 200]);
+    const r = await call(ip);
+    assert.strictEqual(r.code, 429); assert.match(r.body.error, /Had harian/); assert.strictEqual(n, 2);
+    assert.strictEqual((await call()).code, 200);
+    assert.strictEqual([...s.m].find(([k]) => k.endsWith(':semua'))[1], 3, 'permintaan disekat tidak menghabiskan had bersama');
+    Date.now = () => realNow() + 24 * 3600e3;
+    assert.strictEqual((await call(ip)).code, 200);
+  } finally { Date.now = realNow; delete process.env.HAD_HARIAN_IP; guna(storPalsu()); }
+});
+
+test('had harian semua pengguna; borang tidak lengkap tidak dikira; stor rosak tidak menutup aplikasi', async () => {
+  fetchImpl = geminiOk(GOOD);
+  process.env.HAD_HARIAN = '2'; guna(storPalsu());
+  try {
+    assert.strictEqual((await call({}, { context: {} })).code, 400);
+    assert.deepStrictEqual([(await call()).code, (await call()).code, (await call()).code], [200, 200, 429]);
+    guna({ get: async () => { throw new Error('rosak'); }, set: async () => {} });
+    assert.strictEqual((await call()).code, 200);
+  } finally { delete process.env.HAD_HARIAN; guna(storPalsu()); }
 });
