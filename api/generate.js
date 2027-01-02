@@ -250,13 +250,15 @@ async function callGemini(userPrompt, apiKey, deadline) {
           method: 'POST',
           // Kunci dalam header, bukan URL, supaya tidak masuk log.
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          signal: AbortSignal.timeout(Math.min(20000, left)),
+          // Model pertama 11 s, yang lain 8 s: model yang tergantung tidak menghabiskan masa model sandaran.
+          signal: AbortSignal.timeout(Math.min(model === MODELS[0] ? 11000 : 8000, left)),
           body: payload,
         });
       } catch (e) {
         lastStatus = 0;
         tried.push(`${model}:timeout/rangkaian`);
         console.warn(`Rangkaian/masa tamat (${model}, cubaan ${attempt}):`, e.message);
+        if (e.name === 'TimeoutError') break; // lambat: terus ke model sandaran
         if (attempt < 2) await sleep(backoff(attempt));
         continue;
       }
